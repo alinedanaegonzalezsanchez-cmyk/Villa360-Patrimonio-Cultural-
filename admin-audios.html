@@ -1,0 +1,341 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Audios | Villa 360</title>
+
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #fff3ec, #f1eaff, #eaf8ed);
+            color: #594238;
+        }
+
+        header {
+            background: linear-gradient(120deg, #d987a8, #a88bc9);
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 12px rgba(100, 65, 90, .16);
+        }
+
+        .logo h2 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .logo p {
+            margin: 4px 0 0;
+            color: #fff5fa;
+        }
+
+        .btn-regresar,
+        .boton-admin {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .btn-regresar {
+            background: #fff0cf;
+            color: #79513d;
+        }
+
+        .boton-admin {
+            background: #b8dfb5;
+            color: #365b3c;
+        }
+
+        .btn-regresar:hover,
+        .boton-admin:hover {
+            transform: translateY(-2px);
+            filter: brightness(.97);
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .titulo h1 {
+            color: #a65380;
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .titulo p {
+            color: #79617d;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .lista-audios {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .tarjeta-audio {
+            background: #fffdfb;
+            padding: 21px;
+            border-radius: 17px;
+            box-shadow: 0 5px 16px rgba(115, 75, 110, .13);
+            border: 1px solid #f0d6e4;
+            border-top: 5px solid #dc91b2;
+            transition: transform .25s, box-shadow .25s;
+            overflow: hidden;
+        }
+
+        .tarjeta-audio:nth-child(3n + 2) {
+            border-top-color: #aa91d2;
+            background: #fcfaff;
+        }
+
+        .tarjeta-audio:nth-child(3n) {
+            border-top-color: #9bc99e;
+            background: #fbfffa;
+        }
+
+        .tarjeta-audio:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 9px 22px rgba(115, 75, 110, .19);
+        }
+
+        .icono-audio {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffe0ed;
+            border-radius: 50%;
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .tarjeta-audio:nth-child(3n + 2) .icono-audio {
+            background: #e9dfff;
+        }
+
+        .tarjeta-audio:nth-child(3n) .icono-audio {
+            background: #ddf2d9;
+        }
+
+        .tarjeta-audio h3 {
+            color: #985879;
+            font-size: 21px;
+            margin: 8px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .tarjeta-audio p {
+            color: #766779;
+            line-height: 1.6;
+        }
+
+        .tarjeta-audio audio {
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 20px;
+        }
+
+        .tipo-archivo {
+            display: inline-block;
+            background: #ffe4ee;
+            color: #a34f76;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .tarjeta-audio:nth-child(3n + 2) .tipo-archivo {
+            background: #ece3ff;
+            color: #7655a6;
+        }
+
+        .tarjeta-audio:nth-child(3n) .tipo-archivo {
+            background: #e0f4dc;
+            color: #477b4c;
+        }
+
+        .vacio {
+            grid-column: 1 / -1;
+            background: #fffdfb;
+            padding: 45px 20px;
+            border-radius: 16px;
+            text-align: center;
+            color: #856e85;
+            box-shadow: 0 4px 12px rgba(0,0,0,.07);
+        }
+
+        .vacio span {
+            display: block;
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            background: #9d719e;
+            color: white;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 900px) {
+            .lista-audios {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .contenedor {
+                padding: 15px;
+                margin: 20px auto;
+            }
+
+            .lista-audios {
+                grid-template-columns: 1fr;
+            }
+
+            .titulo h1 {
+                font-size: 27px;
+            }
+
+            .btn-regresar,
+            .boton-admin {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <h2>Villa 360</h2>
+        <p>Cultura Mazahua</p>
+    </div>
+
+    <a href="{% url 'tradiciones' %}" class="btn-regresar">
+        ← Regresar
+    </a>
+
+    {% if user.is_staff %}
+        <a href="{% url 'admin:principal_audio_changelist' %}"
+           class="boton-admin">
+            ⚙ Administrar audios
+        </a>
+    {% endif %}
+
+</header>
+
+<main class="contenedor">
+
+    <div class="titulo">
+        <h1>🎵 Audios de la cultura Mazahua</h1>
+
+        <p>
+            Escucha música, relatos, sonidos y expresiones
+            que mantienen viva nuestra cultura.
+        </p>
+    </div>
+
+    <section class="lista-audios">
+
+        {% for audio in audios %}
+
+            <article class="tarjeta-audio">
+
+                <div class="icono-audio">🎵</div>
+
+                <h3>{{ audio.nombre }}</h3>
+
+                <span class="tipo-archivo">
+                    AUDIO MP3
+                </span>
+
+                {% if audio.archivo %}
+
+                    <audio controls preload="metadata">
+                        <source src="{{ audio.archivo.url }}">
+                        Tu navegador no puede reproducir este audio.
+                    </audio>
+
+                {% elif audio.url %}
+
+                    <audio controls preload="metadata">
+                        <source src="{{ audio.url }}">
+                        Tu navegador no puede reproducir este audio.
+                    </audio>
+
+                {% else %}
+
+                    <p>Este audio todavía no tiene un archivo disponible.</p>
+
+                {% endif %}
+
+                <p>
+                    {{ audio.descripcion|default:"Contenido de la cultura Mazahua." }}
+                </p>
+
+            </article>
+
+        {% empty %}
+
+            <div class="vacio">
+                <span>🎧</span>
+
+                <h2>Próximamente habrá audios</h2>
+
+                <p>
+                    Estamos preparando contenido de la cultura Mazahua.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<footer>
+    Villa 360 | Cultura, tradición e identidad Mazahua.
+</footer>
+
+</body>
+</html>

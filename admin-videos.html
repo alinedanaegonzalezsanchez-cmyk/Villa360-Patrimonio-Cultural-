@@ -1,0 +1,834 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administrar videos | Villa 360</title>
+
+<link rel="stylesheet" href="../Static/estilos.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #f5eee3, #e8d5bd);
+    color: #4b3424;
+}
+
+header {
+    background: linear-gradient(120deg, #4b2e1e, #80552f);
+    color: white;
+    padding: 25px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+
+header h2 { margin: 0; }
+
+.btn-regresar {
+    background: #e8c18b;
+    color: #4b2e1e;
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.panel {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fffdf9;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(75,46,30,.15);
+}
+
+h1, .titulo-lista {
+    text-align: center;
+    color: #684326;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #90765e;
+    margin-bottom: 30px;
+}
+
+form {
+    background: #f8f0e5;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #e5d2b9;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 7px;
+    color: #684326;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d6bea0;
+    border-radius: 9px;
+    font-size: 15px;
+    background: white;
+}
+
+textarea { resize: vertical; }
+
+button, .boton-galeria {
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 10px 5px 0 0;
+    border: none;
+    border-radius: 9px;
+    background: #80552f;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover, .boton-galeria:hover {
+    opacity: .85;
+}
+
+#guardar { background: #557342; }
+.eliminar { background: #a83232; }
+.cancelar { background: #777; }
+
+.boton-galeria {
+    background: #98663b;
+    margin-top: 5px;
+}
+
+#archivoVideo { display: none; }
+
+.nombre-archivo {
+    margin-top: 10px;
+    color: #765c43;
+    font-size: 14px;
+}
+
+.aviso {
+    background: #fff8e9;
+    border-left: 4px solid #b68b4c;
+    padding: 12px;
+    margin: 18px 0;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.titulo-lista {
+    margin-top: 35px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #dfc7a9;
+}
+
+.elemento {
+    padding: 20px;
+    margin: 18px 0;
+    background: white;
+    border: 1px solid #eadbc8;
+    border-left: 5px solid #a87845;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.06);
+}
+
+.elemento h3 { color: #704728; }
+
+.elemento p {
+    color: #766454;
+    line-height: 1.6;
+}
+
+.reproductor {
+    width: 100%;
+    max-height: 420px;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 10px;
+    margin: 10px 0;
+    background: #000;
+}
+
+video.reproductor {
+    object-fit: contain;
+}
+
+.vacio {
+    text-align: center;
+    padding: 25px;
+    color: #927c65;
+    background: #f8f0e5;
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #4b2e1e;
+    color: white;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .panel {
+        margin: 20px 12px;
+        padding: 18px;
+    }
+
+    form { padding: 17px; }
+
+    button, .boton-galeria {
+        width: 100%;
+        text-align: center;
+        margin: 7px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Villa 360 - Administración de videos</h2>
+    <a href="../Templates/admin.html" class="btn-regresar">
+        ← Regresar al administrador
+    </a>
+</header>
+
+<main class="panel">
+
+    <h1>🎬 Administrar videos</h1>
+
+    <p class="subtitulo">
+        Agrega videos de la cultura Mazahua desde YouTube o desde tu galería.
+    </p>
+
+    <form id="formVideo">
+
+        <label>Nombre del video</label>
+        <input
+            id="nombre"
+            type="text"
+            placeholder="Escribe el nombre del video"
+            required
+        >
+
+        <label>Enlace de YouTube (opcional si eliges un archivo)</label>
+        <input
+            id="url"
+            type="url"
+            placeholder="https://www.youtube.com/watch?v=..."
+        >
+
+        <div class="aviso">
+            Puedes pegar un enlace de YouTube o seleccionar un video de tu computadora.
+            Para agregar un video desde tu galería, utiliza el siguiente botón.
+        </div>
+
+        <label>Video desde mi galería</label>
+
+        <label for="archivoVideo" class="boton-galeria">
+            📁 Elegir video de mi galería
+        </label>
+
+        <input
+            type="file"
+            id="archivoVideo"
+            accept="video/*"
+        >
+
+        <div id="nombreArchivo" class="nombre-archivo">
+            Ningún archivo seleccionado.
+        </div>
+
+        <label>Descripción</label>
+        <textarea
+            id="descripcion"
+            rows="3"
+            placeholder="Escribe una descripción del video..."
+        ></textarea>
+
+        <button type="submit" id="guardar">
+            Agregar video
+        </button>
+
+        <button
+            type="button"
+            class="cancelar"
+            onclick="limpiarFormulario()"
+        >
+            Cancelar edición
+        </button>
+
+    </form>
+
+    <h2 class="titulo-lista">📹 Videos publicados</h2>
+
+    <section id="listaAdmin"></section>
+
+</main>
+
+<footer>
+    Villa 360 | Cultura, tradición e identidad Mazahua.
+</footer>
+
+<script src="../Static/base.js"></script>
+
+<script>
+
+
+
+if (!esAdministrador()) {
+    alert("No tienes permiso para entrar a esta página.");
+    window.location.replace("../index.html");
+    throw new Error("Acceso denegado");
+}
+
+
+
+
+const CLAVE = "videosVilla360";
+const DB_NOMBRE = "Villa360VideosDB";
+const DB_VERSION = 1;
+
+let idEditando = null;
+let urlsTemporales = [];
+
+
+
+function abrirBaseVideos() {
+
+    return new Promise((resolve, reject) => {
+
+        const solicitud = indexedDB.open(DB_NOMBRE, DB_VERSION);
+
+        solicitud.onupgradeneeded = function(e) {
+
+            const db = e.target.result;
+
+            if (!db.objectStoreNames.contains("archivos")) {
+                db.createObjectStore("archivos", {
+                    keyPath: "id"
+                });
+            }
+
+        };
+
+        solicitud.onsuccess = function(e) {
+            resolve(e.target.result);
+        };
+
+        solicitud.onerror = function() {
+            reject(solicitud.error);
+        };
+
+    });
+}
+
+
+async function guardarArchivo(id, archivo) {
+
+    const db = await abrirBaseVideos();
+
+    return new Promise((resolve, reject) => {
+
+        const transaccion = db.transaction("archivos", "readwrite");
+
+        transaccion.objectStore("archivos").put({
+            id: id,
+            archivo: archivo
+        });
+
+        transaccion.oncomplete = () => {
+            db.close();
+            resolve();
+        };
+
+        transaccion.onerror = () => {
+            db.close();
+            reject(transaccion.error);
+        };
+
+    });
+}
+
+
+async function obtenerArchivo(id) {
+
+    const db = await abrirBaseVideos();
+
+    return new Promise((resolve, reject) => {
+
+        const transaccion = db.transaction("archivos", "readonly");
+
+        const solicitud = transaccion
+            .objectStore("archivos")
+            .get(id);
+
+        solicitud.onsuccess = () => {
+            db.close();
+            resolve(solicitud.result?.archivo || null);
+        };
+
+        solicitud.onerror = () => {
+            db.close();
+            reject(solicitud.error);
+        };
+
+    });
+}
+
+
+async function eliminarArchivo(id) {
+
+    const db = await abrirBaseVideos();
+
+    return new Promise((resolve, reject) => {
+
+        const transaccion = db.transaction("archivos", "readwrite");
+
+        transaccion.objectStore("archivos").delete(id);
+
+        transaccion.oncomplete = () => {
+            db.close();
+            resolve();
+        };
+
+        transaccion.onerror = () => {
+            db.close();
+            reject(transaccion.error);
+        };
+
+    });
+}
+
+
+
+function obtenerVideos() {
+
+    try {
+        const videos = JSON.parse(localStorage.getItem(CLAVE) || "[]");
+        return Array.isArray(videos) ? videos : [];
+    } catch {
+        return [];
+    }
+
+}
+
+function guardarVideos(videos) {
+
+    localStorage.setItem(CLAVE, JSON.stringify(videos));
+
+}
+
+
+
+document.getElementById("archivoVideo").addEventListener("change", function() {
+
+    const archivo = this.files[0];
+
+    document.getElementById("nombreArchivo").textContent =
+        archivo ? "Video seleccionado: " + archivo.name :
+        "Ningún archivo seleccionado.";
+
+    if (archivo && !archivo.type.startsWith("video/")) {
+        alert("Selecciona un archivo de video válido.");
+        this.value = "";
+        document.getElementById("nombreArchivo").textContent =
+            "Ningún archivo seleccionado.";
+    }
+
+});
+
+
+
+document.getElementById("formVideo").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombre").value.trim();
+    const url = document.getElementById("url").value.trim();
+    const descripcion = document.getElementById("descripcion").value.trim();
+    const archivo = document.getElementById("archivoVideo").files[0];
+
+    if (!nombre) {
+        alert("Escribe el nombre del video.");
+        return;
+    }
+
+    if (archivo && url) {
+        alert("Elige solamente una opción: YouTube o galería.");
+        return;
+    }
+
+    const videos = obtenerVideos();
+
+    const existente = idEditando !== null
+        ? videos.find(v => v.id === idEditando)
+        : null;
+
+    if (idEditando !== null && !existente) {
+        alert("No se encontró el video que deseas modificar.");
+        return;
+    }
+
+    let nuevoVideo;
+
+    try {
+
+        if (archivo) {
+
+            if (!archivo.type.startsWith("video/")) {
+                alert("El archivo seleccionado no es un video.");
+                return;
+            }
+
+            const id = idEditando !== null ? idEditando : Date.now();
+
+            await guardarArchivo(id, archivo);
+
+            nuevoVideo = {
+                id,
+                nombre,
+                descripcion,
+                tipo: "archivo",
+                archivoId: id,
+                url: ""
+            };
+
+        } else if (url) {
+
+            const videoId = convertirYoutube(url);
+
+            if (!videoId) {
+                alert("Ingresa un enlace válido de YouTube.");
+                return;
+            }
+
+            nuevoVideo = {
+                id: idEditando !== null ? idEditando : Date.now(),
+                nombre,
+                descripcion,
+                tipo: "youtube",
+                url,
+                archivoId: null
+            };
+
+           
+            if (existente?.archivoId) {
+                await eliminarArchivo(existente.archivoId);
+            }
+
+        } else if (existente) {
+
+            
+            nuevoVideo = {
+                ...existente,
+                nombre,
+                descripcion
+            };
+
+        } else {
+
+            alert("Agrega un enlace de YouTube o selecciona un video de tu galería.");
+            return;
+        }
+
+        if (idEditando !== null) {
+
+            const posicion = videos.findIndex(v => v.id === idEditando);
+            videos[posicion] = nuevoVideo;
+
+        } else {
+
+            videos.push(nuevoVideo);
+
+        }
+
+        guardarVideos(videos);
+
+        limpiarFormulario();
+        await mostrarVideos();
+
+        alert("Video guardado correctamente.");
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "No se pudo guardar el video. Puede que el navegador no tenga suficiente espacio disponible."
+        );
+
+    }
+
+});
+
+
+
+function convertirYoutube(url) {
+
+    try {
+
+        const enlace = new URL(url);
+        let id = "";
+
+        if (
+            enlace.hostname === "youtu.be" ||
+            enlace.hostname === "www.youtu.be"
+        ) {
+
+            id = enlace.pathname.slice(1).split("/")[0];
+
+        } else if (
+            enlace.hostname === "youtube.com" ||
+            enlace.hostname === "www.youtube.com" ||
+            enlace.hostname === "m.youtube.com"
+        ) {
+
+            if (enlace.pathname === "/watch") {
+                id = enlace.searchParams.get("v");
+            }
+
+            else if (
+                enlace.pathname.startsWith("/embed/") ||
+                enlace.pathname.startsWith("/shorts/")
+            ) {
+
+                id = enlace.pathname.split("/")[2];
+
+            }
+
+        }
+
+        return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+
+    } catch {
+        return null;
+    }
+
+}
+
+
+
+async function mostrarVideos() {
+
+    const lista = document.getElementById("listaAdmin");
+    const videos = obtenerVideos();
+
+   
+    urlsTemporales.forEach(url => URL.revokeObjectURL(url));
+    urlsTemporales = [];
+
+    lista.innerHTML = "";
+
+    if (videos.length === 0) {
+
+        lista.innerHTML =
+            '<p class="vacio">No hay videos publicados todavía.</p>';
+
+        return;
+    }
+
+    for (const video of videos) {
+
+        const elemento = document.createElement("div");
+        elemento.className = "elemento";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = "🎥 " + video.nombre;
+
+        const descripcion = document.createElement("p");
+        descripcion.textContent = video.descripcion || "Sin descripción.";
+
+        elemento.appendChild(titulo);
+
+        // VIDEO DE YOUTUBE
+        if (video.tipo !== "archivo" && video.url) {
+
+            const videoId = convertirYoutube(video.url);
+
+            if (videoId) {
+
+                const reproductor = document.createElement("iframe");
+
+                reproductor.className = "reproductor";
+                reproductor.src =
+                    "https://www.youtube.com/embed/" + videoId;
+
+                reproductor.title = video.nombre;
+                reproductor.allow =
+                    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+                reproductor.allowFullscreen = true;
+
+                elemento.appendChild(reproductor);
+
+            }
+
+        }
+
+        // VIDEO DESDE LA GALERÍA
+        else if (video.archivoId) {
+
+            try {
+
+                const archivo = await obtenerArchivo(video.archivoId);
+
+                if (archivo) {
+
+                    const direccion = URL.createObjectURL(archivo);
+                    urlsTemporales.push(direccion);
+
+                    const reproductor = document.createElement("video");
+
+                    reproductor.className = "reproductor";
+                    reproductor.src = direccion;
+                    reproductor.controls = true;
+                    reproductor.preload = "metadata";
+
+                    elemento.appendChild(reproductor);
+
+                } else {
+
+                    const aviso = document.createElement("p");
+                    aviso.textContent = "El archivo de video no está disponible.";
+                    elemento.appendChild(aviso);
+
+                }
+
+            } catch (error) {
+
+                const aviso = document.createElement("p");
+                aviso.textContent = "No se pudo cargar el archivo de video.";
+                elemento.appendChild(aviso);
+
+            }
+
+        }
+
+        elemento.appendChild(descripcion);
+
+        const editar = document.createElement("button");
+        editar.textContent = "✏️ Editar";
+        editar.onclick = () => editarVideo(video.id);
+
+        const eliminar = document.createElement("button");
+        eliminar.textContent = "🗑 Eliminar";
+        eliminar.className = "eliminar";
+        eliminar.onclick = () => eliminarVideo(video.id);
+
+        elemento.append(editar, eliminar);
+
+        lista.appendChild(elemento);
+
+    }
+
+}
+
+
+function editarVideo(id) {
+
+    const video = obtenerVideos().find(v => v.id === id);
+
+    if (!video) return;
+
+    idEditando = id;
+
+    document.getElementById("nombre").value = video.nombre;
+    document.getElementById("descripcion").value = video.descripcion || "";
+
+    document.getElementById("url").value =
+        video.tipo === "archivo" ? "" : (video.url || "");
+
+    document.getElementById("archivoVideo").value = "";
+
+    document.getElementById("nombreArchivo").textContent =
+        video.tipo === "archivo"
+        ? "Video actual guardado. Si no seleccionas otro, se conservará."
+        : "Ningún archivo seleccionado.";
+
+    document.getElementById("guardar").textContent = "Guardar cambios";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+
+async function eliminarVideo(id) {
+
+    if (!confirm("¿Seguro que deseas eliminar este video?")) {
+        return;
+    }
+
+    const videos = obtenerVideos();
+    const video = videos.find(v => v.id === id);
+
+    try {
+
+        if (video?.archivoId) {
+            await eliminarArchivo(video.archivoId);
+        }
+
+        guardarVideos(videos.filter(v => v.id !== id));
+
+        if (idEditando === id) {
+            limpiarFormulario();
+        }
+
+        await mostrarVideos();
+
+    } catch (error) {
+
+        console.error(error);
+        alert("No se pudo eliminar el archivo de video.");
+
+    }
+
+}
+
+
+
+function limpiarFormulario() {
+
+    document.getElementById("formVideo").reset();
+
+    idEditando = null;
+
+    document.getElementById("guardar").textContent = "Agregar video";
+
+    document.getElementById("nombreArchivo").textContent =
+        "Ningún archivo seleccionado.";
+
+}
+
+
+
+mostrarVideos();
+
+</script>
+
+</body>
+</html>

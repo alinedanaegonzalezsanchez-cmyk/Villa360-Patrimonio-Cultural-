@@ -1,0 +1,474 @@
+ 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administrar artesanías | Villa 360</title>
+<link rel="stylesheet" href="../Static/estilos.css">
+
+<style>
+.panel {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.12);
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 11px;
+    margin: 8px 0 15px;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 10px 16px;
+    margin: 5px;
+    border: 0;
+    border-radius: 7px;
+    background: #80552f;
+    color: white;
+    cursor: pointer;
+}
+
+.eliminar {
+    background: #a83232;
+}
+
+.elemento {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.elemento img {
+    width: 130px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.info {
+    flex: 1;
+}
+
+#vistaPrevia {
+    max-width: 200px;
+    max-height: 180px;
+    display: none;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+.grupo {
+    margin-top: 25px;
+}
+
+@media(max-width:600px) {
+    .elemento {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Villa 360 - Administración de artesanías</h2>cs
+    <a href="../Templates/admin.html" class="btn-regresar">
+        ← Regresar al administrador
+    </a>
+</header>
+
+<main class="panel">
+
+<h1>Agregar o modificar artesanías</h1>
+
+<form id="formArtesania">
+
+    <label>Nombre de la artesanía</label>
+    <input type="text" id="nombre" required>
+
+    <label>Categoría</label>
+    <select id="categoria" required>
+        <option value="ceramica">🏺 Cerámica</option>
+        <option value="figuras">🎎 Figuras</option>
+        <option value="accesorios">📿 Accesorios</option>
+        <option value="cesteria">🧺 Cestería</option>
+    </select>
+
+    <label>Descripción</label>
+    <textarea id="descripcion" rows="4" required></textarea>
+
+    <label>¿Qué representa?</label>
+    <textarea id="representa" rows="3"></textarea>
+
+    <label>Imagen de la artesanía</label>
+    <input type="file" id="imagen" accept="image/*">
+
+    <img id="vistaPrevia" alt="Vista previa">
+
+    <p id="mensajeImagen">
+        Selecciona una imagen desde tus archivos.
+    </p>
+
+    <button type="submit" id="guardar">
+        Agregar artesanía
+    </button>
+
+    <button type="button" onclick="limpiarFormulario()">
+        Cancelar edición
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Artesanías registradas</h2>
+
+<div id="listaAdmin"></div>
+
+</main>
+
+<script src="../Static/base.js"></script>
+
+<script>
+
+// PROTEGER ACCESO
+if (
+    typeof esAdministrador !== "function" ||
+    !esAdministrador()
+) {
+    alert("No tienes permiso para entrar a esta página.");
+    window.location.replace("../index.html");
+    throw new Error("Acceso denegado");
+}
+
+// CONFIGURACIÓN
+const CLAVE = "artesaniasVilla360";
+
+const nombresCategorias = {
+    ceramica: "🏺 Cerámica",
+    figuras: "🎎 Figuras",
+    accesorios: "📿 Accesorios",
+    cesteria: "🧺 Cestería"
+};
+
+let idEditando = null;
+let imagenActual = "";
+
+// OBTENER Y GUARDAR
+function obtenerArtesanias() {
+
+    return JSON.parse(
+        localStorage.getItem(CLAVE) || "[]"
+    );
+
+}
+
+function guardarArtesanias(datos) {
+
+    localStorage.setItem(
+        CLAVE,
+        JSON.stringify(datos)
+    );
+
+}
+
+// VISTA PREVIA DE IMAGEN
+document.getElementById("imagen").addEventListener(
+    "change",
+    function() {
+
+        const archivo = this.files[0];
+
+        if (!archivo) return;
+
+        if (!archivo.type.startsWith("image/")) {
+            alert("Selecciona una imagen válida.");
+            this.value = "";
+            return;
+        }
+
+        if (archivo.size > 2 * 1024 * 1024) {
+            alert("La imagen debe pesar menos de 2 MB.");
+            this.value = "";
+            return;
+        }
+
+        const lector = new FileReader();
+
+        lector.onload = function(e) {
+
+            imagenActual = e.target.result;
+
+            const vista = document.getElementById("vistaPrevia");
+
+            vista.src = imagenActual;
+            vista.style.display = "block";
+
+            document.getElementById("mensajeImagen").textContent =
+                "Imagen seleccionada correctamente.";
+
+        };
+
+        lector.readAsDataURL(archivo);
+
+    }
+);
+
+// AGREGAR O EDITAR
+document.getElementById("formArtesania").addEventListener(
+    "submit",
+    function(e) {
+
+        e.preventDefault();
+
+        const nombre = document.getElementById("nombre").value.trim();
+        const categoria = document.getElementById("categoria").value;
+        const descripcion = document.getElementById("descripcion").value.trim();
+        const representa = document.getElementById("representa").value.trim();
+
+        if (!nombre || !descripcion) {
+            alert("Completa el nombre y la descripción.");
+            return;
+        }
+
+        if (!imagenActual) {
+            alert("Selecciona una imagen para la artesanía.");
+            return;
+        }
+
+        const datos = obtenerArtesanias();
+
+        if (idEditando !== null) {
+
+            const posicion = datos.findIndex(
+                a => a.id === idEditando
+            );
+
+            if (posicion !== -1) {
+
+                datos[posicion] = {
+                    ...datos[posicion],
+                    nombre,
+                    categoria,
+                    descripcion,
+                    representa,
+                    imagen: imagenActual
+                };
+
+            }
+
+        } else {
+
+            datos.push({
+                id: Date.now(),
+                nombre,
+                categoria,
+                descripcion,
+                representa,
+                imagen: imagenActual
+            });
+
+        }
+
+        try {
+
+            guardarArtesanias(datos);
+
+            limpiarFormulario();
+            mostrarArtesanias();
+
+            alert("Artesanía guardada correctamente.");
+
+        } catch (error) {
+
+            alert(
+                "No se pudo guardar. El almacenamiento del navegador está lleno. Intenta usar una imagen más pequeña."
+            );
+
+        }
+
+    }
+);
+
+// MOSTRAR ARTESANÍAS
+function mostrarArtesanias() {
+
+    const lista = document.getElementById("listaAdmin");
+    const datos = obtenerArtesanias();
+
+    lista.innerHTML = "";
+
+    Object.keys(nombresCategorias).forEach(categoria => {
+
+        const grupo = document.createElement("section");
+        grupo.className = "grupo";
+
+        const tituloGrupo = document.createElement("h2");
+        tituloGrupo.textContent = nombresCategorias[categoria];
+
+        grupo.appendChild(tituloGrupo);
+
+        const elementos = datos.filter(
+            a => a.categoria === categoria
+        );
+
+        if (elementos.length === 0) {
+
+            const mensaje = document.createElement("p");
+            mensaje.textContent = "No hay artesanías en esta categoría.";
+            grupo.appendChild(mensaje);
+
+        }
+
+        elementos.forEach(artesania => {
+
+            const elemento = document.createElement("article");
+            elemento.className = "elemento";
+
+            const imagen = document.createElement("img");
+
+            imagen.src = artesania.imagen.startsWith("data:")
+                ? artesania.imagen
+                : "../" + artesania.imagen;
+
+            imagen.alt = artesania.nombre;
+
+            const info = document.createElement("div");
+            info.className = "info";
+
+            const nombre = document.createElement("h3");
+            nombre.textContent = artesania.nombre;
+
+            const descripcion = document.createElement("p");
+            descripcion.textContent = artesania.descripcion;
+
+            const representa = document.createElement("p");
+            representa.textContent =
+                "Representa: " + (artesania.representa || "");
+
+            const editar = document.createElement("button");
+            editar.textContent = "Editar";
+            editar.onclick = () => editarArtesania(artesania.id);
+
+            const eliminar = document.createElement("button");
+            eliminar.textContent = "Eliminar";
+            eliminar.className = "eliminar";
+            eliminar.onclick = () => eliminarArtesania(artesania.id);
+
+            info.append(
+                nombre,
+                descripcion,
+                representa,
+                editar,
+                eliminar
+            );
+
+            elemento.append(imagen, info);
+            grupo.appendChild(elemento);
+
+        });
+
+        lista.appendChild(grupo);
+
+    });
+
+}
+
+// EDITAR
+function editarArtesania(id) {
+
+    const artesania = obtenerArtesanias().find(
+        a => a.id === id
+    );
+
+    if (!artesania) return;
+
+    idEditando = id;
+
+    document.getElementById("nombre").value = artesania.nombre;
+    document.getElementById("categoria").value = artesania.categoria;
+    document.getElementById("descripcion").value = artesania.descripcion;
+    document.getElementById("representa").value = artesania.representa || "";
+
+    imagenActual = artesania.imagen;
+
+    const vista = document.getElementById("vistaPrevia");
+
+    vista.src = imagenActual.startsWith("data:")
+        ? imagenActual
+        : "../" + imagenActual;
+
+    vista.style.display = "block";
+
+    document.getElementById("mensajeImagen").textContent =
+        "Puedes conservar la imagen actual o seleccionar otra.";
+
+    document.getElementById("guardar").textContent =
+        "Guardar cambios";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+// ELIMINAR
+function eliminarArtesania(id) {
+
+    if (!confirm("¿Seguro que deseas eliminar esta artesanía?")) {
+        return;
+    }
+
+    const datos = obtenerArtesanias().filter(
+        a => a.id !== id
+    );
+
+    guardarArtesanias(datos);
+
+    if (idEditando === id) {
+        limpiarFormulario();
+    }
+
+    mostrarArtesanias();
+
+}
+
+// LIMPIAR
+function limpiarFormulario() {
+
+    document.getElementById("formArtesania").reset();
+
+    idEditando = null;
+    imagenActual = "";
+
+    document.getElementById("guardar").textContent =
+        "Agregar artesanía";
+
+    document.getElementById("vistaPrevia").style.display =
+        "none";
+
+    document.getElementById("mensajeImagen").textContent =
+        "Selecciona una imagen desde tus archivos.";
+
+}
+
+// INICIAR
+mostrarArtesanias();
+
+</script>
+
+</body>
+</html>

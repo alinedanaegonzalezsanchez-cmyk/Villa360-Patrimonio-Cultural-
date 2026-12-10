@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administrar Tradiciones | Villa 360</title>
+<link rel="stylesheet" href="../Static/estilos.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #f5eee3, #e8d5bd);
+    color: #4b3424;
+}
+
+header {
+    background: linear-gradient(120deg, #4b2e1e, #80552f);
+    color: white;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 { margin: 0; }
+
+.panel {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #fffdf9;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(75,46,30,.15);
+}
+
+h2 { color: #684326; }
+
+.btn-regresar, button {
+    display: inline-block;
+    padding: 11px 17px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    background: #80552f;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-regresar {
+    background: #e8c18b;
+    color: #4b2e1e;
+}
+
+button:hover, .btn-regresar:hover { opacity: .85; }
+
+#guardar { background: #557342; }
+.eliminar { background: #a83232; }
+.cancelar { background: #777; }
+
+form {
+    background: #f8f0e5;
+    padding: 22px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    margin: 13px 0 6px;
+    font-weight: bold;
+    color: #684326;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d6bea0;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+textarea { resize: vertical; }
+
+.oculto { display: none !important; }
+
+.elemento {
+    background: white;
+    border: 1px solid #eadbc8;
+    border-left: 5px solid #a87845;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.elemento h3 { color: #704728; }
+
+.elemento img {
+    width: 160px;
+    max-width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #4b2e1e;
+    color: white;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    .panel { margin: 15px 10px; padding: 16px; }
+    button { width: 100%; margin: 6px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Villa 360 | Tradiciones</h1>
+
+    <a href="../Templates/admin.html" class="btn-regresar">
+        ← Regresar al administrador
+    </a>
+</header>
+
+<main class="panel">
+
+    <h2>Administrar tradiciones mazahuas</h2>
+    <p id="bienvenida"></p>
+
+    <button type="button" onclick="mostrarFormulario()">
+        + Agregar nueva tradición
+    </button>
+
+    <section id="formulario" class="oculto">
+
+        <form id="formTradicion">
+            <h2 id="tituloFormulario">Nueva tradición</h2>
+
+            <input type="hidden" id="idTradicion">
+
+            <label for="nombre">Nombre de la tradición:</label>
+            <input type="text" id="nombre" required>
+
+            <label for="descripcion">Descripción:</label>
+            <textarea id="descripcion" rows="5" required></textarea>
+
+            <label for="fecha">Fecha o celebración:</label>
+            <input type="text" id="fecha"
+                   placeholder="Ejemplo: 2 de febrero">
+
+            <label for="imagen">Fotografía:</label>
+            <input type="file" id="imagen" accept="image/*">
+
+            <small>
+                La fotografía debe pesar máximo 1 MB.
+                Si editas una tradición y no eliges otra imagen,
+                se conservará la anterior.
+            </small>
+
+            <br><br>
+
+            <button type="submit" id="guardar">
+                Guardar tradición
+            </button>
+
+            <button type="button" class="cancelar"
+                    onclick="cancelarFormulario()">
+                Cancelar
+            </button>
+        </form>
+    </section>
+
+    <h2>Tradiciones registradas</h2>
+    <div id="listaTradiciones"></div>
+
+</main>
+
+<footer>
+    Villa 360 | Cultura e identidad Mazahua
+</footer>
+
+<script src="../Static/base.js"></script>
+
+<script>
+const CLAVE_TRADICIONES = "tradicionesVilla360";
+const CLAVE_VERSION = "tradicionesVilla360Version";
+
+const tradicionesIniciales = [
+    {
+        id: 101,
+        nombre: "Día de Muertos mazahua",
+        descripcion: "El Día de Muertos es una celebración en la que las familias recuerdan a sus seres queridos que han fallecido. Se preparan ofrendas con alimentos, frutas, velas y flores de cempasúchil. También se acostumbra visitar los panteones para llevar flores y honrar la memoria de quienes ya no están.",
+        fecha: "1 y 2 de noviembre",
+        imagen: ""
+    },
+    {
+        id: 102,
+        nombre: "Día de la Candelaria",
+        descripcion: "Cada 2 de febrero se celebra el Día de la Candelaria. En algunas comunidades se presenta y bendice al Niño Dios. También se acostumbra llevar semillas para pedir por una buena siembra y compartir tamales en familia.",
+        fecha: "2 de febrero",
+        imagen: ""
+    },
+    {
+        id: 103,
+        nombre: "Día de la Santa Cruz",
+        descripcion: "El 3 de mayo se celebra el Día de la Santa Cruz. En algunas comunidades se adornan cruces con flores y se colocan en las milpas para pedir protección para los cultivos, lluvia y buenas cosechas.",
+        fecha: "3 de mayo",
+        imagen: ""
+    },
+    {
+        id: 104,
+        nombre: "Fiesta de San Isidro Labrador",
+        descripcion: "Esta celebración está relacionada con el trabajo agrícola. Las familias y comunidades participan en actividades religiosas y peticiones de lluvia para favorecer el crecimiento del maíz y obtener buenas cosechas.",
+        fecha: "15 de mayo",
+        imagen: ""
+    },
+    {
+        id: 105,
+        nombre: "Fiestas patronales",
+        descripcion: "Las fiestas patronales se realizan en honor al santo o santa patrona de cada comunidad. Son momentos de unión y convivencia en los que pueden organizarse misas, procesiones, música, actividades culturales y reuniones familiares.",
+        fecha: "Depende de cada comunidad",
+        imagen: ""
+    },
+    {
+        id: 106,
+        nombre: "Navidad y posadas",
+        descripcion: "Durante diciembre las familias celebran la Navidad mediante reuniones, nacimientos, posadas y actividades religiosas. Estas celebraciones promueven la convivencia, la unión familiar y la participación de la comunidad.",
+        fecha: "Diciembre",
+        imagen: ""
+    }
+];
+
+// Actualizar los ejemplos anteriores una sola vez.
+// Conserva los registros adicionales con otros identificadores.
+function inicializarTradiciones() {
+    if (localStorage.getItem(CLAVE_VERSION) === "2") return;
+
+    let existentes = [];
+
+    try {
+        existentes = JSON.parse(
+            localStorage.getItem(CLAVE_TRADICIONES) || "[]"
+        );
+
+        if (!Array.isArray(existentes)) existentes = [];
+    } catch {
+        existentes = [];
+    }
+
+    const idsIniciales = [101, 102, 103, 104, 105, 106];
+
+    const adicionales = existentes.filter(
+        t => !idsIniciales.includes(Number(t.id))
+    );
+
+    guardarTradiciones([...tradicionesIniciales, ...adicionales]);
+
+    localStorage.setItem(CLAVE_VERSION, "2");
+}
+
+function obtenerTradiciones() {
+    try {
+        const datos = JSON.parse(
+            localStorage.getItem(CLAVE_TRADICIONES) || "[]"
+        );
+
+        return Array.isArray(datos) ? datos : [];
+    } catch {
+        return [];
+    }
+}
+
+function guardarTradiciones(datos) {
+    localStorage.setItem(CLAVE_TRADICIONES, JSON.stringify(datos));
+}
+
+// Protección de administrador
+if (typeof esAdministrador !== "function" || !esAdministrador()) {
+    alert("Solo los administradores pueden entrar.");
+    window.location.href = "../Templates/inicio.html";
+} else {
+    document.getElementById("bienvenida").textContent =
+        "Bienvenido: " +
+        (sessionStorage.getItem("nombreActivo") || "Administrador");
+}
+
+inicializarTradiciones();
+
+function mostrarFormulario() {
+    document.getElementById("formTradicion").reset();
+    document.getElementById("idTradicion").value = "";
+    document.getElementById("tituloFormulario").textContent =
+        "Agregar nueva tradición";
+
+    document.getElementById("formulario").classList.remove("oculto");
+    document.getElementById("formulario").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function cancelarFormulario() {
+    document.getElementById("formTradicion").reset();
+    document.getElementById("idTradicion").value = "";
+    document.getElementById("formulario").classList.add("oculto");
+}
+
+document.getElementById("formTradicion").addEventListener(
+    "submit",
+    async function(e) {
+        e.preventDefault();
+
+        const id = document.getElementById("idTradicion").value;
+        const nombre = document.getElementById("nombre").value.trim();
+        const descripcion = document.getElementById("descripcion").value.trim();
+        const fecha = document.getElementById("fecha").value.trim();
+        const archivo = document.getElementById("imagen").files[0];
+
+        if (!nombre || !descripcion) {
+            alert("Escribe el nombre y la descripción.");
+            return;
+        }
+
+        let tradiciones = obtenerTradiciones();
+        let imagen = "";
+
+        if (id) {
+            const anterior = tradiciones.find(
+                t => String(t.id) === String(id)
+            );
+
+            if (anterior) imagen = anterior.imagen || "";
+        }
+
+        if (archivo) {
+            if (!archivo.type.startsWith("image/")) {
+                alert("Selecciona una imagen válida.");
+                return;
+            }
+
+            if (archivo.size > 1024 * 1024) {
+                alert("La imagen debe pesar máximo 1 MB.");
+                return;
+            }
+
+            try {
+                imagen = await new Promise((resolve, reject) => {
+                    const lector = new FileReader();
+                    lector.onload = () => resolve(lector.result);
+                    lector.onerror = reject;
+                    lector.readAsDataURL(archivo);
+                });
+            } catch {
+                alert("No se pudo cargar la imagen.");
+                return;
+            }
+        }
+
+        const nuevaTradicion = {
+            id: id ? Number(id) : Date.now(),
+            nombre,
+            descripcion,
+            fecha,
+            imagen
+        };
+
+        if (id) {
+            tradiciones = tradiciones.map(t =>
+                String(t.id) === String(id) ? nuevaTradicion : t
+            );
+        } else {
+            tradiciones.push(nuevaTradicion);
+        }
+
+        try {
+            guardarTradiciones(tradiciones);
+            alert("Tradición guardada correctamente.");
+            cancelarFormulario();
+            cargarTradiciones();
+        } catch {
+            alert("No se pudo guardar. El almacenamiento puede estar lleno. Intenta usar una imagen más pequeña.");
+        }
+    }
+);
+
+function cargarTradiciones() {
+    const lista = document.getElementById("listaTradiciones");
+    lista.innerHTML = "";
+
+    const tradiciones = obtenerTradiciones();
+
+    if (tradiciones.length === 0) {
+        lista.textContent = "Todavía no hay tradiciones registradas.";
+        return;
+    }
+
+    tradiciones.forEach(t => {
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "elemento";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = t.nombre || "Tradición";
+
+        const descripcion = document.createElement("p");
+        descripcion.textContent = t.descripcion || "";
+
+        tarjeta.append(titulo, descripcion);
+
+        if (t.fecha) {
+            const fecha = document.createElement("p");
+            fecha.textContent = "Fecha: " + t.fecha;
+            tarjeta.appendChild(fecha);
+        }
+
+        if (t.imagen) {
+            const img = document.createElement("img");
+            img.src = t.imagen;
+            img.alt = t.nombre || "Imagen de tradición";
+            tarjeta.appendChild(img);
+        }
+
+        const editar = document.createElement("button");
+        editar.textContent = "Editar";
+        editar.onclick = () => editarTradicion(t.id);
+
+        const eliminar = document.createElement("button");
+        eliminar.textContent = "Eliminar";
+        eliminar.className = "eliminar";
+        eliminar.onclick = () => eliminarTradicion(t.id);
+
+        tarjeta.append(editar, eliminar);
+        lista.appendChild(tarjeta);
+    });
+}
+
+function editarTradicion(id) {
+    const t = obtenerTradiciones().find(
+        x => String(x.id) === String(id)
+    );
+
+    if (!t) return;
+
+    document.getElementById("idTradicion").value = t.id;
+    document.getElementById("nombre").value = t.nombre || "";
+    document.getElementById("descripcion").value = t.descripcion || "";
+    document.getElementById("fecha").value = t.fecha || "";
+    document.getElementById("imagen").value = "";
+
+    document.getElementById("tituloFormulario").textContent =
+        "Editar tradición";
+
+    document.getElementById("formulario").classList.remove("oculto");
+    document.getElementById("formulario").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function eliminarTradicion(id) {
+    if (!confirm("¿Deseas eliminar esta tradición?")) return;
+
+    const nuevas = obtenerTradiciones().filter(
+        t => String(t.id) !== String(id)
+    );
+
+    try {
+        guardarTradiciones(nuevas);
+        alert("Tradición eliminada.");
+        cargarTradiciones();
+    } catch {
+        alert("No se pudo eliminar la tradición.");
+    }
+}
+
+cargarTradiciones();
+</script>
+
+</body>
+</html>

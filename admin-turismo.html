@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar Turismo | Villa 360</title>
+    <link rel="stylesheet" href="../Static/estilos.css">
+
+    <style>
+        .admin-turismo {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .formulario-turismo,
+        .item-turismo {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px #00000018;
+        }
+
+        .formulario-turismo label {
+            display: block;
+            margin: 12px 0 5px;
+            font-weight: bold;
+        }
+
+        .formulario-turismo input,
+        .formulario-turismo textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+        }
+
+        .formulario-turismo textarea {
+            min-height: 100px;
+        }
+
+        .lista-admin-turismo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .item-turismo img {
+            width: 100%;
+            max-height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .fotos-admin {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .foto-admin {
+            border: 1px solid #ddd;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .foto-admin img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+        }
+
+        .acciones-turismo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        button {
+            padding: 9px 13px;
+            cursor: pointer;
+        }
+
+        #mensajeTurismo {
+            font-weight: bold;
+        }
+
+        .aviso-turismo {
+            display: block;
+            margin-top: 5px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <div class="logo">
+        <img src="../Static/Imagenes/Logotipo mazahua.jpeg" alt="Logotipo de Villa 360">
+        <div>
+            <h2>Villa 360</h2>
+            <p>Administrar lugares turísticos</p>
+        </div>
+    </div>
+
+    <a href="../Templates/turismo.html" class="btn-regresar">← Ver turismo</a>
+</header>
+
+<main class="admin-turismo">
+    <h1>Administración de Turismo</h1>
+    <p>Agrega lugares, edita sus fichas y administra las imágenes de cada galería.</p>
+
+    <form id="formularioTurismo" class="formulario-turismo">
+        <h2 id="tituloFormulario">Agregar lugar turístico</h2>
+        <input type="hidden" id="idLugar">
+
+        <label for="nombreLugar">Nombre del lugar</label>
+        <input id="nombreLugar" required maxlength="150">
+
+        <label for="descripcionLugar">Descripción</label>
+        <textarea id="descripcionLugar" required></textarea>
+
+        <label for="ubicacionLugar">Ubicación</label>
+        <input id="ubicacionLugar" required>
+
+        <label for="mapaLugar">Enlace de Google Maps</label>
+        <input type="url" id="mapaLugar" placeholder="https://www.google.com/maps/...">
+
+        <label for="imagenLugar">Imagen principal</label>
+        <input type="file" id="imagenLugar" accept="image/jpeg,image/png,image/webp">
+        <small class="aviso-turismo">
+            Selecciona una imagen de hasta 10 MB. Se guardará en el almacenamiento de imágenes del navegador.
+        </small>
+
+        <label for="imagenesGaleria">Agregar imágenes a esta galería</label>
+        <input type="file" id="imagenesGaleria" accept="image/jpeg,image/png,image/webp" multiple>
+        <small class="aviso-turismo">
+            Puedes seleccionar varias imágenes, de hasta 10 MB cada una.
+        </small>
+
+        <div id="fotosActuales" class="fotos-admin"></div>
+
+        <div class="acciones-turismo">
+            <button type="submit" id="btnGuardarLugar">Guardar lugar</button>
+            <button type="button" id="btnCancelar" hidden>Cancelar</button>
+        </div>
+
+        <p id="mensajeTurismo" role="status"></p>
+    </form>
+
+    <h2>Lugares registrados</h2>
+    <section id="listaAdminTurismo" class="lista-admin-turismo"></section>
+</main>
+
+<script src="../Static/base.js"></script>
+<script src="../Static/turismo.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    if (typeof esAdministrador !== "function" || !esAdministrador()) {
+        alert("Debes iniciar sesión como administrador para entrar aquí.");
+        window.location.href = "../Templates/admin.html";
+        return;
+    }
+
+    const formulario = document.getElementById("formularioTurismo");
+    const idLugar = document.getElementById("idLugar");
+    const nombre = document.getElementById("nombreLugar");
+    const descripcion = document.getElementById("descripcionLugar");
+    const ubicacion = document.getElementById("ubicacionLugar");
+    const mapa = document.getElementById("mapaLugar");
+    const imagen = document.getElementById("imagenLugar");
+    const archivosGaleria = document.getElementById("imagenesGaleria");
+    const fotosActuales = document.getElementById("fotosActuales");
+    const lista = document.getElementById("listaAdminTurismo");
+    const mensaje = document.getElementById("mensajeTurismo");
+    const tituloFormulario = document.getElementById("tituloFormulario");
+    const btnGuardar = document.getElementById("btnGuardarLugar");
+    const btnCancelar = document.getElementById("btnCancelar");
+
+    let imagenActual = "";
+    let fotos = [];
+    let archivosNuevosGaleria = [];
+
+    function mostrarMensaje(texto) {
+        mensaje.textContent = texto;
+    }
+
+    function validarArchivo(archivo) {
+        if (!archivo) return;
+
+        const tiposPermitidos = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!tiposPermitidos.includes(archivo.type)) {
+            throw new Error("Selecciona imágenes JPG, PNG o WEBP.");
+        }
+
+        if (archivo.size > 10 * 1024 * 1024) {
+            throw new Error("Cada imagen debe pesar como máximo 10 MB.");
+        }
+    }
+
+    async function guardarArchivo(archivo) {
+        validarArchivo(archivo);
+
+        if (!archivo) return "";
+
+        if (typeof guardarImagenTurismoEnBD !== "function") {
+            throw new Error("No se encontró la función para guardar imágenes. Revisa turismo.js.");
+        }
+
+        return await guardarImagenTurismoEnBD(archivo);
+    }
+
+    async function obtenerSrcImagen(referencia) {
+        if (!referencia) {
+            return "../Static/Imagenes/Fondo turismo.jpeg";
+        }
+
+        if (typeof obtenerImagenTurismoDeBD === "function") {
+            return await obtenerImagenTurismoDeBD(referencia);
+        }
+
+        return referencia;
+    }
+
+    async function mostrarFotos() {
+        fotosActuales.innerHTML = "";
+
+        if (fotos.length === 0 && archivosNuevosGaleria.length === 0) {
+            fotosActuales.textContent = "La galería todavía no tiene imágenes.";
+            return;
+        }
+
+        for (let indice = 0; indice < fotos.length; indice++) {
+            const referencia = fotos[indice];
+            const bloque = document.createElement("div");
+            bloque.className = "foto-admin";
+
+            const img = document.createElement("img");
+            img.alt = "Imagen de galería " + (indice + 1);
+            img.src = await obtenerSrcImagen(referencia);
+
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.textContent = "Quitar imagen";
+            boton.addEventListener("click", () => {
+                fotos.splice(indice, 1);
+                mostrarFotos();
+            });
+
+            bloque.append(img, boton);
+            fotosActuales.appendChild(bloque);
+        }
+
+        archivosNuevosGaleria.forEach((archivo, indice) => {
+            const bloque = document.createElement("div");
+            bloque.className = "foto-admin";
+
+            const img = document.createElement("img");
+            img.src = URL.createObjectURL(archivo);
+            img.alt = "Nueva imagen de galería " + (indice + 1);
+
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.textContent = "Quitar imagen";
+            boton.addEventListener("click", () => {
+                URL.revokeObjectURL(img.src);
+                archivosNuevosGaleria.splice(indice, 1);
+                mostrarFotos();
+            });
+
+            bloque.append(img, boton);
+            fotosActuales.appendChild(bloque);
+        });
+    }
+
+    function limpiarFormulario() {
+        formulario.reset();
+        idLugar.value = "";
+        imagenActual = "";
+        fotos = [];
+
+        archivosNuevosGaleria.forEach(archivo => {
+            // Los archivos seleccionados aún no se guardan en IndexedDB.
+            // No es necesario borrarlos del almacenamiento.
+        });
+
+        archivosNuevosGaleria = [];
+        tituloFormulario.textContent = "Agregar lugar turístico";
+        btnGuardar.textContent = "Guardar lugar";
+        btnCancelar.hidden = true;
+        mostrarMensaje("");
+        mostrarFotos();
+    }
+
+    function prepararEdicion(lugar, editarGaleria = false) {
+        idLugar.value = lugar.id;
+        nombre.value = lugar.nombre || "";
+        descripcion.value = lugar.descripcion || "";
+        ubicacion.value = lugar.ubicacion || "";
+        mapa.value = lugar.mapa || "";
+        imagenActual = lugar.imagen || "";
+
+        fotos = Array.isArray(lugar.imagenesGaleria)
+            ? [...lugar.imagenesGaleria]
+            : [];
+
+        archivosNuevosGaleria = [];
+
+        tituloFormulario.textContent = editarGaleria
+            ? "Editar galería: " + lugar.nombre
+            : "Editar ficha: " + lugar.nombre;
+
+        btnGuardar.textContent = editarGaleria
+            ? "Guardar galería"
+            : "Guardar cambios";
+
+        btnCancelar.hidden = false;
+        mostrarFotos();
+        formulario.scrollIntoView({ behavior: "smooth" });
+
+        mostrarMensaje(
+            editarGaleria
+                ? "Agrega imágenes o quita las actuales y guarda la galería."
+                : "Edita los datos de la ficha y guarda los cambios."
+        );
+    }
+
+    async function cargarLista() {
+        lista.innerHTML = "";
+        const lugares = obtenerLugaresTurismo();
+
+        if (!lugares.length) {
+            lista.textContent = "Todavía no hay lugares registrados.";
+            return;
+        }
+
+        for (const lugar of lugares) {
+            const tarjeta = document.createElement("article");
+            tarjeta.className = "item-turismo";
+
+            const img = document.createElement("img");
+            img.src = await obtenerSrcImagen(
+                lugar.imagen || "../Static/Imagenes/Fondo turismo.jpeg"
+            );
+            img.alt = lugar.nombre;
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = lugar.nombre;
+
+            const resumen = document.createElement("p");
+            resumen.textContent = lugar.ubicacion || "";
+
+            const cantidad = document.createElement("p");
+            cantidad.textContent = "Imágenes en galería: " +
+                (lugar.imagenesGaleria || []).length;
+
+            const acciones = document.createElement("div");
+            acciones.className = "acciones-turismo";
+
+            const editarFicha = document.createElement("button");
+            editarFicha.type = "button";
+            editarFicha.textContent = "Editar ficha";
+            editarFicha.addEventListener("click", () => prepararEdicion(lugar));
+
+            const editarGaleria = document.createElement("button");
+            editarGaleria.type = "button";
+            editarGaleria.textContent = "Editar galería";
+            editarGaleria.addEventListener("click", () => prepararEdicion(lugar, true));
+
+            const eliminar = document.createElement("button");
+            eliminar.type = "button";
+            eliminar.textContent = "Eliminar lugar";
+            eliminar.addEventListener("click", () => {
+                if (!confirm("¿Eliminar " + lugar.nombre + "?")) return;
+
+                if (eliminarLugarTurismo(lugar.id)) {
+                    cargarLista();
+                    limpiarFormulario();
+                    mostrarMensaje("Lugar eliminado.");
+                } else {
+                    mostrarMensaje("No se pudo eliminar el lugar.");
+                }
+            });
+
+            acciones.append(editarFicha, editarGaleria, eliminar);
+            tarjeta.append(img, titulo, resumen, cantidad, acciones);
+            lista.appendChild(tarjeta);
+        }
+    }
+
+    archivosGaleria.addEventListener("change", () => {
+        try {
+            const seleccionados = [...archivosGaleria.files];
+
+            seleccionados.forEach(validarArchivo);
+            archivosNuevosGaleria.push(...seleccionados);
+
+            archivosGaleria.value = "";
+            mostrarFotos();
+
+            mostrarMensaje("Imágenes agregadas. Pulsa Guardar para conservar los cambios.");
+        } catch (error) {
+            archivosGaleria.value = "";
+            mostrarMensaje(error.message);
+        }
+    });
+
+    formulario.addEventListener("submit", async event => {
+        event.preventDefault();
+        btnGuardar.disabled = true;
+
+        try {
+            if (!nombre.value.trim() || !descripcion.value.trim() || !ubicacion.value.trim()) {
+                mostrarMensaje("Completa el nombre, descripción y ubicación.");
+                return;
+            }
+
+            let nuevaImagenPrincipal = imagenActual;
+
+            if (imagen.files[0]) {
+                nuevaImagenPrincipal = await guardarArchivo(imagen.files[0]);
+            }
+
+            const nuevasReferenciasGaleria = [];
+
+            for (const archivo of archivosNuevosGaleria) {
+                nuevasReferenciasGaleria.push(await guardarArchivo(archivo));
+            }
+
+            const lugar = {
+                nombre: nombre.value.trim(),
+                descripcion: descripcion.value.trim(),
+                ubicacion: ubicacion.value.trim(),
+                mapa: mapa.value.trim(),
+                imagen: nuevaImagenPrincipal,
+                imagenesGaleria: [...fotos, ...nuevasReferenciasGaleria]
+            };
+
+            const guardado = idLugar.value
+                ? editarLugarTurismo(idLugar.value, lugar)
+                : agregarLugarTurismo(lugar);
+
+            if (guardado) {
+                mostrarMensaje(idLugar.value ? "Cambios guardados." : "Lugar agregado.");
+                limpiarFormulario();
+                await cargarLista();
+            } else {
+                mostrarMensaje("No se pudieron guardar los cambios.");
+            }
+        } catch (error) {
+            mostrarMensaje(error.message || "Ocurrió un error al guardar.");
+        } finally {
+            btnGuardar.disabled = false;
+        }
+    });
+
+    btnCancelar.addEventListener("click", limpiarFormulario);
+
+    cargarLista();
+    mostrarFotos();
+});
+</script>
+</body>
+</html>

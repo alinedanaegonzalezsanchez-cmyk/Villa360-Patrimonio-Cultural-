@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administrar textiles | Villa 360</title>
+
+<link rel="stylesheet" href="../Static/estilos.css">
+
+<style>
+.panel {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.12);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 11px;
+    margin: 8px 0 15px;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 10px 16px;
+    margin: 5px;
+    border: 0;
+    border-radius: 7px;
+    background: #80552f;
+    color: white;
+    cursor: pointer;
+}
+
+.eliminar {
+    background: #a83232;
+}
+
+.elemento {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.elemento img {
+    width: 130px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #f8f8f8;
+}
+
+.info {
+    flex: 1;
+    min-width: 0;
+}
+
+#vistaPrevia {
+    max-width: 200px;
+    max-height: 180px;
+    display: none;
+    margin: 10px 0;
+    border-radius: 8px;
+    object-fit: contain;
+    background: #f8f8f8;
+}
+
+@media(max-width:600px) {
+    .elemento {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Villa 360 - Administración de textiles</h2>
+
+    <a href="../Templates/admin.html" class="btn-regresar">
+        ← Regresar al administrador
+    </a>
+</header>
+
+<main class="panel">
+
+<h1>Agregar o modificar textiles</h1>
+
+<form id="formTextil">
+
+    <label>Nombre del textil</label>
+    <input type="text" id="nombre" required>
+
+    <label>Descripción e información</label>
+    <textarea id="descripcion" rows="5" required></textarea>
+
+    <label>Imagen del textil</label>
+    <input type="file" id="imagen" accept="image/*">
+
+    <img id="vistaPrevia" alt="Vista previa">
+
+    <p id="mensajeImagen">
+        Selecciona una imagen desde tus archivos.
+        Si estás editando, puedes conservar la imagen actual.
+    </p>
+
+    <button type="submit" id="guardar">
+        Agregar textil
+    </button>
+
+    <button type="button" onclick="limpiarFormulario()">
+        Cancelar edición
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Textiles registrados</h2>
+
+<section id="listaAdmin"></section>
+
+</main>
+
+<script src="../Static/base.js"></script>
+
+<script>
+
+// PROTEGER EL PANEL
+if (
+    typeof esAdministrador !== "function" ||
+    !esAdministrador()
+) {
+
+    alert("No tienes permiso para entrar a esta página.");
+    window.location.replace("../index.html");
+
+    throw new Error("Acceso denegado");
+
+}
+
+// ALMACENAMIENTO
+const CLAVE_TEXTILES = "textilesVilla360";
+
+const textilesIniciales = [
+{
+    id: 101,
+    nombre: "Rebozo Mazahua",
+    imagen: "../Imagenes/rebozos.jpg",
+    descripcion: "El rebozo es una prenda tradicional que puede elaborarse mediante técnicas artesanales. Sus diseños y colores forman parte de la vestimenta y expresión cultural de la región."
+},
+{
+    id: 102,
+    nombre: "Falda Mazahua",
+    imagen: "../Imagenes/falda.jpg",
+    descripcion: "Las faldas tradicionales forman parte de la vestimenta mazahua. Se distinguen por sus colores, formas y detalles que representan las costumbres de la comunidad."
+},
+{
+    id: 103,
+    nombre: "Huipil",
+    imagen: "../Imagenes/huipil.jpg",
+    descripcion: "Es una prenda tradicional que destaca por sus bordados y diseños. Su elaboración representa el conocimiento y la creatividad artesanal."
+},
+{
+    id: 104,
+    nombre: "Servilletas Bordadas",
+    imagen: "../Imagenes/servilletas.jpg",
+    descripcion: "Son piezas textiles decoradas con bordados y motivos tradicionales. Se utilizan en diferentes actividades del hogar y celebraciones."
+}
+];
+
+// INICIALIZAR
+function inicializarTextiles() {
+
+    if (localStorage.getItem(CLAVE_TEXTILES) === null) {
+
+        localStorage.setItem(
+            CLAVE_TEXTILES,
+            JSON.stringify(textilesIniciales)
+        );
+
+    }
+
+}
+
+// OBTENER
+function obtenerTextiles() {
+
+    try {
+
+        const datos = JSON.parse(
+            localStorage.getItem(CLAVE_TEXTILES) || "[]"
+        );
+
+        return Array.isArray(datos) ? datos : [];
+
+    } catch (error) {
+
+        console.error("Error al leer textiles:", error);
+        return [];
+
+    }
+
+}
+
+// GUARDAR
+function guardarTextiles(textiles) {
+
+    localStorage.setItem(
+        CLAVE_TEXTILES,
+        JSON.stringify(textiles)
+    );
+
+}
+
+let idEditando = null;
+let imagenActual = "";
+
+// VISTA PREVIA
+document.getElementById("imagen").addEventListener("change", function() {
+
+    const archivo = this.files[0];
+
+    if (!archivo) return;
+
+    if (!archivo.type.startsWith("image/")) {
+
+        alert("Selecciona un archivo de imagen válido.");
+        this.value = "";
+        return;
+
+    }
+
+    if (archivo.size > 3 * 1024 * 1024) {
+
+        alert("La imagen debe pesar menos de 3 MB.");
+        this.value = "";
+        return;
+
+    }
+
+    const lector = new FileReader();
+
+    lector.onload = function(e) {
+
+        imagenActual = e.target.result;
+
+        const vista = document.getElementById("vistaPrevia");
+
+        vista.src = imagenActual;
+        vista.style.display = "block";
+
+        document.getElementById("mensajeImagen").textContent =
+            "Imagen seleccionada correctamente.";
+
+    };
+
+    lector.readAsDataURL(archivo);
+
+});
+
+// AGREGAR O EDITAR
+document.getElementById("formTextil").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombre").value.trim();
+
+    const descripcion = document.getElementById("descripcion").value.trim();
+
+    if (!nombre || !descripcion) {
+
+        alert("Completa el nombre y la descripción.");
+        return;
+
+    }
+
+    if (!imagenActual) {
+
+        alert("Selecciona una imagen para el textil.");
+        return;
+
+    }
+
+    const textiles = obtenerTextiles();
+
+    if (idEditando !== null) {
+
+        const posicion = textiles.findIndex(
+            t => t.id === idEditando
+        );
+
+        if (posicion !== -1) {
+
+            textiles[posicion] = {
+                ...textiles[posicion],
+                nombre: nombre,
+                descripcion: descripcion,
+                imagen: imagenActual
+            };
+
+        }
+
+    } else {
+
+        textiles.push({
+
+            id: Date.now(),
+            nombre: nombre,
+            descripcion: descripcion,
+            imagen: imagenActual
+
+        });
+
+    }
+
+    try {
+
+        guardarTextiles(textiles);
+
+        limpiarFormulario();
+        mostrarTextiles();
+
+        alert("Textil guardado correctamente.");
+
+    } catch (error) {
+
+        alert("No se pudo guardar. La imagen podría ser demasiado grande para el almacenamiento del navegador.");
+
+        console.error(error);
+
+    }
+
+});
+
+// MOSTRAR TEXTILES
+function mostrarTextiles() {
+
+    const lista = document.getElementById("listaAdmin");
+
+    const textiles = obtenerTextiles();
+
+    lista.innerHTML = "";
+
+    if (textiles.length === 0) {
+
+        lista.innerHTML = "<p>No hay textiles registrados.</p>";
+        return;
+
+    }
+
+    textiles.forEach(textil => {
+
+        const elemento = document.createElement("div");
+
+        elemento.className = "elemento";
+
+        const imagen = document.createElement("img");
+
+        imagen.src = textil.imagen || "";
+        imagen.alt = textil.nombre || "Textil";
+
+        imagen.onerror = function() {
+            this.style.display = "none";
+        };
+
+        const info = document.createElement("div");
+
+        info.className = "info";
+
+        const titulo = document.createElement("h3");
+
+        titulo.textContent = textil.nombre;
+
+        const descripcion = document.createElement("p");
+
+        descripcion.textContent = textil.descripcion;
+
+        const editar = document.createElement("button");
+
+        editar.textContent = "Editar";
+
+        editar.onclick = () => editarTextil(textil.id);
+
+        const eliminar = document.createElement("button");
+
+        eliminar.textContent = "Eliminar";
+
+        eliminar.className = "eliminar";
+
+        eliminar.onclick = () => eliminarTextil(textil.id);
+
+        info.append(
+            titulo,
+            descripcion,
+            editar,
+            eliminar
+        );
+
+        elemento.append(imagen, info);
+
+        lista.appendChild(elemento);
+
+    });
+
+}
+
+// EDITAR
+function editarTextil(id) {
+
+    const textil = obtenerTextiles().find(
+        t => t.id === id
+    );
+
+    if (!textil) return;
+
+    idEditando = id;
+
+    document.getElementById("nombre").value = textil.nombre;
+
+    document.getElementById("descripcion").value = textil.descripcion;
+
+    imagenActual = textil.imagen;
+
+    const vista = document.getElementById("vistaPrevia");
+
+    vista.src = imagenActual;
+
+    vista.style.display = "block";
+
+    document.getElementById("mensajeImagen").textContent =
+        "Imagen actual. Puedes conservarla o seleccionar otra.";
+
+    document.getElementById("guardar").textContent =
+        "Guardar cambios";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+// ELIMINAR
+function eliminarTextil(id) {
+
+    if (!confirm("¿Seguro que deseas eliminar este textil?")) {
+        return;
+    }
+
+    const textiles = obtenerTextiles().filter(
+        t => t.id !== id
+    );
+
+    guardarTextiles(textiles);
+
+    if (idEditando === id) {
+        limpiarFormulario();
+    }
+
+    mostrarTextiles();
+
+}
+
+// LIMPIAR FORMULARIO
+function limpiarFormulario() {
+
+    document.getElementById("formTextil").reset();
+
+    idEditando = null;
+
+    imagenActual = "";
+
+    document.getElementById("guardar").textContent =
+        "Agregar textil";
+
+    document.getElementById("vistaPrevia").style.display =
+        "none";
+
+    document.getElementById("vistaPrevia").src = "";
+
+    document.getElementById("mensajeImagen").textContent =
+        "Selecciona una imagen desde tus archivos.";
+
+}
+
+// INICIAR
+inicializarTextiles();
+mostrarTextiles();
+
+</script>
+
+</body>
+</html>
