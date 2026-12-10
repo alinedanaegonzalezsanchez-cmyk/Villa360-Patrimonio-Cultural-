@@ -1,0 +1,930 @@
+{% load static %}
+{% static 'Imagenes/Fondo turismo.jpeg' as fondo_predeterminado %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Turismo | Villa 360</title>
+
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #f7f5ef;
+        }
+
+        /* PORTADA */
+
+        .hero {
+            min-height: 290px;
+            height: 290px;
+            padding: 35px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-position: center;
+            background-size: cover;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero > div {
+            max-width: 850px;
+            position: relative;
+            z-index: 1;
+            padding: 25px;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: clamp(32px, 5vw, 48px);
+            margin: 0 0 15px;
+            text-shadow: 2px 3px 8px rgba(0, 0, 0, .65);
+        }
+
+        .hero p {
+            color: white;
+            font-size: 17px;
+            line-height: 1.7;
+            margin: 0 auto;
+            max-width: 750px;
+            text-shadow: 1px 2px 5px rgba(0, 0, 0, .8);
+        }
+
+        /* CONTENEDOR GENERAL */
+
+        .turismo-contenedor {
+            width: min(1180px, 92%);
+            margin: 35px auto 55px;
+        }
+
+        /* INTRODUCCIÓN */
+
+        .turismo-introduccion {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 35px;
+            text-align: center;
+            border: 1px solid #e9e1d3;
+            box-shadow: 0 5px 18px rgba(65, 49, 29, .07);
+        }
+
+        .turismo-introduccion h2 {
+            color: #704326;
+            font-size: 27px;
+            margin: 0 0 13px;
+        }
+
+        .turismo-introduccion p {
+            max-width: 850px;
+            margin: auto;
+            color: #5f5b54;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .turismo-linea {
+            width: 75px;
+            height: 4px;
+            background: #bd8747;
+            border-radius: 10px;
+            margin: 15px auto 18px;
+        }
+
+        /* BUSCADOR */
+
+        .buscador-lugares {
+            text-align: center;
+            margin: 45px 0 30px;
+        }
+
+        .buscador-lugares h2 {
+            color: #704326;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .buscador-lugares p {
+            color: #6c665e;
+            margin-bottom: 18px;
+        }
+
+        .buscador-caja {
+            position: relative;
+            max-width: 620px;
+            width: 100%;
+            margin: auto;
+        }
+
+        .buscador-caja span {
+            position: absolute;
+            left: 17px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 19px;
+        }
+
+        .buscador-lugares input {
+            width: 100%;
+            padding: 15px 18px 15px 48px;
+            border: 2px solid #e4d5c1;
+            border-radius: 30px;
+            background: white;
+            font-size: 15px;
+            outline: none;
+            transition: .3s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .05);
+        }
+
+        .buscador-lugares input:focus {
+            border-color: #a56b36;
+            box-shadow: 0 0 0 4px rgba(165, 107, 54, .12);
+        }
+
+        .contador-lugares {
+            margin-top: 15px;
+            color: #795637;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* TARJETAS */
+
+        .grid-turismo {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .card-turismo {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow: hidden;
+            background: white;
+            border-radius: 17px;
+            border: 1px solid #e9e1d5;
+            box-shadow: 0 5px 18px rgba(53, 39, 24, .09);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .card-turismo:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 13px 28px rgba(53, 39, 24, .16);
+        }
+
+        .imagen-card {
+            width: 100%;
+            height: 225px;
+            object-fit: cover;
+            display: block;
+            transition: transform .5s ease;
+        }
+
+        .imagen-contenedor {
+            height: 225px;
+            overflow: hidden;
+            position: relative;
+            background: #e8dfd1;
+        }
+
+        .card-turismo:hover .imagen-card {
+            transform: scale(1.04);
+        }
+
+        .etiqueta-turismo {
+            position: absolute;
+            bottom: 13px;
+            left: 13px;
+            background: rgba(77, 53, 30, .88);
+            color: white;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .contenido-card {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .contenido-card h2 {
+            color: #704326;
+            font-size: 20px;
+            line-height: 1.4;
+            margin: 0 0 13px;
+        }
+
+        .contenido-card p {
+            color: #625e57;
+            line-height: 1.7;
+            font-size: 14px;
+            margin: 0 0 14px;
+        }
+
+        .ubicacion-card {
+            background: #f8f4ed;
+            border-left: 3px solid #bd8747;
+            border-radius: 5px;
+            padding: 11px;
+            margin-top: auto;
+            margin-bottom: 17px;
+            color: #5c5043;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .ubicacion-card strong {
+            color: #704326;
+        }
+
+        .enlace-mapa {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: #81532d;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 10px;
+            border: 1px solid #d9c4a8;
+            border-radius: 9px;
+            margin-bottom: 10px;
+            transition: .3s;
+        }
+
+        .enlace-mapa:hover {
+            background: #f5eadb;
+            color: #5b351c;
+        }
+
+        .btn-galeria {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            background: #79502f;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn-galeria:hover {
+            background: #a16c3b;
+            transform: translateY(-2px);
+        }
+
+        /* MENSAJES */
+
+        .sin-resultados {
+            text-align: center;
+            padding: 30px 15px;
+            color: #795637;
+            background: white;
+            border-radius: 15px;
+            border: 1px dashed #c8ad8b;
+            margin: 25px 0;
+        }
+
+        /* GALERÍAS */
+
+        .galeria-lugar {
+            display: none;
+        }
+
+        .galeria-lugar.activa {
+            display: block;
+        }
+
+        .galeria-encabezado {
+            background: white;
+            padding: 28px;
+            border-radius: 17px;
+            border: 1px solid #e9e1d5;
+            box-shadow: 0 5px 18px rgba(53, 39, 24, .07);
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .galeria-encabezado h2 {
+            color: #704326;
+            font-size: 27px;
+            margin: 0 0 12px;
+        }
+
+        .galeria-encabezado p {
+            color: #625e57;
+            line-height: 1.7;
+        }
+
+        .galeria-fotos {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .galeria-fotos img {
+            width: 100%;
+            height: 245px;
+            object-fit: cover;
+            display: block;
+            border-radius: 13px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .12);
+            transition: transform .3s ease;
+        }
+
+        .galeria-fotos img:hover {
+            transform: scale(1.025);
+        }
+
+        .mensaje-galeria-vacia {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 35px;
+            background: white;
+            border-radius: 14px;
+            color: #795637;
+        }
+
+        .btn-volver-galeria {
+            display: block;
+            width: fit-content;
+            margin: 25px auto;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 25px;
+            background: #79502f;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn-volver-galeria:hover {
+            background: #a16c3b;
+        }
+
+        /* MENSAJE FINAL */
+
+        .turismo-final {
+            background: linear-gradient(135deg, #704326, #9c7046);
+            color: white;
+            padding: 35px 25px;
+            text-align: center;
+            border-radius: 18px;
+            margin-top: 55px;
+        }
+
+        .turismo-final h2 {
+            margin: 0 0 13px;
+            font-size: 25px;
+        }
+
+        .turismo-final p {
+            max-width: 850px;
+            margin: auto;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .grid-turismo {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .galeria-fotos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                height: 260px;
+                min-height: 260px;
+                padding: 20px 12px;
+            }
+
+            .hero > div {
+                padding: 15px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .turismo-contenedor {
+                width: 92%;
+                margin-top: 22px;
+            }
+
+            .turismo-introduccion {
+                padding: 22px 17px;
+            }
+
+            .turismo-introduccion h2,
+            .buscador-lugares h2 {
+                font-size: 22px;
+            }
+
+            .grid-turismo {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .imagen-contenedor,
+            .imagen-card {
+                height: 220px;
+            }
+
+            .contenido-card {
+                padding: 19px;
+            }
+
+            .galeria-fotos {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .galeria-fotos img {
+                height: 230px;
+            }
+
+            .galeria-encabezado {
+                padding: 22px 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado-img">
+
+        <div class="logo">
+            
+            {% include "logotipo.html" %}
+
+            <div>
+                <h2>Villa 360</h2>
+                <p>Cultura Mazahua</p>
+            </div>
+        </div>
+
+        <!-- ESTE BOTÓN SOLO SE MUESTRA EN LA LISTA DE LUGARES -->
+        <a href="{% url 'inicio' %}" class="btn-regresar">
+            ← Regresar
+        </a>
+
+    </header>
+
+    <!-- PORTADA -->
+    <section
+        class="hero"
+        data-fondo="{% if fondo and fondo.imagen %}{{ fondo.imagen.url }}{% else %}{{ fondo_predeterminado }}{% endif %}"
+    >
+
+        <div>
+            <h1>Lugares Turísticos</h1>
+
+            <p>
+                Descubre los atractivos naturales, históricos y culturales
+                de Villa de Allende, Estado de México. Explora sus paisajes,
+                conoce sus comunidades y disfruta de su riqueza.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="turismo-contenedor" id="contenidoPrincipal">
+
+        <!-- INTRODUCCIÓN -->
+        <section class="turismo-introduccion">
+
+            <h2>Conoce Villa de Allende</h2>
+
+            <div class="turismo-linea"></div>
+
+            <p>
+                Villa de Allende cuenta con una gran riqueza natural y cultural.
+                Sus bosques, espacios recreativos, templos y comunidades forman
+                parte de su identidad.
+
+                En esta sección podrás conocer algunos de sus lugares turísticos,
+                consultar su ubicación y descubrir qué los hace especiales.
+            </p>
+
+        </section>
+
+        <!-- BUSCADOR -->
+        <section class="buscador-lugares">
+
+            <h2>Encuentra tu próximo destino</h2>
+
+            <p>
+                Explora los lugares turísticos de nuestro municipio.
+            </p>
+
+            <div class="buscador-caja">
+                <span>🔎</span>
+
+                <input
+                    type="search"
+                    id="buscarLugar"
+                    placeholder="Buscar lugares turísticos..."
+                    aria-label="Buscar lugares turísticos"
+                >
+            </div>
+
+            <p id="contadorLugares" class="contador-lugares">
+                Mostrando lugares turísticos.
+            </p>
+
+        </section>
+
+        <!-- TARJETAS DE TURISMO -->
+        <section class="grid-turismo" id="listaLugares">
+
+            {% for lugar in lugares %}
+
+            <article
+                class="card-turismo"
+                data-nombre="{{ lugar.nombre|lower }}"
+            >
+
+                <div class="imagen-contenedor">
+
+                    {% if lugar.imagen %}
+
+                        <img
+                            class="imagen-card"
+                            src="{{ lugar.imagen.url }}"
+                            alt="{{ lugar.nombre }}"
+                        >
+
+                    {% elif lugar.imagen_estatica %}
+
+                        <img
+                            class="imagen-card"
+                            src="{% static lugar.imagen_estatica %}"
+                            alt="{{ lugar.nombre }}"
+                        >
+
+                    {% else %}
+
+                        <img
+                            class="imagen-card"
+                            src="{% static 'Imagenes/Fondo turismo.jpeg' %}"
+                            alt="{{ lugar.nombre }}"
+                        >
+
+                    {% endif %}
+
+                    <span class="etiqueta-turismo">
+                        Destino turístico
+                    </span>
+
+                </div>
+
+                <div class="contenido-card">
+
+                    <h2>{{ lugar.nombre }}</h2>
+
+                    <p>{{ lugar.descripcion }}</p>
+
+                    <div class="ubicacion-card">
+                        <strong>📍 Ubicación</strong><br>
+                        {{ lugar.ubicacion }}
+                    </div>
+
+                    {% if lugar.mapa %}
+
+                        <a
+                            href="{{ lugar.mapa }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="enlace-mapa"
+                        >
+                            Consultar ubicación en Google Maps
+                        </a>
+
+                    {% endif %}
+
+                    <button
+                        type="button"
+                        class="btn-galeria"
+                        data-abrir-galeria="galeria-{{ forloop.counter }}"
+                    >
+                        Ver fotografías del lugar
+                    </button>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <p class="sin-resultados">
+                Todavía no hay lugares turísticos registrados.
+            </p>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- MENSAJE SIN RESULTADOS -->
+        <p id="sinResultados" class="sin-resultados" hidden>
+            No se encontraron lugares con ese nombre.
+            Intenta realizar otra búsqueda.
+        </p>
+
+        <!-- MENSAJE FINAL -->
+        <section class="turismo-final">
+
+            <h2>Descubre y conserva nuestra riqueza cultural</h2>
+
+            <p>
+                Visitar estos lugares permite conocer la riqueza natural,
+                histórica y cultural de Villa de Allende. Cuidar sus espacios
+                y respetar sus comunidades ayuda a conservar el patrimonio
+                de nuestro municipio.
+            </p>
+
+        </section>
+
+    </main>
+
+<!-- GALERÍAS -->
+    {% for lugar in lugares %}
+
+    <section
+        class="turismo-contenedor galeria-lugar"
+        id="galeria-{{ forloop.counter }}"
+    >
+
+        <div class="galeria-encabezado">
+
+            <h2>{{ lugar.nombre }}</h2>
+
+            <div class="turismo-linea"></div>
+
+            <p>{{ lugar.descripcion }}</p>
+
+            <p>
+                <strong>📍 Ubicación:</strong>
+                {{ lugar.ubicacion }}
+            </p>
+
+            {% if lugar.mapa %}
+
+                <a
+                    href="{{ lugar.mapa }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="enlace-mapa"
+                >
+                    Consultar ubicación en Google Maps
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <div class="galeria-fotos">
+
+            {% for foto in lugar.imagenes_galeria.all %}
+
+                {% if foto.imagen %}
+
+                    <img
+                        src="{{ foto.imagen.url }}"
+                        alt="Fotografía de {{ lugar.nombre }}"
+                    >
+
+                {% elif foto.imagen_estatica %}
+
+                    <img
+                        src="{% static foto.imagen_estatica %}"
+                        alt="Fotografía de {{ lugar.nombre }}"
+                    >
+
+                {% endif %}
+
+            {% empty %}
+
+                <p class="mensaje-galeria-vacia">
+                    Próximamente se agregarán fotografías de este lugar.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- ESTE BOTÓN SOLO APARECE DENTRO DE LA GALERÍA -->
+        <button
+            type="button"
+            class="btn-volver-galeria"
+            data-volver-lugares
+        >
+            ← Volver a los lugares turísticos
+        </button>
+
+    </section>
+
+    {% endfor %}
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>© 2026 Villa 360 | Cultura e identidad Mazahua.</p>
+    </footer>
+
+
+    <!-- BUSCADOR, FONDO Y CONTROL DE GALERÍAS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // APLICAR FONDO CONFIGURADO DESDE DJANGO
+            const portada = document.querySelector(".hero");
+
+            if (portada) {
+
+                const imagenFondo = portada.dataset.fondo;
+
+                if (imagenFondo) {
+                    portada.style.backgroundImage =
+                        `linear-gradient(rgba(35, 25, 15, .48), rgba(35, 25, 15, .48)), url("${imagenFondo}")`;
+                }
+            }
+
+
+            // ELEMENTOS DE LA PÁGINA
+            const contenidoPrincipal =
+                document.getElementById("contenidoPrincipal");
+
+            const botonRegresar =
+                document.querySelector("header .btn-regresar");
+
+            const tarjetas =
+                document.querySelectorAll(".card-turismo");
+
+            const galerias =
+                document.querySelectorAll(".galeria-lugar");
+
+            const botonesAbrir =
+                document.querySelectorAll("[data-abrir-galeria]");
+
+            const botonesVolver =
+                document.querySelectorAll("[data-volver-lugares]");
+
+            const buscador =
+                document.getElementById("buscarLugar");
+
+            const contador =
+                document.getElementById("contadorLugares");
+
+            const sinResultados =
+                document.getElementById("sinResultados");
+
+
+            // BUSCADOR DE LUGARES
+            function buscarLugares() {
+
+                const texto = buscador.value
+                    .toLowerCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "");
+
+                let encontrados = 0;
+
+                tarjetas.forEach(function (tarjeta) {
+
+                    const nombre = tarjeta.dataset.nombre
+                        .toLowerCase()
+                        .normalize("NFD")
+                        .replace(/[\u0300-\u036f]/g, "");
+
+                    const coincide = nombre.includes(texto);
+
+                    tarjeta.style.display =
+                        coincide ? "flex" : "none";
+
+                    if (coincide) {
+                        encontrados++;
+                    }
+
+                });
+
+                contador.textContent =
+                    "Mostrando " + encontrados +
+                    " de " + tarjetas.length +
+                    " lugares turísticos.";
+
+                sinResultados.hidden = encontrados !== 0;
+            }
+
+
+            buscador.addEventListener("input", buscarLugares);
+
+            buscarLugares();
+
+
+            // ABRIR GALERÍA DE UN LUGAR
+            botonesAbrir.forEach(function (boton) {
+
+                boton.addEventListener("click", function () {
+
+                    const idGaleria =
+                        boton.dataset.abrirGaleria;
+
+                    // Ocultar todas las galerías
+                    galerias.forEach(function (galeria) {
+                        galeria.classList.remove("activa");
+                    });
+
+                    // Ocultar la lista de lugares
+                    contenidoPrincipal.style.display = "none";
+
+                    // Ocultar el botón que lleva a Inicio
+                    if (botonRegresar) {
+                        botonRegresar.style.display = "none";
+                    }
+
+                    // Mostrar solamente la galería seleccionada
+                    const galeriaSeleccionada =
+                        document.getElementById(idGaleria);
+
+                    if (galeriaSeleccionada) {
+
+                        galeriaSeleccionada.classList.add("activa");
+
+                        window.scrollTo({
+                            top: 0,
+                            behavior: "smooth"
+                        });
+
+                    }
+
+                });
+
+            });
+
+
+            // VOLVER A LA LISTA DE LUGARES TURÍSTICOS
+            botonesVolver.forEach(function (boton) {
+
+                boton.addEventListener("click", function () {
+
+                    // Ocultar todas las galerías
+                    galerias.forEach(function (galeria) {
+                        galeria.classList.remove("activa");
+                    });
+
+                    // Mostrar nuevamente los lugares turísticos
+                    contenidoPrincipal.style.display = "block";
+
+                    // Mostrar nuevamente el botón que lleva a Inicio
+                    if (botonRegresar) {
+                        botonRegresar.style.display = "";
+                    }
+
+                    window.scrollTo({
+                        top: 0,
+                        behavior: "smooth"
+                    });
+
+                });
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

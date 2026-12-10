@@ -1,0 +1,391 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gastronomía | Villa 360</title>
+
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+
+    <style>
+        .menu-gastro {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .menu-gastro button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #ead2b9;
+            color: #68472f;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu-gastro button:hover {
+            background: #c99f79;
+            color: white;
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .producto-art {
+            background: #fffaf4;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .imagen-producto {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .producto-art h3 {
+            color: #79543e;
+            margin: 15px 0 8px;
+        }
+
+        .producto-art p {
+            color: #604c3e;
+            line-height: 1.6;
+        }
+
+        .seccion {
+            margin-top: 30px;
+        }
+
+        .seccion.oculto {
+            display: none;
+        }
+
+        .sin-productos {
+            text-align: center;
+            padding: 25px;
+            background: #fff8ef;
+            border-radius: 12px;
+            color: #79543e;
+            grid-column: 1 / -1;
+        }
+
+        .sin-imagen {
+            width: 100%;
+            height: 210px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ead2b9;
+            color: #79543e;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 850px) {
+            .productos-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .productos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+
+        <div class="logo">
+            {% include "logotipo.html" %}
+        </div>
+
+        <h1>Villa 360</h1>
+        <p>Cultura Mazahua</p>
+
+        <a href="{% url 'inicio' %}" class="btn-regresar">
+            ← Regresar
+        </a>
+
+    </header>
+
+    <!-- PORTADA CON FONDO CONECTADO AL ADMINISTRADOR -->
+
+    <section class="hero"
+      {% if fondo and fondo.imagen %}
+        style="background-image: url('{{ fondo.imagen.url }}');"
+      {% endif %}>
+      
+        <div>
+            <h1>Gastronomía Mazahua</h1>
+            <p>Sabores tradicionales de Villa de Allende.</p>
+        </div>
+
+    </section>
+
+    <main class="contenedor">
+
+        <h2>Conoce nuestra gastronomía</h2>
+
+        <p style="text-align:center;">
+            La gastronomía mazahua conserva recetas y conocimientos
+            transmitidos de generación en generación. Descubre
+            algunas bebidas, postres y platillos tradicionales.
+        </p>
+
+        <!-- BOTONES DE CATEGORÍAS -->
+        <div class="menu-gastro">
+
+            <button type="button" onclick="mostrar('bebidas')">
+                🥤 Bebidas
+            </button>
+
+            <button type="button" onclick="mostrar('postres')">
+                🍰 Postres
+            </button>
+
+            <button type="button" onclick="mostrar('platillos')">
+                🍲 Platillos
+            </button>
+
+        </div>
+
+        <!-- ================= BEBIDAS ================= -->
+        <section id="bebidas" class="seccion">
+
+            <h2>Bebidas tradicionales</h2>
+
+            <p>
+                Las bebidas tradicionales aprovechan ingredientes
+                de la región, como el maíz y las frutas.
+            </p>
+
+            <div class="productos-grid">
+
+                {% for producto in bebidas %}
+
+                    <article class="producto-art">
+
+                        {% if producto.imagen %}
+
+                            <img
+                                class="imagen-producto"
+                                src="{{ producto.imagen.url }}"
+                                alt="{{ producto.nombre }}"
+                                loading="lazy">
+
+                        {% else %}
+
+                            <div class="sin-imagen">
+                                Sin fotografía
+                            </div>
+
+                        {% endif %}
+
+                        <h3>{{ producto.nombre }}</h3>
+
+                        <p>{{ producto.descripcion }}</p>
+
+                    </article>
+
+                {% empty %}
+
+                    <p class="sin-productos">
+                        Todavía no hay bebidas registradas.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- ================= POSTRES ================= -->
+        <section id="postres" class="seccion oculto">
+
+            <h2>Postres tradicionales</h2>
+
+            <p>
+                Los postres aprovechan frutas de temporada,
+                productos de la milpa y recetas familiares.
+            </p>
+
+            <div class="productos-grid">
+
+                {% for producto in postres %}
+
+                    <article class="producto-art">
+
+                        {% if producto.imagen %}
+
+                            <img
+                                class="imagen-producto"
+                                src="{{ producto.imagen.url }}"
+                                alt="{{ producto.nombre }}"
+                                loading="lazy">
+
+                        {% else %}
+
+                            <div class="sin-imagen">
+                                Sin fotografía
+                            </div>
+
+                        {% endif %}
+
+                        <h3>{{ producto.nombre }}</h3>
+
+                        <p>{{ producto.descripcion }}</p>
+
+                    </article>
+
+                {% empty %}
+
+                    <p class="sin-productos">
+                        Todavía no hay postres registrados.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- ================= PLATILLOS ================= -->
+        <section id="platillos" class="seccion oculto">
+
+            <h2>Platillos tradicionales</h2>
+
+            <p>
+                Los platillos de la región aprovechan ingredientes
+                como el maíz y otros productos del campo.
+            </p>
+
+            <div class="productos-grid">
+
+                {% for producto in platillos %}
+
+                    <article class="producto-art">
+
+                        {% if producto.imagen %}
+
+                            <img
+                                class="imagen-producto"
+                                src="{{ producto.imagen.url }}"
+                                alt="{{ producto.nombre }}"
+                                loading="lazy">
+
+                        {% else %}
+
+                            <div class="sin-imagen">
+                                Sin fotografía
+                            </div>
+
+                        {% endif %}
+
+                        <h3>{{ producto.nombre }}</h3>
+
+                        <p>{{ producto.descripcion }}</p>
+
+                    </article>
+
+                {% empty %}
+
+                    <p class="sin-productos">
+                        Todavía no hay platillos registrados.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- ADMINISTRACIÓN -->
+        {% if user.is_staff %}
+
+            <div style="text-align:center; margin:25px;">
+
+                <a href="{% url 'admin:index' %}"
+                   class="btn-regresar">
+
+                    Administrar gastronomía
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>
+            Villa 360 | Sabores, cultura e identidad Mazahua.
+        </p>
+    </footer>
+
+
+    <!-- IMAGEN DE PORTADA -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const portada = document.querySelector(".hero");
+
+            if (portada) {
+
+                const fondo = portada.dataset.fondo;
+
+                if (fondo) {
+                    portada.style.backgroundImage =
+                        'url("' + fondo + '")';
+                }
+
+            }
+
+        });
+
+        // MOSTRAR CATEGORÍAS
+        function mostrar(id) {
+
+            const secciones = [
+                "bebidas",
+                "postres",
+                "platillos"
+            ];
+
+            secciones.forEach(function (nombre) {
+
+                document.getElementById(nombre)
+                    .classList.add("oculto");
+
+            });
+
+            document.getElementById(id)
+                .classList.remove("oculto");
+
+        }
+    </script>
+
+</body>
+</html>

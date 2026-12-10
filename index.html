@@ -1,0 +1,303 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión | Villa 360</title>
+
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body.login {
+            position: fixed;
+            inset: 0;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            overflow: hidden !important;
+
+            background-image: url("https://w.wallhaven.cc/full/5d/wallhaven-5dw9j9.jpg") !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            background-attachment: fixed !important;
+        }
+
+        #app {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #app canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none !important;
+        }
+
+        body.login .login-box {
+            position: relative;
+            z-index: 2;
+
+            width: 100%;
+            max-width: 420px;
+            max-height: calc(100vh - 30px);
+            max-height: calc(100dvh - 30px);
+
+            margin: auto;
+            padding: 25px;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+
+            pointer-events: auto;
+        }
+
+        body.login .login-box form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+            width: 100%;
+            max-width: none;
+            margin: 15px 0;
+            padding: 0;
+
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .login-box input,
+        .login-box button,
+        .login-box a {
+            position: relative;
+            z-index: 3;
+            pointer-events: auto !important;
+        }
+
+        .btn-registrarse {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 12px 24px;
+            background: #8b5e3c;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .btn-registrarse:hover {
+            background: #6f472d;
+        }
+
+        .mensaje {
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .mensaje.error {
+            background: #fce4e4;
+            color: #a32121;
+            border: 1px solid #e6aaaa;
+        }
+
+        .mensaje.success {
+            background: #e3f4e5;
+            color: #236b32;
+            border: 1px solid #a6d6ad;
+        }
+
+        .mensaje.warning {
+            background: #fff3cd;
+            color: #795900;
+            border: 1px solid #e9d58a;
+        }
+
+        @media (max-width: 500px) {
+            body.login {
+                padding: 10px;
+            }
+
+            body.login .login-box {
+                max-height: calc(100vh - 20px);
+                max-height: calc(100dvh - 20px);
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="login">
+
+    <div id="app"></div>
+
+    <main class="login-box">
+
+        <div class="logo">
+            {% include "logotipo.html" %}
+        </div>
+
+        <h1>Villa 360</h1>
+        <h2>Iniciar sesión</h2>
+
+        <p>Bienvenido a nuestro espacio cultural.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mensaje {{ message.tags }}" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'login' %}">
+
+            {% csrf_token %}
+
+            <label for="usuario">Usuario o correo electrónico:</label>
+
+            <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                placeholder="Escribe tu usuario o correo"
+                value="{{ request.POST.usuario|default:'' }}"
+                autocomplete="username"
+                required
+            >
+
+            <label for="contrasena">Contraseña:</label>
+
+            <input
+                type="password"
+                id="contrasena"
+                name="contrasena"
+                placeholder="Escribe tu contraseña"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">Ingresar</button>
+
+        </form>
+
+        <p>¿No tienes cuenta?</p>
+
+        <a href="{% url 'registro' %}" class="btn-registrarse">
+            Registrarse
+        </a>
+
+    </main>
+
+    <script type="module">
+        import {
+            butterfliesBackground
+        } from 'https://unpkg.com/threejs-toys@0.0.8/build/threejs-toys.module.cdn.min.js';
+
+        const app = document.getElementById('app');
+
+        const scene = butterfliesBackground({
+
+            el: app,
+            eventsEl:app,
+
+            gpgpuSize: 18,
+
+            background: 0x000000,
+
+            material: 'phong',
+
+            lights: [
+                {
+                    type: 'ambient',
+                    params: [0xffffff, 0.7]
+                },
+                {
+                    type: 'directional',
+                    params: [0xffffff, 1],
+                    props: {
+                        position: [10, 0, 0]
+                    }
+                }
+            ],
+
+            materialParams: {
+                transparent: true,
+                alphaTest: 0.5
+            },
+
+            texture: 'https://assets.codepen.io/33787/butterflies.png',
+
+            textureCount: 4,
+
+            wingsScale: [2, 2, 2],
+
+            wingsWidthSegments: 16,
+            wingsHeightSegments: 16,
+
+            wingsSpeed: 0.75,
+            wingsDisplacementScale: 1.25,
+
+            noiseCoordScale: 0.01,
+            noiseTimeCoef: 0.0005,
+            noiseIntensity: 0.0025,
+
+            attractionRadius1: 100,
+            attractionRadius2: 150,
+
+            maxVelocity: 0.1
+
+        });
+
+        setTimeout(() => {
+
+            const canvas = app.querySelector('canvas');
+
+            if (canvas) {
+
+                canvas.style.background = 'transparent';
+                canvas.style.pointerEvents = 'none';
+
+                const gl =
+                    canvas.getContext('webgl2') ||
+                    canvas.getContext('webgl');
+
+                if (gl) {
+                    gl.clearColor(0, 0, 0, 0);
+                }
+            }
+
+        }, 500);
+    </script>
+
+</body>
+</html>

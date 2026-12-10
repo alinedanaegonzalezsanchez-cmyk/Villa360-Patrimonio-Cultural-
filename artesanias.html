@@ -1,0 +1,214 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artesanías | Villa 360</title>
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <div class="logo">
+            {% include "logotipo.html" %}
+        </div>
+
+        <h1>Villa 360</h1>
+        <p>Cultura Mazahua</p>
+
+        <a href="{% url 'inicio' %}" class="btn-regresar">← Regresar</a>
+    </header>
+
+    <!-- PORTADA CON FONDO DESDE DJANGO ADMIN -->
+    <section class="hero"
+        {% if fondo and fondo.imagen %}
+            style="background-image: url('{{ fondo.imagen.url }}');"
+        {% endif %}>
+        <div>
+            <h1>Artesanías Mazahuas</h1>
+            <p>
+                Descubre el arte tradicional del pueblo mazahua
+                a través de sus productos artesanales.
+            </p>
+        </div>
+    </section>
+
+    <main class="contenedor">
+
+        <h2>Conoce nuestras artesanías</h2>
+
+        <!-- BOTONES DE CATEGORÍAS -->
+        <div class="menu-artesanias">
+            <button type="button" onclick="mostrarArtesania('ceramica')">🏺 Cerámica</button>
+            <button type="button" onclick="mostrarArtesania('figuras')">🎎 Figuras</button>
+            <button type="button" onclick="mostrarArtesania('accesorios')">📿 Accesorios</button>
+            <button type="button" onclick="mostrarArtesania('cesteria')">🧺 Cestería</button>
+        </div>
+
+        <!-- ================= CERÁMICA ================= -->
+        <section id="ceramica" class="info-art">
+
+            <h2>🏺 Cerámica Mazahua</h2>
+
+            <div class="productos-grid">
+
+                {% for artesania in artesanias %}
+                    {% if artesania.categoria == 'ceramica' %}
+
+                        <article class="producto-art">
+
+                            {% if artesania.imagen %}
+                                <img src="{{ artesania.imagen.url }}" alt="{{ artesania.nombre }}">
+                            {% elif artesania.imagen_estatica %}
+                                <img src="{% static artesania.imagen_estatica %}" alt="{{ artesania.nombre }}">
+                            {% endif %}
+
+                            <h3>{{ artesania.nombre }}</h3>
+                            <p>{{ artesania.descripcion }}</p>
+
+                            <p>
+                                <strong>Representa:</strong>
+                                {{ artesania.representa|default:"Tradición artesanal mazahua." }}
+                            </p>
+
+                        </article>
+
+                    {% endif %}
+                {% endfor %}
+
+            </div>
+        </section>
+
+        <!-- ================= FIGURAS ================= -->
+        <section id="figuras" class="info-art oculto">
+
+            <h2>🎎 Figuras Artesanales</h2>
+
+            <div class="productos-grid">
+
+                {% for artesania in artesanias %}
+                    {% if artesania.categoria == 'figuras' %}
+
+                        <article class="producto-art">
+
+                            {% if artesania.imagen %}
+                                <img src="{{ artesania.imagen.url }}" alt="{{ artesania.nombre }}">
+                            {% elif artesania.imagen_estatica %}
+                                <img src="{% static artesania.imagen_estatica %}" alt="{{ artesania.nombre }}">
+                            {% endif %}
+
+                            <h3>{{ artesania.nombre }}</h3>
+                            <p>{{ artesania.descripcion }}</p>
+
+                            <p>
+                                <strong>Representa:</strong>
+                                {{ artesania.representa|default:"Tradición artesanal mazahua." }}
+                            </p>
+
+                        </article>
+
+                    {% endif %}
+                {% endfor %}
+
+            </div>
+        </section>
+
+        <!-- ================= ACCESORIOS ================= -->
+        <section id="accesorios" class="info-art oculto">
+
+            <h2>📿 Accesorios Mazahuas</h2>
+
+            <div class="productos-grid">
+
+                {% for artesania in artesanias %}
+                    {% if artesania.categoria == 'accesorios' %}
+
+                        <article class="producto-art">
+
+                            {% if artesania.imagen %}
+                                <img src="{{ artesania.imagen.url }}" alt="{{ artesania.nombre }}">
+                            {% elif artesania.imagen_estatica %}
+                                <img src="{% static artesania.imagen_estatica %}" alt="{{ artesania.nombre }}">
+                            {% endif %}
+
+                            <h3>{{ artesania.nombre }}</h3>
+                            <p>{{ artesania.descripcion }}</p>
+
+                            <p>
+                                <strong>Representa:</strong>
+                                {{ artesania.representa|default:"Tradición artesanal mazahua." }}
+                            </p>
+
+                        </article>
+
+                    {% endif %}
+                {% endfor %}
+
+            </div>
+        </section>
+
+        <!-- ================= CESTERÍA ================= -->
+        <section id="cesteria" class="info-art oculto">
+
+            <h2>🧺 Cestería Mazahua</h2>
+
+            <div class="productos-grid">
+
+                {% for artesania in artesanias %}
+                    {% if artesania.categoria == 'cesteria' %}
+
+                        <article class="producto-art">
+
+                            {% if artesania.imagen %}
+                                <img src="{{ artesania.imagen.url }}" alt="{{ artesania.nombre }}">
+                            {% elif artesania.imagen_estatica %}
+                                <img src="{% static artesania.imagen_estatica %}" alt="{{ artesania.nombre }}">
+                            {% endif %}
+
+                            <h3>{{ artesania.nombre }}</h3>
+                            <p>{{ artesania.descripcion }}</p>
+
+                            <p>
+                                <strong>Representa:</strong>
+                                {{ artesania.representa|default:"Tradición artesanal mazahua." }}
+                            </p>
+
+                        </article>
+
+                    {% endif %}
+                {% endfor %}
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Villa 360 | Conoce, valora y conserva la cultura Mazahua.</p>
+    </footer>
+
+    <!-- CAMBIAR ENTRE CATEGORÍAS -->
+    <script>
+        function mostrarArtesania(id) {
+
+            const secciones = [
+                "ceramica",
+                "figuras",
+                "accesorios",
+                "cesteria"
+            ];
+
+            secciones.forEach(function(sec) {
+                document.getElementById(sec).classList.add("oculto");
+            });
+
+            document.getElementById(id).classList.remove("oculto");
+        }
+    </script>
+
+</body>
+</html>

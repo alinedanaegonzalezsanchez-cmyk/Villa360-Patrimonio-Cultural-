@@ -1,0 +1,422 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ubicación | Villa 360</title>
+
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+
+    <style>
+        .buscador-mapa {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 22px;
+            background: #F5DCE8;
+            border: 1px solid #E5BBD0;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .buscador-mapa h3 {
+            color: #79543E;
+            margin-bottom: 10px;
+        }
+
+        .buscador-mapa p {
+            color: #51413B;
+            line-height: 1.5;
+        }
+
+        .campo-busqueda-mapa {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .campo-busqueda-mapa input {
+            flex: 1;
+            min-width: 220px;
+            max-width: 550px;
+            padding: 13px 17px;
+            border: 2px solid #D9A0B7;
+            border-radius: 25px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .campo-busqueda-mapa input:focus {
+            border-color: #9675BC;
+        }
+
+        .btn-buscar-mapa,
+        .btn-tipo-mapa {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 22px;
+            background: #9675BC;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn-buscar-mapa:hover,
+        .btn-tipo-mapa:hover {
+            background: #795A9E;
+        }
+
+        .tipos-mapa {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .btn-tipo-mapa.activo {
+            background: #79543E;
+            outline: 2px solid #D9A0B7;
+        }
+
+        .mapa-interactivo {
+            width: 100%;
+            max-width: 1100px;
+            margin: 25px auto;
+            overflow: hidden;
+            border: 4px solid #D9A0B7;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.15);
+            background: white;
+        }
+
+        .mapa-interactivo iframe {
+            display: block;
+            width: 100%;
+            height: 500px;
+            border: 0;
+        }
+
+        .resultado-mapa {
+            margin: 15px auto;
+            color: #79543E;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .enlace-mapa {
+            display: inline-block;
+            margin: 12px auto;
+            padding: 11px 20px;
+            background: #D98BAA;
+            color: white;
+            text-decoration: none;
+            border-radius: 22px;
+            font-weight: bold;
+        }
+
+        .enlace-mapa:hover {
+            background: #B87596;
+            color: white;
+        }
+
+        @media(max-width: 600px) {
+            .mapa-interactivo iframe {
+                height: 400px;
+            }
+
+            .campo-busqueda-mapa {
+                flex-direction: column;
+            }
+
+            .campo-busqueda-mapa input,
+            .btn-buscar-mapa {
+                width: 100%;
+                max-width: none;
+                box-sizing: border-box;
+            }
+
+            .buscador-mapa {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado-img">
+
+        <div class="logo">
+
+            {% include "logotipo.html" %}
+
+            <div>
+                <h2>Villa 360</h2>
+                <p>Cultura Mazahua</p>
+            </div>
+
+        </div>
+
+        <a href="{% url 'inicio' %}" class="btn-regresar">
+            ← Regresar
+        </a>
+
+    </header>
+
+    <!-- PORTADA -->
+    <section
+        class="hero"
+        {% if fondo and fondo.imagen %}
+        style="
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+                url('{{ fondo.imagen.url }}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        "
+        {% endif %}
+    >
+
+        <div>
+            <h1>Ubicación de Villa de Allende</h1>
+
+            <p>
+                Conoce dónde se encuentra nuestro municipio
+                y descubre la riqueza de su región.
+            </p>
+        </div>
+
+    </section>
+
+    <main class="contenedor">
+
+        <!-- INFORMACIÓN -->
+        <section class="historia">
+
+            <h2>¿Dónde se encuentra Villa de Allende?</h2>
+
+            <p>
+                Villa de Allende es un municipio ubicado en el
+                Estado de México, México. Forma parte de una región
+                con una importante riqueza natural y cultural,
+                donde se conservan tradiciones del pueblo mazahua.
+            </p>
+
+            <p>
+                Su territorio está integrado por diferentes
+                comunidades que mantienen vivas sus costumbres,
+                actividades artesanales y expresiones culturales.
+            </p>
+
+        </section>
+
+        <!-- MAPA INTERACTIVO -->
+        <section class="ubicacion">
+
+            <h2>Explora Villa de Allende</h2>
+
+            <p>
+                Busca una comunidad, localidad o lugar del municipio
+                y consulta su ubicación en el mapa.
+            </p>
+
+            <!-- BUSCADOR -->
+            <div class="buscador-mapa">
+
+                <h3>¿Qué lugar deseas encontrar?</h3>
+
+                <p>
+                    Escribe el nombre de una comunidad o lugar
+                    de Villa de Allende.
+                </p>
+
+                <form id="formularioMapa" class="campo-busqueda-mapa">
+
+                    <input
+                        type="search"
+                        id="buscarComunidad"
+                        placeholder="Ej. San Ildefonso, Loma de Juárez..."
+                        aria-label="Buscar comunidad"
+                        required
+                    >
+
+                    <button type="submit" class="btn-buscar-mapa">
+                        Buscar lugar
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- TIPO DE MAPA -->
+            <div class="tipos-mapa">
+
+                <button
+                    type="button"
+                    class="btn-tipo-mapa activo"
+                    id="vistaMapa">
+                    🗺️ Mapa
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-tipo-mapa"
+                    id="vistaSatelite">
+                    🛰️ Satélite
+                </button>
+
+            </div>
+
+            <!-- RESULTADO -->
+            <p class="resultado-mapa" id="resultadoMapa" aria-live="polite">
+                Mostrando Villa de Allende, Estado de México.
+            </p>
+
+            <!-- MAPA -->
+            <div class="mapa-interactivo">
+
+                <iframe
+                    id="mapaVilla"
+                    src="https://www.google.com/maps?q=Villa%20de%20Allende,%20Estado%20de%20Mexico&output=embed&t=m"
+                    title="Mapa interactivo de Villa de Allende, Estado de México"
+                    allowfullscreen
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+
+            </div>
+
+            <div style="text-align:center;">
+
+                <a
+                    id="abrirGoogleMaps"
+                    class="enlace-mapa"
+                    href="https://www.google.com/maps/search/?api=1&query=Villa%20de%20Allende%2C%20Estado%20de%20Mexico"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Abrir ubicación en Google Maps
+                </a>
+
+            </div>
+
+            <p style="text-align:center;">
+                <strong>Ubicación:</strong>
+                Villa de Allende, Estado de México, México.
+            </p>
+
+            <p style="text-align:center; color:#79543E;">
+                Puedes acercar, alejar y mover el mapa utilizando
+                los controles de Google Maps.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>Villa 360 | Cultura e identidad Mazahua.</p>
+    </footer>
+
+    <!-- FUNCIONAMIENTO DEL MAPA -->
+    <script>
+
+        const mapa = document.getElementById("mapaVilla");
+
+        const formulario = document.getElementById("formularioMapa");
+
+        const buscador = document.getElementById("buscarComunidad");
+
+        const resultado = document.getElementById("resultadoMapa");
+
+        const botonMapa = document.getElementById("vistaMapa");
+
+        const botonSatelite = document.getElementById("vistaSatelite");
+
+        const enlaceGoogle = document.getElementById("abrirGoogleMaps");
+
+        let tipoMapa = "m";
+
+        let lugarActual = "Villa de Allende, Estado de México";
+
+        function actualizarMapa() {
+
+            const consulta = lugarActual + ", Villa de Allende, Estado de México, México";
+
+            const consultaCodificada = encodeURIComponent(consulta);
+
+            mapa.src =
+                "https://www.google.com/maps?q=" +
+                consultaCodificada +
+                "&output=embed&t=" +
+                tipoMapa;
+
+            enlaceGoogle.href =
+                "https://www.google.com/maps/search/?api=1&query=" +
+                consultaCodificada;
+
+        }
+
+        // BUSCAR COMUNIDAD O LUGAR
+
+        formulario.addEventListener("submit", function(evento) {
+
+            evento.preventDefault();
+
+            const nombre = buscador.value.trim();
+
+            if (!nombre) {
+                resultado.textContent = "Escribe el nombre de una comunidad o lugar.";
+                return;
+            }
+
+            lugarActual = nombre;
+
+            actualizarMapa();
+
+            resultado.textContent =
+                "Buscando: " + nombre +
+                " en Villa de Allende, Estado de México.";
+
+        });
+
+        // VISTA NORMAL
+
+        botonMapa.addEventListener("click", function() {
+
+            tipoMapa = "m";
+
+            botonMapa.classList.add("activo");
+
+            botonSatelite.classList.remove("activo");
+
+            actualizarMapa();
+
+        });
+
+        // VISTA SATELITAL
+
+        botonSatelite.addEventListener("click", function() {
+
+            tipoMapa = "k";
+
+            botonSatelite.classList.add("activo");
+
+            botonMapa.classList.remove("activo");
+
+            actualizarMapa();
+
+        });
+
+    </script>
+
+</body>
+</html>

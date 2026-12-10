@@ -1,0 +1,239 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Textiles | Villa 360</title>
+
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        /* PORTADA EXCLUSIVA DE TEXTILES */
+        .hero.hero-textiles {
+            width: 100% !important;
+            max-width: 850px !important;
+            height: 300px !important;
+            min-height: 300px !important;
+            margin: 20px auto !important;
+            padding: 20px 8% !important;
+
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+
+            text-align: center;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+
+            overflow: hidden;
+            border-radius: 14px;
+        }
+
+        .hero-textiles h1,
+        .hero-textiles p {
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0,0,0,.8);
+        }
+
+        /* TARJETAS DE TEXTILES */
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .producto-art {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.12);
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .producto-art img {
+            width: 100%;
+            height: 240px;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 8px;
+            background: #f8f8f8;
+        }
+
+        .producto-art h3 {
+            color: #80552f;
+        }
+
+        .producto-art p {
+            overflow-wrap: break-word;
+        }
+
+        .sin-imagen {
+            width: 100%;
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f8f8;
+            color: #80552f;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .btn-admin {
+            display: inline-block;
+            padding: 11px 18px;
+            margin: 15px 0;
+            background: #80552f;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        /* TABLET */
+        @media (max-width: 900px) {
+            .productos-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* CELULAR */
+        @media (max-width: 700px) {
+            .hero.hero-textiles {
+                width: 100% !important;
+                max-width: 100% !important;
+                height: 190px !important;
+                min-height: 190px !important;
+                margin: 15px auto !important;
+                padding: 15px 5% !important;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .productos-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .producto-art {
+                padding: 10px;
+            }
+
+            .producto-art img,
+            .sin-imagen {
+                height: 160px;
+            }
+
+            .producto-art h3 {
+                font-size: 16px;
+            }
+
+            .producto-art p {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <div class="logo">
+            
+             {% include "logotipo.html" %}
+            <div>
+                <h2>Villa 360</h2>
+                <p>Cultura Mazahua</p>
+            </div>
+        </div>
+
+        <a href="{% url 'inicio' %}" class="btn-regresar">
+            ← Regresar
+        </a>
+    </header>
+
+    <!-- PORTADA -->
+    <section class="hero"
+      {% if fondo and fondo.imagen %}
+        style="background-image: url('{{ fondo.imagen.url }}');"
+      {% endif %}>
+        <div>
+            <h1>Textiles Mazahuas</h1>
+
+            <p>
+                Rebozos, faldas, servilletas y bordados tradicionales
+                que representan nuestra identidad cultural.
+            </p>
+        </div>
+    </section>
+
+    <main class="contenedor">
+
+        <!-- HISTORIA -->
+        <section class="historia">
+            <h2>El arte textil mazahua</h2>
+
+            <p>
+                Los textiles mazahuas forman parte de la identidad
+                cultural de nuestras comunidades. Sus diseños,
+                bordados y colores reflejan conocimientos artesanales
+                que se transmiten de generación en generación.
+            </p>
+        </section>
+
+        <!-- BOTÓN DE ADMINISTRACIÓN -->
+        {% if user.is_staff %}
+        <div style="text-align: center;">
+            <a href="{% url 'admin:index' %}" class="btn-admin">
+                Administrar textiles
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- TEXTILES DE LA BASE DE DATOS -->
+        <section class="productos-grid">
+
+            {% for textil in textiles %}
+
+            <article class="producto-art">
+
+                {% if textil.imagen %}
+                    <img src="{{ textil.imagen.url }}"
+                         alt="{{ textil.nombre }}">
+                {% else %}
+                    <div class="sin-imagen">
+                        <p>Fotografía no disponible</p>
+                    </div>
+                {% endif %}
+
+                <h3>{{ textil.nombre }}</h3>
+
+                <p>{{ textil.descripcion }}</p>
+
+            </article>
+
+            {% empty %}
+
+            <p>No hay textiles registrados todavía.</p>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>Villa 360 | Cultura e identidad Mazahua.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% load static %}
+
+{% if logotipo_sitio and logotipo_sitio.imagen %}
+    <img src="{{ logotipo_sitio.imagen.url }}"
+         alt="Logotipo de Villa 360">
+{% else %}
+    <img src="{% static 'Imagenes/Logotipo mazahua.jpeg' %}"
+         alt="Logotipo de Villa 360">
+{% endif %}

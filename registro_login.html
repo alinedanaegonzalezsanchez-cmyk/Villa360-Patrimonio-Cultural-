@@ -1,0 +1,455 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registrarse | Villa 360</title>
+
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body.login {
+            position: fixed;
+            inset: 0;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            overflow: hidden !important;
+
+            background-image: url("https://w.wallhaven.cc/full/5d/wallhaven-5dw9j9.jpg") !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            background-attachment: fixed !important;
+        }
+
+        #app {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #app canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none !important;
+        }
+
+        .registro-box {
+            position: relative;
+            z-index: 2;
+
+            width: 100%;
+            max-width: 480px;
+            max-height: calc(100vh - 30px);
+            max-height: calc(100dvh - 30px);
+
+            margin: auto;
+            padding: 30px;
+
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+
+            overflow-y: auto;
+            overflow-x: hidden;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+
+            pointer-events: auto;
+        }
+
+        .registro-box h1,
+        .registro-box h2,
+        .registro-box p {
+            text-align: center;
+        }
+
+        .registro-box form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+            width: 100%;
+            max-width: none;
+            margin: 15px 0;
+            padding: 0;
+
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .registro-box label {
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .registro-box input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #bbb;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            pointer-events: auto !important;
+        }
+
+        .registro-box input:focus {
+            outline: 2px solid #8b5e3c;
+            border-color: #8b5e3c;
+        }
+
+        .ayuda-contrasena {
+            font-size: 13px;
+            color: #555;
+            margin: 0 0 5px;
+            text-align: left !important;
+        }
+
+        .btn-registrarse {
+            margin-top: 15px;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #8b5e3c, #5e3925);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            pointer-events: auto !important;
+        }
+
+        .btn-registrarse:hover {
+            background: linear-gradient(135deg, #a8754d, #70462e);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-registrarse:active {
+            transform: translateY(0);
+        }
+
+        .enlace-login {
+            display: inline-block;
+            margin-top: 8px;
+            color: #70462e;
+            font-weight: bold;
+            text-decoration: none;
+            pointer-events: auto !important;
+        }
+
+        .enlace-login:hover {
+            text-decoration: underline;
+        }
+
+        .mensaje {
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .mensaje.error {
+            background: #fce4e4;
+            color: #a32121;
+            border: 1px solid #e6aaaa;
+        }
+
+        .mensaje.success {
+            background: #e3f4e5;
+            color: #236b32;
+            border: 1px solid #a6d6ad;
+        }
+
+        .mensaje.warning {
+            background: #fff3cd;
+            color: #795900;
+            border: 1px solid #e9d58a;
+        }
+
+        @media (max-width: 500px) {
+            body.login {
+                padding: 10px;
+            }
+
+            .registro-box {
+                max-height: calc(100vh - 20px);
+                max-height: calc(100dvh - 20px);
+                margin: auto;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body class="login">
+
+    <div id="app"></div>
+
+    <main class="registro-box">
+
+        <div class="logo">
+            {% include "logotipo.html" %}
+        </div>
+
+        <h1>Villa 360</h1>
+        <h2>Crear cuenta</h2>
+
+        <p>Regístrate para ingresar a nuestro espacio cultural.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mensaje {{ message.tags }}" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form id="formRegistro" method="POST" action="{% url 'registro' %}">
+
+            {% csrf_token %}
+
+            <label for="nombre">Nombre completo:</label>
+
+            <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Escribe tu nombre completo"
+                autocomplete="name"
+                value="{{ request.POST.nombre|default:'' }}"
+                required
+            >
+
+            <label for="usuario">Nombre de usuario:</label>
+
+            <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                placeholder="Crea un nombre de usuario"
+                autocomplete="username"
+                value="{{ request.POST.usuario|default:'' }}"
+                required
+            >
+
+            <label for="correo">Correo electrónico:</label>
+
+            <input
+                type="email"
+                id="correo"
+                name="correo"
+                placeholder="ejemplo@correo.com"
+                autocomplete="email"
+                value="{{ request.POST.correo|default:'' }}"
+                required
+            >
+
+            <label for="telefono">Teléfono:</label>
+
+            <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                placeholder="Escribe tu teléfono de 10 dígitos"
+                inputmode="numeric"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                autocomplete="tel"
+                value="{{ request.POST.telefono|default:'' }}"
+                required
+            >
+
+            <label for="contrasena">Contraseña:</label>
+
+            <input
+                type="password"
+                id="contrasena"
+                name="contrasena"
+                placeholder="Crea una contraseña"
+                autocomplete="new-password"
+                required
+            >
+
+            <p class="ayuda-contrasena">
+                Debe tener al menos 8 caracteres, una mayúscula,
+                una minúscula, un número y un carácter especial.
+            </p>
+
+            <label for="confirmarContrasena">Confirmar contraseña:</label>
+
+            <input
+                type="password"
+                id="confirmarContrasena"
+                name="confirmarContrasena"
+                placeholder="Escribe nuevamente tu contraseña"
+                autocomplete="new-password"
+                required
+            >
+
+            <button type="submit" class="btn-registrarse">
+                Registrarse
+            </button>
+
+        </form>
+
+        <p>¿Ya tienes cuenta?</p>
+
+        <a href="{% url 'login' %}" class="enlace-login">
+            Iniciar sesión
+        </a>
+
+    </main>
+
+    <script>
+        document.getElementById("formRegistro")
+            .addEventListener("submit", function(e) {
+
+                const contrasena =
+                    document.getElementById("contrasena").value;
+
+                const confirmar =
+                    document.getElementById("confirmarContrasena").value;
+
+                const telefono =
+                    document.getElementById("telefono").value.trim();
+
+                if (contrasena !== confirmar) {
+                    e.preventDefault();
+                    alert("Las contraseñas no coinciden.");
+                    return;
+                }
+
+                const contrasenaSegura =
+                    contrasena.length >= 8 &&
+                    /[A-Z]/.test(contrasena) &&
+                    /[a-z]/.test(contrasena) &&
+                    /[0-9]/.test(contrasena) &&
+                    /[^A-Za-z0-9]/.test(contrasena);
+
+                if (!contrasenaSegura) {
+                    e.preventDefault();
+                    alert(
+                        "La contraseña debe tener al menos 8 caracteres, " +
+                        "una mayúscula, una minúscula, un número y un carácter especial."
+                    );
+                    return;
+                }
+
+                if (!/^[0-9]{10}$/.test(telefono)) {
+                    e.preventDefault();
+                    alert("El teléfono debe contener exactamente 10 dígitos.");
+                }
+
+            });
+    </script>
+
+    <script type="module">
+        import {
+            butterfliesBackground
+        } from 'https://unpkg.com/threejs-toys@0.0.8/build/threejs-toys.module.cdn.min.js';
+
+        const app = document.getElementById('app');
+
+        const scene = butterfliesBackground({
+
+            el: app,
+            eventsEl:app,
+
+            gpgpuSize: 18,
+
+            background: 0x000000,
+
+            material: 'phong',
+
+            lights: [
+                {
+                    type: 'ambient',
+                    params: [0xffffff, 0.7]
+                },
+                {
+                    type: 'directional',
+                    params: [0xffffff, 1],
+                    props: {
+                        position: [10, 0, 0]
+                    }
+                }
+            ],
+
+            materialParams: {
+                transparent: true,
+                alphaTest: 0.5
+            },
+
+            texture: 'https://assets.codepen.io/33787/butterflies.png',
+
+            textureCount: 4,
+
+            wingsScale: [2, 2, 2],
+
+            wingsWidthSegments: 16,
+            wingsHeightSegments: 16,
+
+            wingsSpeed: 0.75,
+            wingsDisplacementScale: 1.25,
+
+            noiseCoordScale: 0.01,
+            noiseTimeCoef: 0.0005,
+            noiseIntensity: 0.0025,
+
+            attractionRadius1: 100,
+            attractionRadius2: 150,
+
+            maxVelocity: 0.1
+
+        });
+
+        setTimeout(() => {
+
+            const canvas = app.querySelector('canvas');
+
+            if (canvas) {
+
+                canvas.style.background = 'transparent';
+                canvas.style.pointerEvents = 'none';
+
+                const gl =
+                    canvas.getContext('webgl2') ||
+                    canvas.getContext('webgl');
+
+                if (gl) {
+                    gl.clearColor(0, 0, 0, 0);
+                }
+            }
+
+        }, 500);
+    </script>
+
+</body>
+</html>

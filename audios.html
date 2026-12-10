@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audios | Villa 360</title>
+
+<link rel="stylesheet" href="../Static/estilos.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #f5eee3, #e8d5bd);
+    color: #4b3424;
+}
+
+header {
+    background: linear-gradient(120deg, #4b2e1e, #80552f);
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+
+.logo h2 {
+    margin: 0;
+    font-size: 27px;
+}
+
+.logo p {
+    margin: 4px 0 0;
+    color: #f0d6b3;
+}
+
+.btn-regresar, .boton {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-regresar {
+    background: #e8c18b;
+    color: #4b2e1e;
+}
+
+.boton {
+    background: #557342;
+    color: white;
+    display: none;
+}
+
+.contenedor {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+.titulo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.titulo h1 {
+    color: #684326;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.titulo p {
+    color: #80664e;
+    font-size: 17px;
+}
+
+.lista-audios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.tarjeta-audio {
+    background: #fffdf9;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(75,46,30,.13);
+    border: 1px solid #eadbc8;
+    transition: transform .25s, box-shadow .25s;
+    overflow: hidden;
+}
+
+.tarjeta-audio:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 22px rgba(75,46,30,.2);
+}
+
+.icono-audio {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1dfc8;
+    border-radius: 50%;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.tarjeta-audio h3 {
+    color: #704728;
+    font-size: 21px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.tarjeta-audio p {
+    color: #806c58;
+    line-height: 1.6;
+}
+
+.tarjeta-audio audio,
+.tarjeta-audio video {
+    width: 100%;
+    margin-top: 12px;
+    border-radius: 10px;
+}
+
+.tarjeta-audio video {
+    background: #000;
+    max-height: 280px;
+}
+
+.tipo-archivo {
+    display: inline-block;
+    background: #eee1ce;
+    color: #704728;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.vacio {
+    grid-column: 1 / -1;
+    background: #fffdf9;
+    padding: 45px 20px;
+    border-radius: 15px;
+    text-align: center;
+    color: #80664e;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.vacio span {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #4b2e1e;
+    color: white;
+    margin-top: 50px;
+}
+
+@media(max-width:900px) {
+    .lista-audios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .contenedor {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    .lista-audios {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo h1 {
+        font-size: 27px;
+    }
+
+    .btn-regresar, .boton {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <h2>Villa 360</h2>
+        <p>Cultura Mazahua</p>
+    </div>
+
+    <a href="../Templates/tradiciones.html" class="btn-regresar">
+        ← Regresar
+    </a>
+
+    <a href="../db/admin_audios.html" id="botonAdmin" class="boton">
+        ⚙ Administrar audios
+    </a>
+
+</header>
+
+<main class="contenedor">
+
+    <div class="titulo">
+        <h1>🎵 Audios de la cultura Mazahua</h1>
+        <p>
+            Escucha música, relatos, sonidos y expresiones
+            que mantienen viva nuestra cultura.
+        </p>
+    </div>
+
+    <section id="listaAudios" class="lista-audios">
+        <p>Cargando archivos...</p>
+    </section>
+
+</main>
+
+<footer>
+    Villa 360 | Cultura, tradición e identidad Mazahua.
+</footer>
+
+<script src="../Static/base.js"></script>
+
+<script>
+
+const CLAVE_AUDIOS = "audiosVilla360";
+const DB_NOMBRE = "Villa360AudiosDB";
+const DB_VERSION = 1;
+
+let urlsTemporales = [];
+
+// MOSTRAR BOTÓN DEL ADMINISTRADOR
+if (
+    typeof esAdministrador === "function" &&
+    esAdministrador()
+) {
+    document.getElementById("botonAdmin").style.display = "inline-block";
+}
+
+// ABRIR BASE DE DATOS
+function abrirBaseAudios() {
+
+    return new Promise((resolve, reject) => {
+
+        const solicitud = indexedDB.open(DB_NOMBRE, DB_VERSION);
+
+        solicitud.onupgradeneeded = function(e) {
+
+            const db = e.target.result;
+
+            if (!db.objectStoreNames.contains("archivos")) {
+                db.createObjectStore("archivos", {
+                    keyPath: "id"
+                });
+            }
+
+        };
+
+        solicitud.onsuccess = function(e) {
+            resolve(e.target.result);
+        };
+
+        solicitud.onerror = function() {
+            reject(solicitud.error);
+        };
+
+    });
+
+}
+
+// OBTENER ARCHIVO GUARDADO
+async function obtenerArchivo(id) {
+
+    const db = await abrirBaseAudios();
+
+    return new Promise((resolve, reject) => {
+
+        const transaccion = db.transaction("archivos", "readonly");
+
+        const solicitud = transaccion
+            .objectStore("archivos")
+            .get(id);
+
+        solicitud.onsuccess = function() {
+
+            const archivo = solicitud.result
+                ? solicitud.result.archivo
+                : null;
+
+            db.close();
+            resolve(archivo);
+
+        };
+
+        solicitud.onerror = function() {
+
+            db.close();
+            reject(solicitud.error);
+
+        };
+
+    });
+
+}
+
+// OBTENER LISTA DE AUDIOS
+function obtenerAudios() {
+
+    try {
+
+        const datos = JSON.parse(
+            localStorage.getItem(CLAVE_AUDIOS) || "[]"
+        );
+
+        return Array.isArray(datos) ? datos : [];
+
+    } catch(error) {
+
+        console.error("Error al leer audios:", error);
+        return [];
+
+    }
+
+}
+
+// CREAR TARJETA
+function crearTarjeta(audio) {
+
+    const tarjeta = document.createElement("article");
+    tarjeta.className = "tarjeta-audio";
+
+    const icono = document.createElement("div");
+    icono.className = "icono-audio";
+    icono.textContent = "🎵";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = audio.nombre || "Sin título";
+
+    const descripcion = document.createElement("p");
+    descripcion.textContent =
+        audio.descripcion || "Contenido de la cultura Mazahua.";
+
+    tarjeta.append(icono, titulo);
+
+    if (audio.tipo === "archivo" || audio.url) {
+
+        const extension = (
+            audio.formato ||
+            (audio.url ? audio.url.split("?")[0].split(".").pop() : "")
+        ).toLowerCase();
+
+        const esVideo = extension === "mp4";
+
+        const etiqueta = document.createElement("span");
+        etiqueta.className = "tipo-archivo";
+        etiqueta.textContent = esVideo ? "VIDEO MP4" : "AUDIO MP3";
+
+        tarjeta.appendChild(etiqueta);
+
+        const reproductor = document.createElement(
+            esVideo ? "video" : "audio"
+        );
+
+        reproductor.controls = true;
+        reproductor.preload = "metadata";
+        reproductor.className = "reproductor";
+
+        tarjeta.appendChild(reproductor);
+
+        tarjeta.appendChild(descripcion);
+
+        return { tarjeta, reproductor };
+
+    }
+
+    tarjeta.appendChild(descripcion);
+
+    return { tarjeta, reproductor: null };
+
+}
+
+// CARGAR AUDIOS Y VIDEOS
+async function cargarAudios() {
+
+    const lista = document.getElementById("listaAudios");
+    const audios = obtenerAudios();
+
+    // Liberar direcciones anteriores
+    urlsTemporales.forEach(url => URL.revokeObjectURL(url));
+    urlsTemporales = [];
+
+    lista.innerHTML = "";
+
+    if (audios.length === 0) {
+
+        lista.innerHTML = `
+            <div class="vacio">
+                <span>🎧</span>
+                <h2>Próximamente habrá audios</h2>
+                <p>Estamos preparando contenido de la cultura Mazahua.</p>
+            </div>
+        `;
+
+        return;
+
+    }
+
+    for (const audio of audios) {
+
+        const resultado = crearTarjeta(audio);
+
+        const tarjeta = resultado.tarjeta;
+        const reproductor = resultado.reproductor;
+
+        // ARCHIVOS MP3 O MP4 DE LA COMPUTADORA
+        if (audio.tipo === "archivo" && audio.archivoId) {
+
+            try {
+
+                const archivo = await obtenerArchivo(audio.archivoId);
+
+                if (archivo && reproductor) {
+
+                    const direccion = URL.createObjectURL(archivo);
+
+                    urlsTemporales.push(direccion);
+
+                    // Detectar MP4 por extensión y, como respaldo, por formato
+                    const extension = archivo.name
+                        ? archivo.name.split(".").pop().toLowerCase()
+                        : (audio.formato || "");
+
+                    if (extension === "mp4") {
+
+                        if (reproductor.tagName.toLowerCase() !== "video") {
+                            const video = document.createElement("video");
+                            video.controls = true;
+                            video.preload = "metadata";
+                            video.className = "reproductor";
+                            reproductor.replaceWith(video);
+                            video.src = direccion;
+                        } else {
+                            reproductor.src = direccion;
+                        }
+
+                    } else {
+
+                        reproductor.src = direccion;
+
+                    }
+
+                } else {
+
+                    const aviso = document.createElement("p");
+                    aviso.textContent = "Este archivo no está disponible en este dispositivo.";
+                    tarjeta.appendChild(aviso);
+
+                }
+
+            } catch(error) {
+
+                console.error("Error al cargar archivo:", error);
+
+                const aviso = document.createElement("p");
+                aviso.textContent = "No se pudo cargar este archivo.";
+                tarjeta.appendChild(aviso);
+
+            }
+
+        }
+
+        // ENLACES DIRECTOS
+        else if (audio.tipo === "enlace" && audio.url && reproductor) {
+
+            reproductor.src = audio.url;
+
+        }
+
+        lista.appendChild(tarjeta);
+
+    }
+
+}
+
+// CARGAR AL ABRIR LA PÁGINA
+cargarAudios();
+
+// LIBERAR MEMORIA AL SALIR
+window.addEventListener("beforeunload", function() {
+
+    urlsTemporales.forEach(url => URL.revokeObjectURL(url));
+
+});
+
+</script>
+
+</body>
+</html>

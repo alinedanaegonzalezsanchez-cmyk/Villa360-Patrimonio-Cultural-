@@ -1,0 +1,456 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Opiniones y calificaciones | Villa 360</title>
+
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f3ed;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background: #713d32;
+            color: white;
+        }
+
+        .logo img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        header h1 {
+            margin: 8px 0;
+        }
+
+        .btn-regresar {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 20px;
+            color: white;
+            text-decoration: none;
+            background: #a85c43;
+            border-radius: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 20px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .contenedor {
+            width: 90%;
+            max-width: 1000px;
+            margin: 35px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 4px 14px rgba(0,0,0,.10);
+            margin-bottom: 35px;
+        }
+
+        .card h2,
+        .seccion-listado h2 {
+            color: #713d32;
+            text-align: center;
+        }
+
+        .formulario {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 650px;
+            margin: 20px auto 0;
+        }
+
+        .formulario label {
+            font-weight: bold;
+            color: #54372e;
+        }
+
+        .formulario input,
+        .formulario textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #c9b6a8;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .formulario textarea {
+            resize: vertical;
+        }
+
+        .calificacion-contenedor {
+            padding: 15px;
+            text-align: center;
+            background: #fff8e9;
+            border-radius: 10px;
+        }
+
+        .estrellas {
+            font-size: 38px;
+            letter-spacing: 3px;
+            margin: 8px;
+            font-weight: bold;
+        }
+
+        #valorCalificacion {
+            color: #713d32;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .formulario input[type="range"] {
+            accent-color: #c58a27;
+            cursor: pointer;
+        }
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .botones button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            background: #713d32;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .botones button:hover {
+            background: #a85c43;
+        }
+
+        .mensaje {
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            text-align: center;
+            background: #fff0d9;
+            color: #654323;
+        }
+
+        .opinion {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            border-left: 5px solid #bd8650;
+            box-shadow: 0 3px 10px rgba(0,0,0,.07);
+        }
+
+        .opinion h3 {
+            color: #713d32;
+            margin: 0 0 8px;
+        }
+
+        .estrellas-opinion {
+            color: #e3a323;
+            font-size: 23px;
+            letter-spacing: 2px;
+        }
+
+        .fecha-opinion {
+            color: #777;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .sin-opiniones {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #713d32;
+            color: white;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .estrellas {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        {% include "logotipo.html" %}
+    </div>
+
+    <h1>Villa 360</h1>
+    <p>Cultura Mazahua</p>
+
+    <a href="/inicio/" class="btn-regresar">← Regresar</a>
+</header>
+
+<section class="hero"
+      {% if fondo and fondo.imagen %}
+        style="background-image: url('{{ fondo.imagen.url }}');"
+      {% endif %}>
+
+    <div>
+        <h1>⭐ Opiniones y calificaciones</h1>
+
+        <p>
+            Tu opinión es importante para Villa 360.
+            Comparte tu experiencia y ayúdanos a mejorar.
+        </p>
+    </div>
+</section>
+
+<main class="contenedor">
+
+    <section class="card">
+
+        <h2>📝 Comparte tu opinión</h2>
+
+        <p style="text-align:center;">
+            Cuéntanos qué te pareció nuestra página y califica tu experiencia.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mensaje">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form class="formulario" method="POST">
+            {% csrf_token %}
+
+            <label for="nombre">Nombre completo:</label>
+
+            <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Escribe tu nombre"
+                maxlength="150"
+                required
+            >
+
+            <label for="correo">
+                Correo electrónico (opcional):
+            </label>
+
+            <input
+                type="email"
+                id="correo"
+                name="correo"
+                placeholder="ejemplo@correo.com"
+                maxlength="254"
+            >
+
+            <div class="calificacion-contenedor">
+
+                <label for="calificacion">
+                    ¿Cuántas estrellas le das a Villa 360?
+                </label>
+
+                <div class="estrellas" id="estrellas">
+                    ★★★★★
+                </div>
+
+                <div id="valorCalificacion">
+                    5.0 de 5 estrellas
+                </div>
+
+                <input
+                    type="range"
+                    id="calificacion"
+                    name="calificacion"
+                    min="1"
+                    max="5"
+                    step="0.5"
+                    value="5"
+                    required
+                >
+
+                <p>
+                    Puedes seleccionar medias estrellas.
+                </p>
+
+            </div>
+
+            <label for="comentario">Tu opinión:</label>
+
+            <textarea
+                id="comentario"
+                name="comentario"
+                rows="5"
+                minlength="5"
+                placeholder="Escribe tu experiencia con Villa 360..."
+                required
+            ></textarea>
+
+            <div class="botones">
+                <button type="submit">
+                    Publicar opinión
+                </button>
+
+                <button type="reset" id="limpiar">
+                    Limpiar formulario
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <section class="seccion-listado">
+
+        <h2>💬 Opiniones de los visitantes</h2>
+
+        <p style="text-align:center;">
+            Conoce las experiencias y calificaciones que han compartido
+            otras personas.
+        </p>
+
+        {% for opinion in opiniones %}
+
+            <article class="opinion">
+
+                <h3>{{ opinion.nombre }}</h3>
+
+                <div class="estrellas-opinion">
+                    <span class="numero-calificacion"
+                          data-calificacion="{{ opinion.calificacion }}">
+                    </span>
+                </div>
+
+                <p>
+                    {{ opinion.comentario|linebreaksbr }}
+                </p>
+
+                <div class="fecha-opinion">
+                    Publicada el {{ opinion.fecha|date:"d/m/Y H:i" }}
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="sin-opiniones">
+                <p>
+                    Todavía no hay opiniones publicadas.
+                    ¡Sé la primera persona en compartir su experiencia!
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Villa 360 | Cultura, tradición e identidad Mazahua.</p>
+</footer>
+
+<script>
+    const calificacion = document.getElementById("calificacion");
+    const estrellas = document.getElementById("estrellas");
+    const valorCalificacion = document.getElementById("valorCalificacion");
+    const formulario = document.querySelector(".formulario");
+
+    function mostrarEstrellas(valor) {
+        let resultado = "";
+
+        for (let i = 1; i <= 5; i++) {
+            let porcentaje = Math.max(0, Math.min(1, valor - i + 1)) * 100;
+
+            resultado += `
+                <span style="
+                    background: linear-gradient(
+                        90deg,
+                        #e3a323 ${porcentaje}%,
+                        #cfcfcf ${porcentaje}%
+                    );
+                    color: transparent;
+                    background-clip: text;
+                    -webkit-background-clip: text;
+                ">★</span>
+            `;
+        }
+
+        return resultado;
+    }
+
+    function actualizarCalificacion() {
+        const valor = Number(calificacion.value);
+
+        estrellas.innerHTML = mostrarEstrellas(valor);
+        valorCalificacion.textContent =
+            valor.toFixed(1) + " de 5 estrellas";
+    }
+
+    calificacion.addEventListener("input", actualizarCalificacion);
+
+    document.querySelectorAll(".numero-calificacion").forEach(elemento => {
+        const valor = Number(elemento.dataset.calificacion);
+        elemento.textContent = mostrarEstrellas(valor);
+    });
+
+    formulario.addEventListener("reset", function() {
+        setTimeout(actualizarCalificacion, 0);
+    });
+
+    actualizarCalificacion();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Artesanos | Villa 360</title>
+
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+
+    <style>
+        .hero {
+            background-image:
+                linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)),
+                var(--fondo-artesanos);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+
+        <div class="logo">
+            {% include "logotipo.html" %}
+        </div>
+
+        <h1>Villa 360</h1>
+        <p>Cultura Mazahua</p>
+
+        <a href="{% url 'inicio' %}" class="btn-regresar">
+            ← Regresar
+        </a>
+
+    </header>
+
+
+    <!-- PORTADA -->
+    {% if fondo and fondo.imagen %}
+
+    <section class="hero"
+        style="--fondo-artesanos: url('{{ fondo.imagen.url }}');">
+
+    {% else %}
+
+    <section class="hero"
+        style="--fondo-artesanos: url('{% static 'Imagenes/Fondo artesanos.jpeg' %}');">
+
+    {% endif %}
+
+        <div>
+
+            <h1>Artesanos de Villa de Allende</h1>
+
+            <p>
+                Conoce a las personas que conservan
+                las tradiciones y el trabajo artesanal mazahua.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenedor">
+
+
+        <!-- MENSAJES DE DJANGO -->
+        {% if messages %}
+
+            <section class="mensajes">
+
+                {% for message in messages %}
+
+                    <p class="{{ message.tags }}">
+                        {{ message }}
+                    </p>
+
+                {% endfor %}
+
+            </section>
+
+        {% endif %}
+
+
+        <!-- DIRECTORIO DE ARTESANOS -->
+        <section class="seccion-listado">
+
+            <h2>Artesanos registrados</h2>
+
+            <p>
+                Conoce a las personas artesanas de Villa de Allende
+                y los productos que elaboran.
+            </p>
+
+
+            <div class="grid">
+
+                {% for artesano in artesanos %}
+
+                    <article class="card artesano-card">
+
+                        <h3>{{ artesano.nombre }}</h3>
+
+                        <p>
+                            <strong>Teléfono:</strong>
+                            {{ artesano.telefono }}
+                        </p>
+
+                        <p>
+                            <strong>Comunidad:</strong>
+                            {{ artesano.comunidad }}
+                        </p>
+
+                        <p>
+                            <strong>Producto artesanal:</strong>
+                            {{ artesano.producto }}
+                        </p>
+
+                        <p>
+                            <strong>Correo electrónico:</strong>
+                            {{ artesano.correo }}
+                        </p>
+
+                        <p>
+                            <strong>Descripción:</strong>
+                            {{ artesano.comentario }}
+                        </p>
+
+                    </article>
+
+                {% empty %}
+
+                    <p>
+                        Todavía no hay artesanos registrados.
+                        Próximamente podrás conocer a las personas
+                        que forman parte de nuestro directorio.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+
+        <p>
+            Villa 360 | Conoce, valora y conserva la cultura Mazahua.
+        </p>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Administración | Villa 360</title>
+<link rel="stylesheet" href="../Static/estilos.css">
+
+<style>
+.panel-admin {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 25px;
+}
+
+.barra-admin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+    padding: 15px;
+    background: #f0ddc8;
+    border-radius: 10px;
+}
+
+.barra-admin button,
+.btn-accion {
+    background: #a77c40;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    cursor: pointer;
+}
+
+.barra-admin button:hover,
+.btn-accion:hover {
+    background: #805c2e;
+}
+
+.seccion-admin {
+    display: none;
+    margin-top: 25px;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+.tabla-admin {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 20px;
+}
+
+.tabla-admin th {
+    background: #b58a50;
+    color: white;
+    padding: 13px;
+}
+
+.tabla-admin td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+.tabla-admin tr:nth-child(even) {
+    background: #f7ecdf;
+}
+
+.btn-eliminar {
+    background: #a83232;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-editar {
+    background: #4c7550;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.form-admin {
+    max-width: 550px;
+    padding: 20px;
+    background: #f3e3d1;
+    border-radius: 10px;
+}
+
+.form-admin input,
+.form-admin select {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    margin: 9px 0 16px;
+    box-sizing: border-box;
+}
+
+.form-admin label {
+    font-weight: bold;
+}
+
+.form-admin button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 6px;
+    background: #a77c40;
+    color: white;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="../Static/Imagenes/Logotipo mazahua.jpeg"
+             alt="Logotipo Villa 360">
+    </div>
+
+    <h1>Villa 360</h1>
+    <p>Cultura Mazahua</p>
+</header>
+
+<main class="panel-admin">
+
+    <h1>Panel de administración</h1>
+
+    <p id="bienvenida"></p>
+
+   
+    <nav class="barra-admin">
+
+        <button onclick="mostrarSeccion('clientes')">
+            CLIENTES
+        </button>
+
+        <button onclick="mostrarSeccion('administradores')">
+            ADMINISTRADORES
+        </button>
+
+        <button onclick="location.href='inicio.html'">
+            VER PÁGINA
+        </button> 
+       
+        <button onclick="location.href='../db/admin-tradiciones.html'">
+         TRADICIONES
+        </button>
+        <button onclick="location.href='../db/admin-videos.html'">
+         ADMINISTRAR VIDEOS
+        </button>
+
+         <button onclick="location.href='../db/admin-audios.html'">
+        ADMINISTRAR AUDIOS
+        </button>
+
+        <button onclick="location.href='../db/admin_textiles.html'">
+        ADMINISTRAR TEXTILES
+        </button>
+        
+         <button onclick="location.href='../db/admin_artesanias.html'">
+        ADMINISTRAR ARTESANÍAS
+        </button>
+
+         <button onclick="location.href='../db/admin_gastronomia.html'">
+        ADMINISTRAR GASTRONOMÍA
+        </button>
+
+         <button onclick="location.href='../db/admin-turismo.html'">
+        ADMINISTRAR TURISMO
+         </button>
+
+          <button onclick="location.href='../db/admin_artesanos.html'">
+        ADMINISTRAR ARTESANOS
+        </button>
+
+        <button onclick="location.href='comunidad.html'">
+        ADMINISTRAR COMUNIDADES
+        </button>
+       
+        <button onclick="cerrarSesion()">
+            CERRAR SESIÓN
+        </button>
+       
+
+    </nav>
+
+    <section id="clientes" class="seccion-admin">
+
+        <h2>Clientes registrados</h2>
+
+        <p>
+            Aquí puedes consultar y eliminar
+            los clientes registrados en Villa 360.
+        </p>
+
+        <div class="tabla-contenedor">
+
+            <table class="tabla-admin">
+
+                <thead>
+                    <tr>
+                        <th>Nombre completo</th>
+                        <th>Usuario</th>
+                        <th>Tipo</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaClientes"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+ 
+
+    <section id="administradores" class="seccion-admin">
+
+        <h2>Administradores registrados</h2>
+
+        <p>
+            Consulta, modifica, elimina o agrega
+            nuevos administradores.
+        </p>
+
+        <button class="btn-accion"
+                onclick="mostrarFormulario()">
+            + AGREGAR NUEVO ADMINISTRADOR
+        </button>
+
+      
+
+        <div id="formularioAdmin" style="display:none; margin-top:25px;">
+
+            <h3 id="tituloFormulario">
+                Agregar administrador
+            </h3>
+
+            <form id="formAdmin" class="form-admin">
+
+                <input type="hidden" id="idAdmin">
+
+                <label>Nombre completo:</label>
+                <input type="text" id="nombreAdmin" required>
+
+                <label>Nombre de usuario:</label>
+                <input type="text" id="usuarioAdmin" required>
+
+                <label>Contraseña:</label>
+                <input type="password"
+                       id="contrasenaAdmin"
+                       minlength="5">
+
+                <small>
+                    Si estás editando y no quieres cambiar
+                    la contraseña, deja este campo vacío.
+                </small>
+
+                <br><br>
+
+                <button type="submit">
+                    GUARDAR ADMINISTRADOR
+                </button>
+
+                <button type="button"
+                        onclick="ocultarFormulario()">
+                    CANCELAR
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <div class="tabla-contenedor">
+
+            <table class="tabla-admin">
+
+                <thead>
+                    <tr>
+                        <th>Nombre completo</th>
+                        <th>Usuario</th>
+                        <th>Tipo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaAdministradores"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="../Static/base.js"></script>
+
+<script>
+
+
+if (!esAdministrador()) {
+
+    alert("No tienes permiso para entrar.");
+
+    window.location.href = "index.html";
+
+}
+
+
+document.getElementById("bienvenida").textContent =
+    "Bienvenido: " +
+    sessionStorage.getItem("nombreActivo");
+
+
+function mostrarSeccion(seccion) {
+
+    document.querySelectorAll(".seccion-admin")
+        .forEach(elemento => {
+            elemento.style.display = "none";
+        });
+
+    document.getElementById(seccion).style.display = "block";
+
+    if (seccion === "clientes") {
+        cargarClientes();
+    }
+
+    if (seccion === "administradores") {
+        cargarAdministradores();
+    }
+
+}
+
+
+
+function cargarClientes() {
+
+    const tabla = document.getElementById("tablaClientes");
+
+    tabla.innerHTML = "";
+
+    const usuarios = obtenerUsuarios();
+
+    const clientes = usuarios.filter(
+        u => u.rol === "cliente"
+    );
+
+    if (clientes.length === 0) {
+
+        tabla.innerHTML =
+            '<tr><td colspan="4">No hay clientes registrados.</td></tr>';
+
+        return;
+    }
+
+    clientes.forEach(cliente => {
+
+        const fila = document.createElement("tr");
+
+        const nombre = document.createElement("td");
+        nombre.textContent = cliente.nombre;
+
+        const usuario = document.createElement("td");
+        usuario.textContent = cliente.usuario;
+
+        const tipo = document.createElement("td");
+        tipo.textContent = "Cliente";
+
+        const acciones = document.createElement("td");
+
+        const eliminar = document.createElement("button");
+
+        eliminar.textContent = "Eliminar";
+        eliminar.className = "btn-eliminar";
+
+        eliminar.onclick = () => eliminarCliente(cliente.id);
+
+        acciones.appendChild(eliminar);
+
+        fila.append(nombre, usuario, tipo, acciones);
+
+        tabla.appendChild(fila);
+
+    });
+
+}
+
+
+function eliminarCliente(id) {
+
+    if (!confirm("¿Deseas eliminar este cliente?")) {
+        return;
+    }
+
+    const resultado = eliminarUsuario(id);
+
+    if (resultado) {
+
+        alert("Cliente eliminado correctamente.");
+
+        cargarClientes();
+
+    } else {
+
+        alert("No se pudo eliminar el cliente.");
+
+    }
+
+}
+
+
+
+function cargarAdministradores() {
+
+    const tabla =
+        document.getElementById("tablaAdministradores");
+
+    tabla.innerHTML = "";
+
+    const usuarios = obtenerUsuarios();
+
+    const administradores = usuarios.filter(
+        u => u.rol === "administrador"
+    );
+
+    if (administradores.length === 0) {
+
+        tabla.innerHTML =
+            '<tr><td colspan="4">No hay administradores registrados.</td></tr>';
+
+        return;
+    }
+
+    administradores.forEach(admin => {
+
+        const fila = document.createElement("tr");
+
+        const nombre = document.createElement("td");
+        nombre.textContent = admin.nombre;
+
+        const usuario = document.createElement("td");
+        usuario.textContent = admin.usuario;
+
+        const tipo = document.createElement("td");
+        tipo.textContent = "Administrador";
+
+        const acciones = document.createElement("td");
+
+    
+        const editar = document.createElement("button");
+
+        editar.textContent = "Editar";
+        editar.className = "btn-editar";
+
+        editar.onclick = () => editarAdministrador(admin.id);
+
+        
+        const eliminar = document.createElement("button");
+
+        eliminar.textContent = "Eliminar";
+        eliminar.className = "btn-eliminar";
+        eliminar.style.marginLeft = "5px";
+
+        eliminar.onclick = () => eliminarAdministrador(admin.id);
+
+        acciones.append(editar, eliminar);
+
+        fila.append(nombre, usuario, tipo, acciones);
+
+        tabla.appendChild(fila);
+
+    });
+
+}
+
+
+
+function mostrarFormulario() {
+
+    document.getElementById("formAdmin").reset();
+
+    document.getElementById("idAdmin").value = "";
+
+    document.getElementById("tituloFormulario").textContent =
+        "Agregar nuevo administrador";
+
+    document.getElementById("formularioAdmin").style.display =
+        "block";
+
+}
+
+
+
+function ocultarFormulario() {
+
+    document.getElementById("formularioAdmin").style.display =
+        "none";
+
+    document.getElementById("formAdmin").reset();
+
+    document.getElementById("idAdmin").value = "";
+
+}
+
+
+document.getElementById("formAdmin")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const id = document.getElementById("idAdmin").value;
+
+    const nombre =
+        document.getElementById("nombreAdmin").value.trim();
+
+    const usuario =
+        document.getElementById("usuarioAdmin").value.trim();
+
+    const contrasena =
+        document.getElementById("contrasenaAdmin").value;
+
+    let resultado;
+
+    if (id) {
+
+        const adminAnterior = obtenerUsuarios().find(
+            u => u.id === Number(id)
+        );
+
+        if (!adminAnterior) {
+            alert("No se encontró el administrador.");
+            return;
+        }
+
+        resultado = modificarUsuario(
+            Number(id),
+            nombre,
+            usuario,
+            contrasena,
+            "administrador"
+        );
+
+        
+        if (resultado &&
+            adminAnterior.usuario ===
+            sessionStorage.getItem("usuarioActivo")) {
+
+            sessionStorage.setItem("usuarioActivo", usuario);
+            sessionStorage.setItem("nombreActivo", nombre);
+
+            document.getElementById("bienvenida").textContent =
+                "Bienvenido: " + nombre;
+        }
+
+    } else {
+
+        if (contrasena.trim() === "") {
+            alert("Debes escribir una contraseña.");
+            return;
+        }
+
+        resultado = agregarUsuario(
+            nombre,
+            usuario,
+            contrasena,
+            "administrador"
+        );
+
+    }
+
+    if (!resultado) {
+
+        alert("No se pudo guardar. Revisa si el usuario ya existe.");
+
+        return;
+
+    }
+
+    alert("Administrador guardado correctamente.");
+
+    ocultarFormulario();
+
+    cargarAdministradores();
+
+});
+
+
+
+function editarAdministrador(id) {
+
+    const admin = obtenerUsuarios().find(
+        u => u.id === id && u.rol === "administrador"
+    );
+
+    if (!admin) return;
+
+    document.getElementById("idAdmin").value = admin.id;
+
+    document.getElementById("nombreAdmin").value =
+        admin.nombre;
+
+    document.getElementById("usuarioAdmin").value =
+        admin.usuario;
+
+    document.getElementById("contrasenaAdmin").value = "";
+
+    document.getElementById("tituloFormulario").textContent =
+        "Editar administrador";
+
+    document.getElementById("formularioAdmin").style.display =
+        "block";
+
+    document.getElementById("formularioAdmin")
+        .scrollIntoView({ behavior: "smooth" });
+
+}
+
+
+function eliminarAdministrador(id) {
+
+    const admin = obtenerUsuarios().find(
+        u => u.id === id && u.rol === "administrador"
+    );
+
+    if (!admin) return;
+
+    if (admin.usuario === sessionStorage.getItem("usuarioActivo")) {
+
+        alert("No puedes eliminar tu propia cuenta.");
+
+        return;
+
+    }
+
+    if (!confirm(
+        "¿Seguro que deseas eliminar al administrador " +
+        admin.nombre + "?"
+    )) {
+        return;
+    }
+
+    if (eliminarUsuario(id)) {
+
+        alert("Administrador eliminado correctamente.");
+
+        cargarAdministradores();
+
+    } else {
+
+        alert("No se pudo eliminar el administrador.");
+
+    }
+
+}
+
+
+
+function cerrarSesion() {
+
+    sessionStorage.clear();
+
+    window.location.href = "index.html";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,278 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Villa 360</title>
+
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+
+    <style>
+        #botonAdmin {
+            display: inline-block;
+            background: #80532d;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border: 2px solid #80532d;
+            transition: all 0.3s ease;
+        }
+
+        #botonAdmin:hover {
+            background: #5c391d;
+            border-color: #5c391d;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .hero-inicio {
+            width: 100%;
+            max-width: 850px;
+            height: 300px;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        .imagen-fondo {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .opciones-cuenta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 12px;
+        }
+
+        .opciones-cuenta button {
+            cursor: pointer;
+        }
+
+        .mensaje {
+            padding: 12px;
+            margin: 12px auto;
+            max-width: 850px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .mensaje.success {
+            background: #e3f4e5;
+            color: #236b32;
+        }
+
+        .mensaje.warning {
+            background: #fff3cd;
+            color: #795900;
+        }
+
+        .mensaje.error {
+            background: #fce4e4;
+            color: #a32121;
+        }
+
+        @media (max-width: 600px) {
+            .hero-inicio {
+                max-width: 100%;
+                height: 190px;
+                margin: 15px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+
+        <div class="logo">
+
+            {% if logotipo_sitio and logotipo_sitio.imagen %}
+                <img
+                    src="{{ logotipo_sitio.imagen.url }}"
+                    alt="Logotipo de Villa 360"
+                >
+            {% else %}
+                <img
+                    src="{% static 'Imagenes/Logotipo mazahua.jpeg' %}"
+                    alt="Logotipo de Villa 360"
+                >
+            {% endif %}
+
+            <div>
+                <h2>Villa 360</h2>
+                <p>Cultura Mazahua</p>
+            </div>
+        </div>
+
+        <!-- MENÚ DE NAVEGACIÓN -->
+        <nav>
+            <a href="/tradiciones/">Tradiciones</a>
+            <a href="/textiles/">Textiles</a>
+            <a href="/gastronomia/">Gastronomía</a>
+            <a href="/artesanias/">Artesanías</a>
+            <a href="/turismo/">Turismo</a>
+            <a href="/artesanos/">Artesanos</a>
+            <a href="/ubicacion/">Ubicación</a>
+            <a href="/contacto/">Opiniones</a>
+        </nav>
+
+        <!-- OPCIONES DE CUENTA -->
+        <div class="opciones-cuenta">
+
+            <span>
+                Bienvenido:
+                {{ request.user.first_name|default:request.user.username }}
+            </span>
+
+            {% if request.user.is_staff %}
+                <a href="{% url 'admin:index' %}" id="botonAdmin">
+                    ADMIN
+                </a>
+            {% endif %}
+
+            <form method="POST" action="{% url 'cerrar_sesion' %}">
+                {% csrf_token %}
+                <button type="submit">
+                    Cerrar sesión
+                </button>
+            </form>
+
+        </div>
+
+    </header>
+
+    <!-- MENSAJES -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="mensaje {{ message.tags }}" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <main class="contenedor">
+
+        <!-- PORTADA DE BIENVENIDA -->
+        <section class="hero-inicio">
+            <img
+                src="{% static 'Imagenes/fondo mazahua villla de allende mazahua inicio.jpeg' %}"
+                alt="Bienvenidos a Villa 360, cultura mazahua de Villa de Allende"
+                class="imagen-fondo"
+            >
+        </section>
+
+        <!-- SECCIONES PRINCIPALES -->
+        <section class="grid">
+
+            <article class="card naranja">
+                <h3>🌸 Tradiciones</h3>
+                <p>Descubre nuestras costumbres y celebraciones.</p>
+                <a class="boton" href="/tradiciones/">Entrar</a>
+            </article>
+
+            <article class="card morado">
+                <h3>🧵 Textiles</h3>
+                <p>Conoce los bordados y prendas tradicionales.</p>
+                <a class="boton" href="/textiles/">Entrar</a>
+            </article>
+
+            <article class="card verde">
+                <h3>🍲 Gastronomía</h3>
+                <p>Explora los sabores de nuestra región.</p>
+                <a class="boton" href="/gastronomia/">Entrar</a>
+            </article>
+
+            <article class="card amarillo">
+                <h3>🏺 Artesanías</h3>
+                <p>Conoce la cerámica, figuras y trabajos artesanales.</p>
+                <a class="boton" href="/artesanias/">Entrar</a>
+            </article>
+
+            <article class="card azul">
+                <h3>📍 Lugares turísticos</h3>
+                <p>Visita y conoce los lugares de Villa de Allende.</p>
+                <a class="boton" href="/turismo/">Entrar</a>
+            </article>
+
+            <article class="card rosa">
+                <h3>👩‍🎨 Artesanos</h3>
+                <p>Conoce a las personas que conservan nuestras artesanías.</p>
+                <a class="boton" href="/artesanos/">Entrar</a>
+            </article>
+
+            <article class="card rojo">
+                <h3>⭐ Opiniones</h3>
+                <p>Envíanos tus dudas o comentarios.</p>
+                <a class="boton" href="/contacto/">Entrar</a>
+            </article>
+
+            <article class="card verde">
+                <h3>🗺️ Ubicación</h3>
+                <p>Encuentra información sobre nuestro municipio.</p>
+                <a class="boton" href="/ubicacion/">Entrar</a>
+            </article>
+
+        </section>
+
+        <!-- HISTORIA Y CULTURA -->
+        <section class="historia">
+
+            <h2>¿Quiénes son los mazahuas?</h2>
+
+            <p>
+                Los mazahuas son uno de los pueblos indígenas originarios
+                del Estado de México. Su historia, lengua y tradiciones
+                han permanecido vivas durante generaciones, convirtiéndose
+                en una parte fundamental de la identidad cultural de
+                Villa de Allende.
+            </p>
+
+            <p>
+                La cultura mazahua se distingue por sus textiles bordados,
+                la cerámica, la cestería, la gastronomía tradicional y
+                las celebraciones comunitarias que fortalecen el respeto
+                por la naturaleza y las costumbres de sus antepasados.
+            </p>
+
+            <p>
+                Esta página, <strong>Villa 360</strong>, tiene como
+                propósito dar a conocer las tradiciones, los lugares
+                turísticos, la gastronomía y el trabajo de los artesanos
+                mazahuas, promoviendo el patrimonio cultural de nuestro
+                municipio.
+            </p>
+
+            <img
+                src="{% static 'Imagenes/image mazahuas historia.jpeg' %}"
+                alt="Comunidad Mazahua"
+                class="img-historia"
+            >
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>Villa 360 | Cultura e identidad Mazahua.</p>
+    </footer>
+
+</body>
+</html>
