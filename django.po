@@ -1,345 +1,371 @@
 # This file is distributed under the same license as the Django package.
 #
 # Translators:
+# Allisson Azevedo <allisson@gmail.com>, 2014
+# Amanda Savluchinske <amandasavluchinske@gmail.com>, 2019
+# amcorreia <mutley.sandro@gmail.com>, 2018
+# andrewsmedina <andrewsmedina@gmail.com>, 2014-2015
+# Arthur Silva <arxdsilva@gmail.com>, 2017
+# bruno.devpod <bruno.devpod@gmail.com>, 2014
+# Camilo B. Moreira <camilo.moreira@fatec.sp.gov.br>, 2017
+# Carlos Cadu “Cadu” Leite <caduado@gmail.com>, 2020
+# Carlos Cadu “Cadu” Leite <caduado@gmail.com>, 2016,2019
+# 4d0174b27b7822abd7a4a8c03ed19a69_59a53b9 <beacf43be9da9d9676ba062dfd34740a_20017>, 2016
+# Claudio Rogerio Carvalho Filho <excriptbrasil@gmail.com>, 2020
+# dudanogueira <dudanogueira@gmail.com>, 2012
+# dudanogueira <dudanogueira@gmail.com>, 2019
+# Eduardo Felipe Castegnaro <eduardo@onsign.tv>, 2024-2025
+# Elyézer Rezende <elyezermr@gmail.com>, 2013
+# Fábio C. Barrionuevo da Luz <bnafta@gmail.com>, 2014-2015
+# Felipe Rodrigues <bidu.pub@gmail.com>, 2016
+# 4d0174b27b7822abd7a4a8c03ed19a69_59a53b9 <beacf43be9da9d9676ba062dfd34740a_20017>, 2019
+# Gladson <gladsonbrito@gmail.com>, 2013
+# fa9e10542e458baef0599ae856e43651_13d2225, 2011-2014
+# Guilherme <guilherme0xff@proton.me>, 2022
+# Heron Fonsaca, 2022
+# Hugo Tácito <hugotacito@gmail.com>, 2024
+# Igor Cavalcante <igorcavlim@gmail.com>, 2017
 # Jannis Leidel <jannis@leidel.info>, 2011
-# Karolis Ryselis <karolis@esperonus.com>, 2026
-# Kostas <tamosiunas@gmail.com>, 2011
-# lauris <lauris@runbox.com>, 2011
+# Jonas Rodrigues, 2023
+# Leonardo Gregianin, 2023
+# Lucas Infante <maccinza@gmail.com>, 2015
+# Luiz Boaretto <lboaretto@gmail.com>, 2017
+# Marssal Jr. <marssaljr@gmail.com>, 2022
+# Marcelo Moro Brondani <mbrondani@inf.ufsm.br>, 2018
 # Mariusz Felisiak <felisiak.mariusz@gmail.com>, 2021
-# Matas Dailyda <matas@dailyda.com>, 2015-2019
-# naktinis <naktinis@gmail.com>, 2012
-# Nikolajus Krauklis <nikolajus@gmail.com>, 2013
-# Povilas Balzaravičius <pavvka@gmail.com>, 2011-2012
-# Simonas Kazlauskas <simonas@kazlauskas.me>, 2012-2014
-# Vytautas Astrauskas <vastrauskas@gmail.com>, 2011
+# Rafael Fontenelle <rffontenelle@gmail.com>, 2021-2022,2025
+# Samuel Nogueira Bacelar <samuelnbacelar@hotmail.com>, 2020
+# Sandro <sandrossv@hotmail.com>, 2011
+# Sergio Garcia <sergio@ginx.com.br>, 2015
+# Tânia Andrea <taniaa.moreira@gmail.com>, 2017
+# Wiliam Souza <wiliamsouza83@gmail.com>, 2015
+# Francisco Petry Rauber <xico.petry@gmail.com>, 2018
 msgid ""
 msgstr ""
 "Project-Id-Version: django\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-22 16:14-0400\n"
-"PO-Revision-Date: 2026-11-18 06:49+0000\n"
-"Last-Translator: Karolis Ryselis <karolis@esperonus.com>, 2026\n"
-"Language-Team: Lithuanian (http://app.transifex.com/django/django/language/"
-"lt/)\n"
+"POT-Creation-Date: 2025-09-17 18:23-0300\n"
+"PO-Revision-Date: 2025-12-03 06:49+0000\n"
+"Last-Translator: Eduardo Felipe Castegnaro <eduardo@onsign.tv>, 2024-2025\n"
+"Language-Team: Portuguese (Brazil) (http://app.transifex.com/django/django/"
+"language/pt_BR/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: lt\n"
-"Plural-Forms: nplurals=4; plural=(n % 10 == 1 && (n % 100 > 19 || n % 100 < "
-"11) ? 0 : (n % 10 >= 2 && n % 10 <=9) && (n % 100 > 19 || n % 100 < 11) ? "
-"1 : n % 1 != 0 ? 2: 3);\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "Afrikaans"
-msgstr "Afrikiečių"
+msgstr "Africânder"
 
 msgid "Arabic"
-msgstr "Arabų"
+msgstr "Árabe"
 
 msgid "Algerian Arabic"
-msgstr "Alžyro arabų"
+msgstr "Árabe Argelino"
 
 msgid "Asturian"
-msgstr "Austrų"
+msgstr "Asturiano"
 
 msgid "Azerbaijani"
-msgstr "Azerbaidžaniečių"
+msgstr "Azerbaijão"
 
 msgid "Bulgarian"
-msgstr "Bulgarų"
+msgstr "Búlgaro"
 
 msgid "Belarusian"
-msgstr "Gudų"
+msgstr "Bielorrussa"
 
 msgid "Bengali"
-msgstr "Bengalų"
+msgstr "Bengali"
 
 msgid "Breton"
-msgstr "Bretonų"
+msgstr "Bretão"
 
 msgid "Bosnian"
-msgstr "Bosnių"
+msgstr "Bósnio"
 
 msgid "Catalan"
-msgstr "Katalonų"
+msgstr "Catalão"
 
 msgid "Central Kurdish (Sorani)"
-msgstr "Centrinė kurdų (soranių)"
+msgstr "Curdo Central (Sorâni)"
 
 msgid "Czech"
-msgstr "Čekų"
+msgstr "Tcheco"
 
 msgid "Welsh"
-msgstr "Velso"
+msgstr "Galês"
 
 msgid "Danish"
-msgstr "Danų"
+msgstr "Dinamarquês"
 
 msgid "German"
-msgstr "Vokiečių"
+msgstr "Alemão"
 
 msgid "Lower Sorbian"
-msgstr "Žemutinė Sorbų"
+msgstr "Sorábio Baixo"
 
 msgid "Greek"
-msgstr "Graikų"
+msgstr "Grego"
 
 msgid "English"
-msgstr "Anglų"
+msgstr "Inglês"
 
 msgid "Australian English"
-msgstr "Australų Anlgų"
+msgstr "Inglês Australiano"
 
 msgid "British English"
-msgstr "Britų Anglų"
+msgstr "Inglês Britânico"
 
 msgid "Esperanto"
 msgstr "Esperanto"
 
 msgid "Spanish"
-msgstr "Ispanų"
+msgstr "Espanhol"
 
 msgid "Argentinian Spanish"
-msgstr "Argentiniečių Ispanų"
+msgstr "Espanhol Argentino"
 
 msgid "Colombian Spanish"
-msgstr "Kolumbų Ispanų"
+msgstr "Espanhol Colombiano"
 
 msgid "Mexican Spanish"
-msgstr "Meksikiečių Ispanų"
+msgstr "Espanhol Mexicano"
 
 msgid "Nicaraguan Spanish"
-msgstr "Nikaragvos Ispanijos"
+msgstr "Espanhol Nicaraguense"
 
 msgid "Venezuelan Spanish"
-msgstr "Venesuelos Ispanų"
+msgstr "Espanhol Venuzuelano"
 
 msgid "Estonian"
-msgstr "Estų"
+msgstr "Estoniano"
 
 msgid "Basque"
-msgstr "Baskų"
+msgstr "Basco"
 
 msgid "Persian"
-msgstr "Persų"
+msgstr "Persa"
 
 msgid "Finnish"
-msgstr "Suomių"
+msgstr "Finlandês"
 
 msgid "French"
-msgstr "Prancūzų"
+msgstr "Francês"
 
 msgid "Frisian"
-msgstr "Fryzų"
+msgstr "Frísia"
 
 msgid "Irish"
-msgstr "Airių"
+msgstr "Irlandês"
 
 msgid "Scottish Gaelic"
-msgstr "Škotų Gėlų"
+msgstr "Gaélico Escocês"
 
 msgid "Galician"
-msgstr "Galų"
+msgstr "Galiciano"
 
 msgid "Hebrew"
-msgstr "Hebrajų"
+msgstr "Hebraico"
 
 msgid "Hindi"
 msgstr "Hindi"
 
 msgid "Croatian"
-msgstr "Kroatų"
+msgstr "Croata"
 
 msgid "Upper Sorbian"
-msgstr "Aukštutinė Sorbų"
+msgstr "Sorábio Alto"
 
 msgid "Haitian Creole"
-msgstr "Haičio kreolų"
+msgstr "Língua Crioula Haitiana"
 
 msgid "Hungarian"
-msgstr "Vengrų"
+msgstr "Húngaro"
 
 msgid "Armenian"
-msgstr "Armėnų"
+msgstr "Armênio"
 
 msgid "Interlingua"
-msgstr "Interlingua"
+msgstr "Interlíngua"
 
 msgid "Indonesian"
-msgstr "Indoneziečių"
+msgstr "Indonésio"
 
 msgid "Igbo"
-msgstr "Igbų"
+msgstr "Igbo"
 
 msgid "Ido"
 msgstr "Ido"
 
 msgid "Icelandic"
-msgstr "Islandų"
+msgstr "Islandês"
 
 msgid "Italian"
-msgstr "Italų"
+msgstr "Italiano"
 
 msgid "Japanese"
-msgstr "Japonų"
+msgstr "Japonês"
 
 msgid "Georgian"
-msgstr "Gruzinų"
+msgstr "Georgiano"
 
 msgid "Kabyle"
-msgstr "Kabilų"
+msgstr "Cabila"
 
 msgid "Kazakh"
-msgstr "Kazachų"
+msgstr "Cazaque"
 
 msgid "Khmer"
-msgstr "Khmerų"
+msgstr "Khmer"
 
 msgid "Kannada"
-msgstr "Dravidų"
+msgstr "Canarês"
 
 msgid "Korean"
-msgstr "Korėjiečių"
+msgstr "Coreano"
 
 msgid "Kyrgyz"
-msgstr "Kirgizų"
+msgstr "Quirguiz"
 
 msgid "Luxembourgish"
-msgstr "Liuksemburgų"
+msgstr "Luxemburguês"
 
 msgid "Lithuanian"
-msgstr "Lietuvių"
+msgstr "Lituano"
 
 msgid "Latvian"
-msgstr "Latvių"
+msgstr "Letão"
 
 msgid "Macedonian"
-msgstr "Makedonų"
+msgstr "Macedônio"
 
 msgid "Malayalam"
-msgstr "Malajalių"
+msgstr "Malaiala"
 
 msgid "Mongolian"
-msgstr "Mongolų"
+msgstr "Mongol"
 
 msgid "Marathi"
-msgstr "Marati"
+msgstr "Marathi"
 
 msgid "Malay"
-msgstr "Malajų"
+msgstr "Malaia"
 
 msgid "Burmese"
-msgstr "Mjanmų"
+msgstr "Birmanês"
 
 msgid "Norwegian Bokmål"
-msgstr "Norvegų Bokmal"
+msgstr "Dano-norueguês"
 
 msgid "Nepali"
-msgstr "Nepalų"
+msgstr "Nepalês"
 
 msgid "Dutch"
-msgstr "Olandų"
+msgstr "Neerlandês"
 
 msgid "Norwegian Nynorsk"
-msgstr "Norvegų Nynorsk"
+msgstr "Novo Norueguês"
 
 msgid "Ossetic"
-msgstr "Osetinų"
+msgstr "Osseto"
 
 msgid "Punjabi"
-msgstr "Pandžabi"
+msgstr "Punjabi"
 
 msgid "Polish"
-msgstr "Lenkų"
+msgstr "Polonês"
 
 msgid "Portuguese"
-msgstr "Protugalų"
+msgstr "Português"
 
 msgid "Brazilian Portuguese"
-msgstr "Brazilijos Portugalų"
+msgstr "Português Brasileiro"
 
 msgid "Romanian"
-msgstr "Rumunų"
+msgstr "Romeno"
 
 msgid "Russian"
-msgstr "Rusų"
+msgstr "Russo"
 
 msgid "Slovak"
-msgstr "Slovakų"
+msgstr "Eslovaco"
 
 msgid "Slovenian"
-msgstr "Slovėnų"
+msgstr "Esloveno"
 
 msgid "Albanian"
-msgstr "Albanų"
+msgstr "Albanesa"
 
 msgid "Serbian"
-msgstr "Serbų"
+msgstr "Sérvio"
 
 msgid "Serbian Latin"
-msgstr "Serbų Lotynų"
+msgstr "Sérvio Latino"
 
 msgid "Swedish"
-msgstr "Švedų"
+msgstr "Sueco"
 
 msgid "Swahili"
-msgstr "Svahili"
+msgstr "Suaíli"
 
 msgid "Tamil"
-msgstr "Tamilų"
+msgstr "Tâmil"
 
 msgid "Telugu"
-msgstr "Telugų"
+msgstr "Telugu"
 
 msgid "Tajik"
-msgstr "Tadžikų"
+msgstr "Tadjique"
 
 msgid "Thai"
-msgstr "Tailando"
+msgstr "Tailandês"
 
 msgid "Turkmen"
-msgstr "Turkmėnų"
+msgstr "Turcomano"
 
 msgid "Turkish"
-msgstr "Turkų"
+msgstr "Turco"
 
 msgid "Tatar"
-msgstr "Totorių"
+msgstr "Tatar"
 
 msgid "Udmurt"
-msgstr "Udmurtų"
+msgstr "Udmurt"
 
 msgid "Uyghur"
-msgstr "Uigūrų"
+msgstr "Uigur"
 
 msgid "Ukrainian"
-msgstr "Ukrainiečių"
+msgstr "Ucraniano"
 
 msgid "Urdu"
 msgstr "Urdu"
 
 msgid "Uzbek"
-msgstr "Uzbekų"
+msgstr "Uzbeque"
 
 msgid "Vietnamese"
-msgstr "Vietnamiečių"
+msgstr "Vietnamita"
 
 msgid "Simplified Chinese"
-msgstr "Supaprastinta kinų"
+msgstr "Chinês Simplificado"
 
 msgid "Traditional Chinese"
-msgstr "Tradicinė kinų"
+msgstr "Chinês Tradicional"
 
 msgid "Messages"
-msgstr "Žinutės"
+msgstr "Mensagens"
 
 msgid "Site Maps"
-msgstr "Tinklalapio struktūros"
+msgstr "Site Maps"
 
 msgid "Static Files"
-msgstr "Statiniai failai"
+msgstr "Arquivos Estáticos"
 
 msgid "Syndication"
-msgstr "Sindikacija"
+msgstr "Syndication"
 
 #. Translators: String used to replace omitted page numbers in elided page
 #. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
@@ -347,46 +373,45 @@ msgid "…"
 msgstr "…"
 
 msgid "That page number is not an integer"
-msgstr "To puslapio numeris nėra sveikasis skaičius."
+msgstr "Esse número de página não é um número inteiro"
 
 msgid "That page number is less than 1"
-msgstr "To numerio puslapis yra mažesnis už 1"
+msgstr "Esse número de página é menor que 1"
 
 msgid "That page contains no results"
-msgstr "Tas puslapis neturi jokių rezultatų"
+msgstr "Essa página não contém resultados"
 
 msgid "Enter a valid value."
-msgstr "Įveskite tinkamą reikšmę."
+msgstr "Informe um valor válido."
 
 msgid "Enter a valid domain name."
-msgstr "Įveskite tinkamą domeno vardą."
+msgstr "Informe um domínio válido."
 
 msgid "Enter a valid URL."
-msgstr "Įveskite tinkamą URL adresą."
+msgstr "Informe uma URL válida."
 
 msgid "Enter a valid integer."
-msgstr "Įveskite tinkamą sveikąjį skaičių."
+msgstr "Insira um número inteiro válido."
 
 msgid "Enter a valid email address."
-msgstr "Įveskite teisingą el. pašto adresą."
+msgstr "Informe um endereço de email válido."
 
 #. Translators: "letters" means latin letters: a-z and A-Z.
 msgid ""
 "Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
 msgstr ""
-"Trumpinys gali būti sudarytas tik iš raidžių, skaičių, apatinių brūkšnių ir "
-"brūkšnelių."
+"Informe um “slug” válido tendo letras, números, \"underscores\" e hífens."
 
 msgid ""
 "Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or "
 "hyphens."
 msgstr ""
-"Įveskite tinkamą trumpinį, susidedanti iš unikodo raidžių, skaičių, apatinių "
-"brūkšnių ir brūkšnelių,"
+"Informe um “slug” válido tendo letras em Unicode, números, \"underscores\" e "
+"hífens."
 
 #, python-format
 msgid "Enter a valid %(protocol)s address."
-msgstr "Įveskite teisingą %(protocol)s adresą."
+msgstr "Insira um endereço %(protocol)s válido."
 
 msgid "IPv4"
 msgstr "IPv4"
@@ -395,36 +420,37 @@ msgid "IPv6"
 msgstr "IPv6"
 
 msgid "IPv4 or IPv6"
-msgstr "IPv4 arba IPv6"
+msgstr "IPv4 ou IPv6"
 
 msgid "Enter only digits separated by commas."
-msgstr "Įveskite skaitmenis atskirtus kableliais."
+msgstr "Insira apenas dígitos separados por vírgulas."
 
 #, python-format
 msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
-msgstr ""
-"Įsitikinkite, kad reikšmę sudaro %(limit_value)s simbolių (dabar yra "
-"%(show_value)s)."
+msgstr "Certifique-se de que o valor é %(limit_value)s (ele é %(show_value)s)."
 
 #, python-format
 msgid "Ensure this value is less than or equal to %(limit_value)s."
-msgstr "Įsitikinkite, kad reikšmė yra mažesnė arba lygi %(limit_value)s."
+msgstr "Certifique-se que este valor seja menor ou igual a %(limit_value)s."
 
 #, python-format
 msgid "Ensure this value is greater than or equal to %(limit_value)s."
-msgstr "Įsitikinkite, kad reikšmė yra didesnė arba lygi %(limit_value)s."
+msgstr "Certifique-se que este valor seja maior ou igual a %(limit_value)s."
 
 #, python-format
 msgid "Ensure this value is a multiple of step size %(limit_value)s."
-msgstr "Įsitikinkite, kad reikšmė dalinasi iš %(limit_value)s."
+msgstr ""
+"Certifique-se que este valor seja múltiplo do tamanho do passo "
+"%(limit_value)s."
 
 #, python-format
 msgid ""
 "Ensure this value is a multiple of step size %(limit_value)s, starting from "
 "%(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
 msgstr ""
-"Įsitikinkite, kad reikšmė dalijasi iš %(limit_value)s, pradedant nuo "
-"%(offset)s, pvz., %(offset)s, %(valid_value1)s, %(valid_value2)s, ir t.t."
+"Certifique-se que este valor seja múltiplo do tamanho do passo "
+"%(limit_value)s, começando por %(offset)s, por exemplo %(offset)s, "
+"%(valid_value1)s, %(valid_value2)s, e assim por diante."
 
 #, python-format
 msgid ""
@@ -434,17 +460,14 @@ msgid_plural ""
 "Ensure this value has at least %(limit_value)d characters (it has "
 "%(show_value)d)."
 msgstr[0] ""
-"Įsitikinkite, kad reikšmė sudaryta iš nemažiau kaip %(limit_value)d ženklo "
-"(dabartinis ilgis %(show_value)d)."
+"Certifique-se de que o valor tenha no mínimo %(limit_value)d caractere (ele "
+"possui %(show_value)d)."
 msgstr[1] ""
-"Įsitikinkite, kad reikšmė sudaryta iš nemažiau kaip %(limit_value)d ženklų "
-"(dabartinis ilgis %(show_value)d)."
+"Certifique-se de que o valor tenha no mínimo %(limit_value)d caracteres (ele "
+"possui %(show_value)d)."
 msgstr[2] ""
-"Įsitikinkite, kad reikšmė sudaryta iš nemažiau kaip %(limit_value)d ženklų "
-"(dabartinis ilgis %(show_value)d)."
-msgstr[3] ""
-"Įsitikinkite, kad reikšmė sudaryta iš nemažiau kaip %(limit_value)d ženklų "
-"(dabartinis ilgis %(show_value)d)."
+"Certifique-se de que o valor tenha no mínimo %(limit_value)d caracteres (ele "
+"possui %(show_value)d)."
 
 #, python-format
 msgid ""
@@ -454,88 +477,81 @@ msgid_plural ""
 "Ensure this value has at most %(limit_value)d characters (it has "
 "%(show_value)d)."
 msgstr[0] ""
-"Įsitikinkite, kad reikšmė sudaryta iš nedaugiau kaip %(limit_value)d ženklo "
-"(dabartinis ilgis %(show_value)d)."
+"Certifique-se de que o valor tenha no máximo %(limit_value)d caractere (ele "
+"possui %(show_value)d)."
 msgstr[1] ""
-"Įsitikinkite, kad reikšmė sudaryta iš nedaugiau kaip %(limit_value)d ženklų "
-"(dabartinis ilgis %(show_value)d)."
+"Certifique-se de que o valor tenha no máximo %(limit_value)d caracteres (ele "
+"possui %(show_value)d)."
 msgstr[2] ""
-"Įsitikinkite, kad reikšmė sudaryta iš nedaugiau kaip %(limit_value)d ženklų "
-"(dabartinis ilgis %(show_value)d)."
-msgstr[3] ""
-"Įsitikinkite, kad reikšmė sudaryta iš nedaugiau kaip %(limit_value)d ženklų "
-"(dabartinis ilgis %(show_value)d)."
+"Certifique-se de que o valor tenha no máximo %(limit_value)d caracteres (ele "
+"possui %(show_value)d)."
 
 msgid "Enter a number."
-msgstr "Įveskite skaičių."
+msgstr "Informe um número."
 
 #, python-format
 msgid "Ensure that there are no more than %(max)s digit in total."
 msgid_plural "Ensure that there are no more than %(max)s digits in total."
-msgstr[0] "Įsitikinkite, kad yra nedaugiau nei %(max)s skaitmuo."
-msgstr[1] "Įsitikinkite, kad yra nedaugiau nei %(max)s skaitmenys."
-msgstr[2] "Įsitikinkite, kad yra nedaugiau nei %(max)s skaitmenų."
-msgstr[3] "Įsitikinkite, kad yra nedaugiau nei %(max)s skaitmenų."
+msgstr[0] "Certifique-se de que não tenha mais de %(max)s dígito no total."
+msgstr[1] "Certifique-se de que não tenha mais de %(max)s dígitos no total."
+msgstr[2] "Certifique-se de que não tenha mais de %(max)s dígitos no total."
 
 #, python-format
 msgid "Ensure that there are no more than %(max)s decimal place."
 msgid_plural "Ensure that there are no more than %(max)s decimal places."
-msgstr[0] "Įsitikinkite, kad yra nedaugiau nei %(max)s skaitmuo po kablelio."
-msgstr[1] "Įsitikinkite, kad yra nedaugiau nei %(max)s skaitmenys po kablelio."
-msgstr[2] "Įsitikinkite, kad yra nedaugiau nei %(max)s skaitmenų po kablelio."
-msgstr[3] "Įsitikinkite, kad yra nedaugiau nei %(max)s skaitmenų po kablelio."
+msgstr[0] "Certifique-se de que não tenha mais de %(max)s casa decimal."
+msgstr[1] "Certifique-se de que não tenha mais de %(max)s casas decimais."
+msgstr[2] "Certifique-se de que não tenha mais de %(max)s casas decimais."
 
 #, python-format
 msgid ""
 "Ensure that there are no more than %(max)s digit before the decimal point."
 msgid_plural ""
 "Ensure that there are no more than %(max)s digits before the decimal point."
-msgstr[0] "Įsitikinkite, kad yra nedaugiau nei %(max)s skaitmuo prieš kablelį."
+msgstr[0] ""
+"Certifique-se de que não tenha mais de %(max)s dígito antes do ponto decimal."
 msgstr[1] ""
-"Įsitikinkite, kad yra nedaugiau nei %(max)s skaitmenys prieš kablelį."
+"Certifique-se de que não tenha mais de %(max)s dígitos antes do ponto "
+"decimal."
 msgstr[2] ""
-"Įsitikinkite, kad yra nedaugiau nei %(max)s skaitmenų prieš kablelį."
-msgstr[3] ""
-"Įsitikinkite, kad yra nedaugiau nei %(max)s skaitmenų prieš kablelį."
+"Certifique-se de que não tenha mais de %(max)s dígitos antes do ponto "
+"decimal."
 
 #, python-format
 msgid ""
 "File extension “%(extension)s” is not allowed. Allowed extensions are: "
 "%(allowed_extensions)s."
 msgstr ""
-"Failo plėtinys „%(extension)s“ neleidžiamas. Leidžiami plėtiniai yra: "
-"%(allowed_extensions)s."
+"A extensão de arquivo “%(extension)s” não é permitida. As extensões válidas "
+"são: %(allowed_extensions)s ."
 
 msgid "Null characters are not allowed."
-msgstr "Nuliniai simboliai neleidžiami."
+msgstr "Caracteres nulos não são permitidos."
 
 msgid "and"
-msgstr "ir"
+msgstr "e"
 
 #, python-format
 msgid "%(model_name)s with this %(field_labels)s already exists."
-msgstr "%(model_name)s su šiais %(field_labels)s jau egzistuoja."
+msgstr "%(model_name)s com este %(field_labels)s já existe."
 
 #, python-format
 msgid "Constraint “%(name)s” is violated."
-msgstr "Pažeistas apribojimas „%(name)s“."
-
-msgid "- Select an option -"
-msgstr "- Pasirinkite -"
+msgstr "Restrição \"%(name)s\" foi violada."
 
 #, python-format
 msgid "Value %(value)r is not a valid choice."
-msgstr "Reikšmės %(value)r rinktis negalima."
+msgstr "Valor %(value)r não é uma opção válida."
 
 msgid "This field cannot be null."
-msgstr "Šis laukas negali būti null."
+msgstr "Este campo não pode ser nulo."
 
 msgid "This field cannot be blank."
-msgstr "Lauką privaloma užpildyti."
+msgstr "Este campo não pode estar vazio."
 
 #, python-format
 msgid "%(model_name)s with this %(field_label)s already exists."
-msgstr "%(model_name)s su šiuo %(field_label)s jau egzistuoja."
+msgstr "%(model_name)s com este %(field_label)s já existe."
 
 #. Translators: The 'lookup_type' is one of 'date', 'year' or
 #. 'month'. Eg: "Title must be unique for pub_date year"
@@ -543,212 +559,208 @@ msgstr "%(model_name)s su šiuo %(field_label)s jau egzistuoja."
 msgid ""
 "%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
 msgstr ""
-"%(field_label)s privalo būti unikalus %(date_field_label)s %(lookup_type)s."
+"%(field_label)s deve ser único para %(date_field_label)s %(lookup_type)s."
 
 #, python-format
 msgid "Field of type: %(field_type)s"
-msgstr "Lauko tipas: %(field_type)s "
+msgstr "Campo do tipo: %(field_type)s"
 
 #, python-format
 msgid "“%(value)s” value must be either True or False."
-msgstr "„%(value)s“ reikšmė turi būti True arba False"
+msgstr "o valor “%(value)s”  deve ser True ou False."
 
 #, python-format
 msgid "“%(value)s” value must be either True, False, or None."
-msgstr "„%(value)s“ reikšmė turi būti True, False arba None."
+msgstr "o valor “%(value)s” deve ser True, False ou None."
 
 msgid "Boolean (Either True or False)"
-msgstr "Loginė reikšmė (Tiesa arba Netiesa)"
+msgstr "Booleano (Verdadeiro ou Falso)"
 
 #, python-format
 msgid "String (up to %(max_length)s)"
-msgstr "Eilutė (ilgis iki %(max_length)s)"
+msgstr "String (até %(max_length)s)"
 
 msgid "String (unlimited)"
-msgstr "Eilutė (neribota)"
+msgstr "String (ilimitado)"
 
 msgid "Comma-separated integers"
-msgstr "Kableliais atskirti sveikieji skaičiai"
+msgstr "Inteiros separados por vírgula"
 
 #, python-format
 msgid ""
 "“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
 "format."
 msgstr ""
-"Reikšmė „%(value)s“ yra netinkamo datos formato. Formatas turi būti YYYY-MM-"
-"DD."
+"O valor \"%(value)s\" tem um formato de data inválido. Deve ser no formato  "
+"YYYY-MM-DD."
 
 #, python-format
 msgid ""
 "“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
 "date."
 msgstr ""
-"Reikšmė „%(value)s“ yra teisingo formato (YYYY-MM-DD), bet nėra teisinga "
-"data."
+"O valor “%(value)s” tem o formato correto (YYYY-MM-DD) mas uma data inválida."
 
 msgid "Date (without time)"
-msgstr "Data (be laiko)"
+msgstr "Data (sem hora)"
 
 #, python-format
 msgid ""
 "“%(value)s” value has an invalid format. It must be in YYYY-MM-DD HH:MM[:ss[."
 "uuuuuu]][TZ] format."
 msgstr ""
-"Reikšmė „%(value)s“ yra netinkamo formato. Ji turi būti YYYY-MM-DD HH:MM[:"
-"ss[.uuuuuu]][TZ] formatu."
+"O valor “%(value)s” tem um formato inválido. Deve estar no formato YYYY-MM-"
+"DD HH:MM[:ss[.uuuuuu]][TZ]."
 
 #, python-format
 msgid ""
 "“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
 "[TZ]) but it is an invalid date/time."
 msgstr ""
-"Reikšmė „%(value)s“ yra teisingo formato (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
-"[TZ]), bet nėra teisinga data/laikas."
+"O valor “%(value)s” está no formato correto. (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
+"[TZ]) mas é uma data/hora inválida"
 
 msgid "Date (with time)"
-msgstr "Data (su laiku)"
+msgstr "Data (com hora)"
 
 #, python-format
 msgid "“%(value)s” value must be a decimal number."
-msgstr "Reikšmė „%(value)s“ turi būti dešimtainis skaičius."
+msgstr "O valor “%(value)s” deve ser um número decimal."
 
 msgid "Decimal number"
-msgstr "Dešimtainis skaičius"
+msgstr "Número decimal"
 
 #, python-format
 msgid ""
 "“%(value)s” value has an invalid format. It must be in [DD] [[HH:]MM:]ss[."
 "uuuuuu] format."
 msgstr ""
-"Reikšmė „%(value)s“ yra netinkamo formato. Ji turi būti pateikta [DD] "
-"[[HH:]MM:]ss[.uuuuuu] formatu."
+"O valor “%(value)s” está em um formato inválido. Deve ser no formato  [DD] "
+"[[HH:]MM:]ss[.uuuuuu]."
 
 msgid "Duration"
-msgstr "Trukmė"
+msgstr "Duração"
 
 msgid "Email address"
-msgstr "El. pašto adresas"
+msgstr "Endereço de e-mail"
 
 msgid "File path"
-msgstr "Kelias iki failo"
+msgstr "Caminho do arquivo"
 
 #, python-format
 msgid "“%(value)s” value must be a float."
-msgstr "„%(value)s“ reikšmė turi būti skaičius su dešimtainiu kableliu."
+msgstr "O valor “%(value)s” deve ser um float."
 
 msgid "Floating point number"
-msgstr "Realus skaičius"
+msgstr "Número de ponto flutuante"
 
 #, python-format
 msgid "“%(value)s” value must be an integer."
-msgstr "Reikšmė „%(value)s“ turi būti sveikas skaičius."
+msgstr "O valor “%(value)s” deve ser inteiro."
 
 msgid "Integer"
-msgstr "Sveikas skaičius"
+msgstr "Inteiro"
 
 msgid "Big (8 byte) integer"
-msgstr "Didelis (8 baitų) sveikas skaičius"
+msgstr "Inteiro grande (8 byte)"
 
 msgid "Small integer"
-msgstr "Nedidelis sveikasis skaičius"
+msgstr "Inteiro curto"
 
 msgid "IPv4 address"
-msgstr "IPv4 adresas"
+msgstr "Endereço IPv4"
 
 msgid "IP address"
-msgstr "IP adresas"
+msgstr "Endereço IP"
 
 #, python-format
 msgid "“%(value)s” value must be either None, True or False."
-msgstr "Reikšmė „%(value)s“ turi būti None, True arba False."
+msgstr "O valor “%(value)s” deve ser None, True ou False."
 
 msgid "Boolean (Either True, False or None)"
-msgstr "Loginė reikšmė (Tiesa, Netiesa arba Nieko)"
+msgstr "Booleano (Verdadeiro, Falso ou Nada)"
 
 msgid "Positive big integer"
-msgstr "Teigiamas didelis sveikasis skaičius"
+msgstr "Inteiro grande positivo"
 
 msgid "Positive integer"
-msgstr "Teigiamas sveikasis skaičius"
+msgstr "Inteiro positivo"
 
 msgid "Positive small integer"
-msgstr "Nedidelis teigiamas sveikasis skaičius"
+msgstr "Inteiro curto positivo"
 
 #, python-format
 msgid "Slug (up to %(max_length)s)"
-msgstr "Unikalus adresas (iki %(max_length)s ženklų)"
+msgstr "Slug (até %(max_length)s)"
 
 msgid "Text"
-msgstr "Tekstas"
+msgstr "Texto"
 
 #, python-format
 msgid ""
 "“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
 "format."
 msgstr ""
-"Reikšmė „%(value)s“ yra neteisingo formato. Ji turi būti pateikta HH:MM[:ss[."
-"uuuuuu]] formatu."
+"O valor “%(value)s” tem um formato inválido. Deve estar no formato HH:MM[:"
+"ss[.uuuuuu]]."
 
 #, python-format
 msgid ""
 "“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
 "invalid time."
 msgstr ""
-"Reikšmė „%(value)s“ yra teisingo formato (HH:MM[:ss[.uuuuuu]]), bet nėra "
-"teisingas laikas."
+"O valor “%(value)s” está no formato correto (HH:MM[:ss[.uuuuuu]]) mas é uma "
+"hora inválida."
 
 msgid "Time"
-msgstr "Laikas"
+msgstr "Hora"
 
 msgid "URL"
 msgstr "URL"
 
 msgid "Raw binary data"
-msgstr "Neapdorota informacija"
-
-#, python-format
-msgid "“%(value)s” is not a valid binary value."
-msgstr "„%(value)s“ nėra teisinga dvejetainė reikšmė."
+msgstr "Dados binários bruto"
 
 #, python-format
 msgid "“%(value)s” is not a valid UUID."
-msgstr "„%(value)s“ nėra teisingas UUID."
+msgstr "O valor “%(value)s” não é um UUID válido"
 
 msgid "Universally unique identifier"
-msgstr "Universaliai unikalus identifikatorius"
+msgstr "Identificador único universal"
 
 msgid "File"
-msgstr "Failas"
+msgstr "Arquivo"
 
 msgid "Image"
-msgstr "Paveiksliukas"
+msgstr "Imagem"
 
 msgid "A JSON object"
-msgstr "JSON objektas"
+msgstr "Um objeto JSON"
 
 msgid "Value must be valid JSON."
-msgstr "Reikšmė turi būti teisingas JSON."
+msgstr "O valor deve ser um JSON válido."
 
 #, python-format
 msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
-msgstr "%(model)s objektas su %(field)s %(value)r nėra tinkamas pasirinkimas."
+msgstr ""
+"A instância de %(model)s com %(field)s %(value)r não é uma escolha válida."
 
 msgid "Foreign Key (type determined by related field)"
-msgstr "Išorinis raktas (tipas nustatomas susijusiame lauke)"
+msgstr "Chave Estrangeira (tipo determinado pelo campo relacionado)"
 
 msgid "One-to-one relationship"
-msgstr "Sąryšis vienas su vienu"
+msgstr "Relacionamento um-para-um"
 
 #, python-format
 msgid "%(from)s-%(to)s relationship"
-msgstr "%(from)s-%(to)s sąryšis"
+msgstr "Relacionamento %(from)s-%(to)s"
 
 #, python-format
 msgid "%(from)s-%(to)s relationships"
-msgstr "%(from)s-%(to)s sąryšiai"
+msgstr "Relacionamentos %(from)s-%(to)s"
 
 msgid "Many-to-many relationship"
-msgstr "Sąryšis daug su daug"
+msgstr "Relacionamento muitos-para-muitos"
 
 #. Translators: If found as last label character, these punctuation
 #. characters will prevent the default label_suffix to be appended to
@@ -757,78 +769,75 @@ msgid ":?.!"
 msgstr ":?.!"
 
 msgid "This field is required."
-msgstr "Šis laukas yra privalomas."
+msgstr "Este campo é obrigatório."
 
 msgid "Enter a whole number."
-msgstr "Įveskite pilną skaičių."
+msgstr "Informe um número inteiro."
 
 msgid "Enter a valid date."
-msgstr "Įveskite tinkamą datą."
+msgstr "Informe uma data válida."
 
 msgid "Enter a valid time."
-msgstr "Įveskite tinkamą laiką."
+msgstr "Informe uma hora válida."
 
 msgid "Enter a valid date/time."
-msgstr "Įveskite tinkamą datą/laiką."
+msgstr "Informe uma data/hora válida."
 
 msgid "Enter a valid duration."
-msgstr "Įveskite tinkamą trukmę."
+msgstr "Insira uma duração válida."
 
 #, python-brace-format
 msgid "The number of days must be between {min_days} and {max_days}."
-msgstr "Dienų skaičius turi būti tarp {min_days} ir {max_days}."
+msgstr "O número de dias deve ser entre {min_days} e {max_days}."
 
 msgid "No file was submitted. Check the encoding type on the form."
-msgstr "Nebuvo nurodytas failas. Patikrinkite formos koduotę."
+msgstr "Nenhum arquivo enviado. Verifique o tipo de codificação do formulário."
 
 msgid "No file was submitted."
-msgstr "Failas nebuvo nurodytas."
+msgstr "Nenhum arquivo foi enviado."
 
 msgid "The submitted file is empty."
-msgstr "Nurodytas failas yra tuščias."
+msgstr "O arquivo enviado está vazio."
 
 #, python-format
 msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
 msgid_plural ""
 "Ensure this filename has at most %(max)d characters (it has %(length)d)."
 msgstr[0] ""
-"Įsitikinkite, kad failo pavadinimas sudarytas iš nedaugiau kaip %(max)d "
-"ženklo (dabartinis ilgis %(length)d)."
+"Certifique-se de que o arquivo tenha no máximo %(max)d caractere (ele possui "
+"%(length)d)."
 msgstr[1] ""
-"Įsitikinkite, kad failo pavadinimas sudarytas iš nedaugiau kaip %(max)d "
-"ženklų (dabartinis ilgis %(length)d)."
+"Certifique-se de que o arquivo tenha no máximo %(max)d caracteres (ele "
+"possui %(length)d)."
 msgstr[2] ""
-"Įsitikinkite, kad failo pavadinimas sudarytas iš nedaugiau kaip %(max)d "
-"ženklų (dabartinis ilgis %(length)d)."
-msgstr[3] ""
-"Įsitikinkite, kad failo pavadinimas sudarytas iš nedaugiau kaip %(max)d "
-"ženklų (dabartinis ilgis %(length)d)."
+"Certifique-se de que o arquivo tenha no máximo %(max)d caracteres (ele "
+"possui %(length)d)."
 
 msgid "Please either submit a file or check the clear checkbox, not both."
-msgstr "Nurodykite failą arba pažymėkite išvalyti. Abu pasirinkimai negalimi."
+msgstr "Por favor, envie um arquivo ou marque o checkbox, mas não ambos."
 
 msgid ""
 "Upload a valid image. The file you uploaded was either not an image or a "
 "corrupted image."
 msgstr ""
-"Atsiųskite tinkamą paveiksliuką. Failas, kurį siuntėte nebuvo paveiksliukas, "
-"arba buvo sugadintas."
+"Envie uma imagem válida. O arquivo enviado não é uma imagem ou está "
+"corrompido."
 
 #, python-format
 msgid "Select a valid choice. %(value)s is not one of the available choices."
-msgstr "Nurodykite tinkamą reikšmę. %(value)s nėra galimas pasirinkimas."
+msgstr "Faça uma escolha válida. %(value)s não é uma das escolhas disponíveis."
 
 msgid "Enter a list of values."
-msgstr "Įveskite reikšmių sarašą."
+msgstr "Informe uma lista de valores."
 
 msgid "Enter a complete value."
-msgstr "Įveskite pilną reikšmę."
+msgstr "Insira um valor completo."
 
 msgid "Enter a valid UUID."
-msgstr "Įveskite tinkamą UUID."
+msgstr "Insira um UUID válido."
 
 msgid "Enter a valid JSON."
-msgstr ""
+msgstr "Insira um JSON válido"
 
 #. Translators: This is the default suffix added to form field labels
 msgid ":"
@@ -836,124 +845,119 @@ msgstr ":"
 
 #, python-format
 msgid "(Hidden field %(name)s) %(error)s"
-msgstr "(Paslėptas laukelis %(name)s) %(error)s"
+msgstr "(Campo oculto %(name)s) %(error)s"
 
 #, python-format
 msgid ""
 "ManagementForm data is missing or has been tampered with. Missing fields: "
 "%(field_names)s. You may need to file a bug report if the issue persists."
 msgstr ""
+"Dados de ManagementForm estão faltando ou foram adulterados. Campos "
+"ausentes: %(field_names)s. Você pode precisar enviar um relatório de bug se "
+"o problema persistir."
 
 #, python-format
 msgid "Please submit at most %(num)d form."
 msgid_plural "Please submit at most %(num)d forms."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Por favor, envie no máximo %(num)d formulário."
+msgstr[1] "Por favor, envie no máximo %(num)d formulários."
+msgstr[2] "Por favor, envie no máximo %(num)d formulários."
 
 #, python-format
 msgid "Please submit at least %(num)d form."
 msgid_plural "Please submit at least %(num)d forms."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Por favor, envie ao menos %(num)d formulário."
+msgstr[1] "Por favor, envie ao menos %(num)d formulários."
+msgstr[2] "Por favor, envie ao menos %(num)d formulários."
 
 msgid "Order"
-msgstr "Nurodyti"
+msgstr "Ordem"
 
 msgid "Delete"
-msgstr "Ištrinti"
+msgstr "Remover"
 
 #, python-format
 msgid "Please correct the duplicate data for %(field)s."
-msgstr "Pataisykite pasikartojančius duomenis laukui %(field)s."
+msgstr "Por favor, corrija o valor duplicado para %(field)s."
 
 #, python-format
 msgid "Please correct the duplicate data for %(field)s, which must be unique."
 msgstr ""
-"Pataisykite pasikartojančius duomenis laukui %(field)s. Duomenys privalo "
-"būti unikalūs."
+"Por favor, corrija o valor duplicado para %(field)s, o qual deve ser único."
 
 #, python-format
 msgid ""
 "Please correct the duplicate data for %(field_name)s which must be unique "
 "for the %(lookup)s in %(date_field)s."
 msgstr ""
-"Pataisykite pasikartojančius duomenis laukui %(field_name)s. Duomenys "
-"privalo būti unikalūs %(lookup)s peržiūroms per %(date_field)s."
+"Por favor, corrija o dado duplicado para %(field_name)s, o qual deve ser "
+"único para %(lookup)s em %(date_field)s."
 
 msgid "Please correct the duplicate values below."
-msgstr "Pataisykite žemiau esančias pasikartojančias reikšmes."
+msgstr "Por favor, corrija os valores duplicados abaixo."
 
 msgid "The inline value did not match the parent instance."
-msgstr "Reikšmė nesutapo su pirminiu objektu."
+msgstr "O valor na linha não correspondeu com a instância pai."
 
 msgid "Select a valid choice. That choice is not one of the available choices."
-msgstr "Pasirinkite tinkamą reikšmę. Parinkta reikšmė nėra galima."
+msgstr "Faça uma escolha válida. Sua escolha não é uma das disponíveis."
 
 #, python-format
 msgid "“%(pk)s” is not a valid value."
-msgstr ""
+msgstr "“%(pk)s” não é um valor válido."
 
 #, python-format
 msgid ""
 "%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
 "may be ambiguous or it may not exist."
 msgstr ""
+"%(datetime)s não pode ser interpretada dentro da fuso horário "
+"%(current_timezone)s; está ambíguo ou não existe."
 
 msgid "Clear"
-msgstr "Išvalyti"
+msgstr "Limpar"
 
 msgid "Currently"
-msgstr "Šiuo metu"
+msgstr "Atualmente"
 
 msgid "Change"
-msgstr "Pakeisti"
+msgstr "Modificar"
 
 msgid "Unknown"
-msgstr "Nežinomas"
+msgstr "Desconhecido"
 
 msgid "Yes"
-msgstr "Taip"
+msgstr "Sim"
 
 msgid "No"
-msgstr "Ne"
-
-#. Translators: %s is the name of a model, e.g. "No City matches the
-#. given query."
-#, python-format
-msgid "No %s matches the given query."
-msgstr ""
+msgstr "Não"
 
 msgctxt "Task"
 msgid "Ready"
-msgstr ""
+msgstr "Preparada"
 
 msgctxt "Task"
 msgid "Running"
-msgstr ""
+msgstr "Executando"
 
 msgctxt "Task"
 msgid "Failed"
-msgstr ""
+msgstr "Falhou"
 
 msgctxt "Task"
 msgid "Successful"
-msgstr ""
+msgstr "Bem-sucedida"
 
 #. Translators: Please do not add spaces around commas.
 msgid "yes,no,maybe"
-msgstr "taip,ne,galbūt"
+msgstr "sim,não,talvez"
 
 #, python-format
 msgid "%(size)d byte"
 msgid_plural "%(size)d bytes"
-msgstr[0] "%(size)d baitas"
-msgstr[1] "%(size)d baitai"
-msgstr[2] "%(size)d baitai"
-msgstr[3] "%(size)d baitai"
+msgstr[0] "%(size)d byte"
+msgstr[1] "%(size)d bytes"
+msgstr[2] "%(size)d bytes"
 
 #, python-format
 msgid "%s KB"
@@ -988,289 +992,283 @@ msgid "AM"
 msgstr "AM"
 
 msgid "midnight"
-msgstr "vidurnaktis"
+msgstr "meia-noite"
 
 msgid "noon"
-msgstr "vidurdienis"
+msgstr "meio-dia"
 
 msgid "Monday"
-msgstr "Pirmadienis"
+msgstr "Segunda-feira"
 
 msgid "Tuesday"
-msgstr "Antradienis"
+msgstr "Terça-feira"
 
 msgid "Wednesday"
-msgstr "Trečiadienis"
+msgstr "Quarta-feira"
 
 msgid "Thursday"
-msgstr "Ketvirtadienis"
+msgstr "Quinta-feira"
 
 msgid "Friday"
-msgstr "Penktadienis"
+msgstr "Sexta-feira"
 
 msgid "Saturday"
-msgstr "Šeštadienis"
+msgstr "Sábado"
 
 msgid "Sunday"
-msgstr "Sekmadienis"
+msgstr "Domingo"
 
 msgid "Mon"
-msgstr "Pr"
+msgstr "Seg"
 
 msgid "Tue"
-msgstr "A"
+msgstr "Ter"
 
 msgid "Wed"
-msgstr "T"
+msgstr "Qua"
 
 msgid "Thu"
-msgstr "K"
+msgstr "Qui"
 
 msgid "Fri"
-msgstr "P"
+msgstr "Sex"
 
 msgid "Sat"
-msgstr "Š"
+msgstr "Sab"
 
 msgid "Sun"
-msgstr "S"
+msgstr "Dom"
 
 msgid "January"
-msgstr "sausis"
+msgstr "Janeiro"
 
 msgid "February"
-msgstr "vasaris"
+msgstr "Fevereiro"
 
 msgid "March"
-msgstr "kovas"
+msgstr "Março"
 
 msgid "April"
-msgstr "balandis"
+msgstr "Abril"
 
 msgid "May"
-msgstr "gegužė"
+msgstr "Maio"
 
 msgid "June"
-msgstr "birželis"
+msgstr "Junho"
 
 msgid "July"
-msgstr "liepa"
+msgstr "Julho"
 
 msgid "August"
-msgstr "rugpjūtis"
+msgstr "Agosto"
 
 msgid "September"
-msgstr "rugsėjis"
+msgstr "Setembro"
 
 msgid "October"
-msgstr "spalis"
+msgstr "Outubro"
 
 msgid "November"
-msgstr "lapkritis"
+msgstr "Novembro"
 
 msgid "December"
-msgstr "gruodis"
+msgstr "Dezembro"
 
 msgid "jan"
-msgstr "sau"
+msgstr "jan"
 
 msgid "feb"
-msgstr "vas"
+msgstr "fev"
 
 msgid "mar"
-msgstr "kov"
+msgstr "mar"
 
 msgid "apr"
-msgstr "bal"
+msgstr "abr"
 
 msgid "may"
-msgstr "geg"
+msgstr "mai"
 
 msgid "jun"
-msgstr "bir"
+msgstr "jun"
 
 msgid "jul"
-msgstr "lie"
+msgstr "jul"
 
 msgid "aug"
-msgstr "rugp"
+msgstr "ago"
 
 msgid "sep"
-msgstr "rugs"
+msgstr "set"
 
 msgid "oct"
-msgstr "spa"
+msgstr "out"
 
 msgid "nov"
-msgstr "lap"
+msgstr "nov"
 
 msgid "dec"
-msgstr "grd"
+msgstr "dez"
 
 msgctxt "abbrev. month"
 msgid "Jan."
-msgstr "saus."
+msgstr "Jan."
 
 msgctxt "abbrev. month"
 msgid "Feb."
-msgstr "vas."
+msgstr "Fev."
 
 msgctxt "abbrev. month"
 msgid "March"
-msgstr "kov."
+msgstr "Março"
 
 msgctxt "abbrev. month"
 msgid "April"
-msgstr "bal."
+msgstr "Abril"
 
 msgctxt "abbrev. month"
 msgid "May"
-msgstr "geg."
+msgstr "Maio"
 
 msgctxt "abbrev. month"
 msgid "June"
-msgstr "birž."
+msgstr "Junho"
 
 msgctxt "abbrev. month"
 msgid "July"
-msgstr "liep."
+msgstr "Julho"
 
 msgctxt "abbrev. month"
 msgid "Aug."
-msgstr "rugpj."
+msgstr "Ago."
 
 msgctxt "abbrev. month"
 msgid "Sept."
-msgstr "rugs."
+msgstr "Set."
 
 msgctxt "abbrev. month"
 msgid "Oct."
-msgstr "spal."
+msgstr "Out."
 
 msgctxt "abbrev. month"
 msgid "Nov."
-msgstr "lapkr."
+msgstr "Nov."
 
 msgctxt "abbrev. month"
 msgid "Dec."
-msgstr "gruod."
+msgstr "Dez."
 
 msgctxt "alt. month"
 msgid "January"
-msgstr "sausio"
+msgstr "Janeiro"
 
 msgctxt "alt. month"
 msgid "February"
-msgstr "vasario"
+msgstr "Fevereiro"
 
 msgctxt "alt. month"
 msgid "March"
-msgstr "kovo"
+msgstr "Março"
 
 msgctxt "alt. month"
 msgid "April"
-msgstr "balandžio"
+msgstr "Abril"
 
 msgctxt "alt. month"
 msgid "May"
-msgstr "gegužės"
+msgstr "Maio"
 
 msgctxt "alt. month"
 msgid "June"
-msgstr "birželio"
+msgstr "Junho"
 
 msgctxt "alt. month"
 msgid "July"
-msgstr "liepos"
+msgstr "Julho"
 
 msgctxt "alt. month"
 msgid "August"
-msgstr "rugpjūčio"
+msgstr "Agosto"
 
 msgctxt "alt. month"
 msgid "September"
-msgstr "rugsėjo"
+msgstr "Setembro"
 
 msgctxt "alt. month"
 msgid "October"
-msgstr "spalio"
+msgstr "Outubro"
 
 msgctxt "alt. month"
 msgid "November"
-msgstr "lapkričio"
+msgstr "Novembro"
 
 msgctxt "alt. month"
 msgid "December"
-msgstr "gruodžio"
+msgstr "Dezembro"
 
 msgid "This is not a valid IPv6 address."
-msgstr "Tai nėra teisingas IPv6 adresas."
+msgstr "Este não é um endereço IPv6 válido."
 
 #, python-format
 msgctxt "String to return when truncating text"
 msgid "%(truncated_text)s…"
-msgstr "%(truncated_text)s…"
+msgstr " %(truncated_text)s…"
 
 msgid "or"
-msgstr "arba"
+msgstr "ou"
 
 #. Translators: This string is used as a separator between list elements
 msgid ", "
-msgstr ","
+msgstr ", "
 
 #, python-format
 msgid "%(num)d year"
 msgid_plural "%(num)d years"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%(num)d ano"
+msgstr[1] "%(num)d anos"
+msgstr[2] "%(num)d anos"
 
 #, python-format
 msgid "%(num)d month"
 msgid_plural "%(num)d months"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%(num)d mês"
+msgstr[1] "%(num)d meses"
+msgstr[2] "%(num)d meses"
 
 #, python-format
 msgid "%(num)d week"
 msgid_plural "%(num)d weeks"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%(num)d semana"
+msgstr[1] "%(num)d semanas"
+msgstr[2] "%(num)d semanas"
 
 #, python-format
 msgid "%(num)d day"
 msgid_plural "%(num)d days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%(num)d dia"
+msgstr[1] "%(num)d dias"
+msgstr[2] "%(num)d dias"
 
 #, python-format
 msgid "%(num)d hour"
 msgid_plural "%(num)d hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%(num)d hora"
+msgstr[1] "%(num)d horas"
+msgstr[2] "%(num)d horas"
 
 #, python-format
 msgid "%(num)d minute"
 msgid_plural "%(num)d minutes"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%(num)d minuto"
+msgstr[1] "%(num)d minutos"
+msgstr[2] "%(num)d minutos"
 
 msgid "Forbidden"
-msgstr "Uždrausta"
+msgstr "Proibido"
 
 msgid "CSRF verification failed. Request aborted."
-msgstr "Nepavyko CSRF patvirtinimas. Užklausa nutraukta."
+msgstr "Verificação CSRF falhou. Pedido cancelado."
 
 msgid ""
 "You are seeing this message because this HTTPS site requires a “Referer "
@@ -1278,12 +1276,19 @@ msgid ""
 "required for security reasons, to ensure that your browser is not being "
 "hijacked by third parties."
 msgstr ""
+"Você está vendo esta mensagem porque este site HTTPS requer que um "
+"“cabeçalho Refer” seja enviado pelo seu navegador da web, mas nenhum foi "
+"enviado. Este cabeçalho é necessário por motivos de segurança, para garantir "
+"que seu navegador não seja invadido por terceiros."
 
 msgid ""
 "If you have configured your browser to disable “Referer” headers, please re-"
 "enable them, at least for this site, or for HTTPS connections, or for “same-"
 "origin” requests."
 msgstr ""
+"Se você configurou seu browser para desabilitar os cabeçalhos “Referer”, por "
+"favor reabilite-os, ao menos para este site, ou para conexões HTTPS, ou para "
+"requisições “same-origin”."
 
 msgid ""
 "If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or "
@@ -1292,92 +1297,100 @@ msgid ""
 "If you’re concerned about privacy, use alternatives like <a "
 "rel=\"noreferrer\" …> for links to third-party sites."
 msgstr ""
+"Se estiver usando a tag <meta name=\"referrer\" content=\"no-referrer\"> ou "
+"incluindo o cabeçalho “Referrer-Policy: no-referrer”, por favor remova-os. A "
+"proteção CSRF requer o cabeçalho “Referer” para fazer a checagem de "
+"referência. Se estiver preocupado com privacidade, use alternativas como <a "
+"rel=\"noreferrer\" …> para links de sites de terceiros."
 
 msgid ""
 "You are seeing this message because this site requires a CSRF cookie when "
 "submitting forms. This cookie is required for security reasons, to ensure "
 "that your browser is not being hijacked by third parties."
 msgstr ""
-"Jūs matote šią žinutę nes šis puslapis reikalauja CSRF slapuko, kai "
-"pateikiama forma. Slapukas reikalaujamas saugumo sumetimais, kad užtikrinti "
-"jog jūsų naršyklė nėra užgrobiama trečiųjų asmenų."
+"Você está vendo esta mensagem, porque este site requer um cookie CSRF no "
+"envio de formulários. Este cookie é necessário por razões de segurança, para "
+"garantir que o seu browser não está sendo sequestrado por terceiros."
 
 msgid ""
 "If you have configured your browser to disable cookies, please re-enable "
 "them, at least for this site, or for “same-origin” requests."
 msgstr ""
+"Se você configurou seu browser para desabilitar cookies, por favor reabilite-"
+"os, ao menos para este site ou para requisições do tipo \"same-origin\"."
 
 msgid "More information is available with DEBUG=True."
-msgstr "Gauti daugiau informacijos galima su DEBUG=True nustatymu."
+msgstr "Mais informações estão disponíveis com DEBUG=True."
 
 msgid "No year specified"
-msgstr "Nenurodyti metai"
+msgstr "Ano não especificado"
 
 msgid "Date out of range"
-msgstr "Data išeina iš ribų"
+msgstr "Data fora de alcance"
 
 msgid "No month specified"
-msgstr "Nenurodytas mėnuo"
+msgstr "Mês não especificado"
 
 msgid "No day specified"
-msgstr "Nenurodyta diena"
+msgstr "Dia não especificado"
 
 msgid "No week specified"
-msgstr "Nenurodyta savaitė"
+msgstr "Semana não especificada"
 
 #, python-format
 msgid "No %(verbose_name_plural)s available"
-msgstr "Nėra %(verbose_name_plural)s"
+msgstr "Nenhum(a) %(verbose_name_plural)s disponível"
 
 #, python-format
 msgid ""
 "Future %(verbose_name_plural)s not available because %(class_name)s."
 "allow_future is False."
 msgstr ""
-"Ateities %(verbose_name_plural)s nėra prieinami, nes %(class_name)s."
-"allow_future yra False."
+"%(verbose_name_plural)s futuros não disponíveis pois %(class_name)s."
+"allow_future é False."
 
 #, python-format
 msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
 msgstr ""
+"String de data com formato inválido “%(datestr)s” dado o formato “%(format)s”"
 
 #, python-format
 msgid "No %(verbose_name)s found matching the query"
-msgstr "Atitinkantis užklausą %(verbose_name)s nerastas"
+msgstr "%(verbose_name)s  não encontrado de acordo com a consulta"
 
 msgid "Page is not “last”, nor can it be converted to an int."
-msgstr ""
+msgstr "Página não é  “last”, e também não pode ser convertida para um int."
 
 #, python-format
 msgid "Invalid page (%(page_number)s): %(message)s"
-msgstr "Neegzistuojantis puslapis (%(page_number)s): %(message)s"
+msgstr "Página inválida (%(page_number)s): %(message)s"
 
 #, python-format
 msgid "Empty list and “%(class_name)s.allow_empty” is False."
-msgstr ""
+msgstr "Lista vazia e o \"%(class_name)s.allow_empty\" está como False."
 
 msgid "Directory indexes are not allowed here."
-msgstr "Aplankų indeksai čia neleidžiami."
+msgstr "Índices de diretório não são permitidos aqui."
 
 #, python-format
 msgid "“%(path)s” does not exist"
-msgstr ""
+msgstr "\"%(path)s\" não existe"
 
 #, python-format
 msgid "Index of %(directory)s"
-msgstr "%(directory)s indeksas"
+msgstr "Índice de %(directory)s "
 
 msgid "The install worked successfully! Congratulations!"
-msgstr "Diegimas pavyko! Sveikiname!"
+msgstr "A instalação foi com sucesso! Parabéns!"
 
 #, python-format
 msgid ""
 "View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
 "target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
 msgstr ""
-"Žiūrėti Django %(version)s <a href=\"https://docs.djangoproject.com/en/"
-"%(version)s/releases/\" target=\"_blank\" rel=\"noopener\">išleidimo "
-"pastabas</a>"
+"Ver as <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
+"target=\"_blank\" rel=\"noopener\">notas de lançamento</a> do Django "
+"%(version)s"
 
 #, python-format
 msgid ""
@@ -1386,25 +1399,25 @@ msgid ""
 "rel=\"noopener\">DEBUG=True</a> is in your settings file and you have not "
 "configured any URLs."
 msgstr ""
-"Jūs matote šią žinutę dėl to kad Django nustatymų faile įvesta <a "
-"href=\"https://docs.djangoproject.com/en/%(version)s/ref/settings/#debug\" "
-"target=\"_blank\" rel=\"noopener\">DEBUG = True</a> ir Jūs nenustatėte jokių "
-"URL'ų."
+"Você está vendo esta página pois possui <a href=\"https://docs.djangoproject."
+"com/en/%(version)s/ref/settings/#debug\" target=\"_blank\" "
+"rel=\"noopener\">DEBUG=True</a> no seu arquivo de configurações e não "
+"configurou nenhuma URL."
 
 msgid "Django Documentation"
-msgstr "Django dokumentacija"
+msgstr "Documentação do Django"
 
 msgid "Topics, references, &amp; how-to’s"
-msgstr ""
+msgstr "Tópicos, referências, &amp; how-to’s"
 
 msgid "Tutorial: A Polling App"
-msgstr "Pamoka: Apklausos aplikacija"
+msgstr "Tutorial: Um aplicativo de votação"
 
 msgid "Get started with Django"
-msgstr "Pradėti su Django"
+msgstr "Comece a usar Django"
 
 msgid "Django Community"
-msgstr "Django Bendrija"
+msgstr "Comunidade Django"
 
 msgid "Connect, get help, or contribute"
-msgstr "Prisijunk, gauk pagalbą arba prisidėk"
+msgstr "Conecte-se, obtenha ajuda ou contribua"
