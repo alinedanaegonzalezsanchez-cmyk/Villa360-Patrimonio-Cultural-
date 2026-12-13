@@ -1,197 +1,173 @@
 # This file is distributed under the same license as the Django package.
 #
 # Translators:
-# Allisson Azevedo <allisson@gmail.com>, 2014
-# Amanda Savluchinske <amandasavluchinske@gmail.com>, 2019
-# amcorreia <mutley.sandro@gmail.com>, 2018
-# andrewsmedina <andrewsmedina@gmail.com>, 2014-2015
-# Arthur Silva <arxdsilva@gmail.com>, 2017
-# bruno.devpod <bruno.devpod@gmail.com>, 2014
-# Camilo B. Moreira <camilo.moreira@fatec.sp.gov.br>, 2017
-# Carlos Cadu “Cadu” Leite <caduado@gmail.com>, 2020
-# Carlos Cadu “Cadu” Leite <caduado@gmail.com>, 2016,2019
-# 4d0174b27b7822abd7a4a8c03ed19a69_59a53b9 <beacf43be9da9d9676ba062dfd34740a_20017>, 2016
-# Claudio Rogerio Carvalho Filho <excriptbrasil@gmail.com>, 2020
-# dudanogueira <dudanogueira@gmail.com>, 2012
-# dudanogueira <dudanogueira@gmail.com>, 2019
-# Eduardo Felipe Castegnaro <eduardo@onsign.tv>, 2024-2025
-# Elyézer Rezende <elyezermr@gmail.com>, 2013
-# Fábio C. Barrionuevo da Luz <bnafta@gmail.com>, 2014-2015
-# Felipe Rodrigues <bidu.pub@gmail.com>, 2016
-# 4d0174b27b7822abd7a4a8c03ed19a69_59a53b9 <beacf43be9da9d9676ba062dfd34740a_20017>, 2019
-# Gladson <gladsonbrito@gmail.com>, 2013
-# fa9e10542e458baef0599ae856e43651_13d2225, 2011-2014
-# Guilherme <guilherme0xff@proton.me>, 2022
-# Heron Fonsaca, 2022
-# Hugo Tácito <hugotacito@gmail.com>, 2024
-# Igor Cavalcante <igorcavlim@gmail.com>, 2017
+# Bas Peschier <bas.peschier@gmail.com>, 2011,2013
+# Blue <alexandervanratingen@gmail.com>, 2011-2012
+# Bouke Haarsma <bouke@haarsma.eu>, 2013
+# Claude Paroz <claude@2xlibre.net>, 2014
+# Erik Romijn <transifex@solidlinks.nl>, 2013
+# Evelijn Saaltink <evelijnsaaltink@gmail.com>, 2016
+# Harro van der Klauw <hvdklauw@gmail.com>, 2011-2012
+# Ilja Maas <iljamaas@dreamsolution.nl>, 2015
+# jaap3 <jaap.roes@gmail.com>, 2024
 # Jannis Leidel <jannis@leidel.info>, 2011
-# Jonas Rodrigues, 2023
-# Leonardo Gregianin, 2023
-# Lucas Infante <maccinza@gmail.com>, 2015
-# Luiz Boaretto <lboaretto@gmail.com>, 2017
-# Marssal Jr. <marssaljr@gmail.com>, 2022
-# Marcelo Moro Brondani <mbrondani@inf.ufsm.br>, 2018
-# Mariusz Felisiak <felisiak.mariusz@gmail.com>, 2021
-# Rafael Fontenelle <rffontenelle@gmail.com>, 2021-2022,2025
-# Samuel Nogueira Bacelar <samuelnbacelar@hotmail.com>, 2020
-# Sandro <sandrossv@hotmail.com>, 2011
-# Sergio Garcia <sergio@ginx.com.br>, 2015
-# Tânia Andrea <taniaa.moreira@gmail.com>, 2017
-# Wiliam Souza <wiliamsouza83@gmail.com>, 2015
-# Francisco Petry Rauber <xico.petry@gmail.com>, 2018
+# 6a27f10aef159701c7a5ff07f0fb0a78_05545ed <bc5d401a7ecd9343dd5afac265ed8ab3_4845>, 2011-2012,2014
+# Michiel Overtoom <motoom@xs4all.nl>, 2014
+# Meteor0id, 2019-2020
+# 8de006b1b0894aab6aef71979dcd8bd6_5c6b207 <ff2658a8d8dbebbd9cc240b8c133a515_234097>, 2014-2015
+# Tino de Bruijn <tinodb@gmail.com>, 2013
+# Tonnes <tonnes.mb@gmail.com>, 2017,2019-2020,2022-2025
 msgid ""
 msgstr ""
 "Project-Id-Version: django\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-17 18:23-0300\n"
 "PO-Revision-Date: 2025-12-03 06:49+0000\n"
-"Last-Translator: Eduardo Felipe Castegnaro <eduardo@onsign.tv>, 2024-2025\n"
-"Language-Team: Portuguese (Brazil) (http://app.transifex.com/django/django/"
-"language/pt_BR/)\n"
+"Last-Translator: Tonnes <tonnes.mb@gmail.com>, 2017,2019-2020,2022-2025\n"
+"Language-Team: Dutch (http://app.transifex.com/django/django/language/nl/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: pt_BR\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Afrikaans"
-msgstr "Africânder"
+msgstr "Afrikaans"
 
 msgid "Arabic"
-msgstr "Árabe"
+msgstr "Arabisch"
 
 msgid "Algerian Arabic"
-msgstr "Árabe Argelino"
+msgstr "Algerijns Arabisch"
 
 msgid "Asturian"
-msgstr "Asturiano"
+msgstr "Asturisch"
 
 msgid "Azerbaijani"
-msgstr "Azerbaijão"
+msgstr "Azerbeidzjaans"
 
 msgid "Bulgarian"
-msgstr "Búlgaro"
+msgstr "Bulgaars"
 
 msgid "Belarusian"
-msgstr "Bielorrussa"
+msgstr "Wit-Russisch"
 
 msgid "Bengali"
-msgstr "Bengali"
+msgstr "Bengaals"
 
 msgid "Breton"
-msgstr "Bretão"
+msgstr "Bretons"
 
 msgid "Bosnian"
-msgstr "Bósnio"
+msgstr "Bosnisch"
 
 msgid "Catalan"
-msgstr "Catalão"
+msgstr "Catalaans"
 
 msgid "Central Kurdish (Sorani)"
-msgstr "Curdo Central (Sorâni)"
+msgstr "Centraal-Koerdisch (Sorani)"
 
 msgid "Czech"
-msgstr "Tcheco"
+msgstr "Tsjechisch"
 
 msgid "Welsh"
-msgstr "Galês"
+msgstr "Welsh"
 
 msgid "Danish"
-msgstr "Dinamarquês"
+msgstr "Deens"
 
 msgid "German"
-msgstr "Alemão"
+msgstr "Duits"
 
 msgid "Lower Sorbian"
-msgstr "Sorábio Baixo"
+msgstr "Nedersorbisch"
 
 msgid "Greek"
-msgstr "Grego"
+msgstr "Grieks"
 
 msgid "English"
-msgstr "Inglês"
+msgstr "Engels"
 
 msgid "Australian English"
-msgstr "Inglês Australiano"
+msgstr "Australisch-Engels"
 
 msgid "British English"
-msgstr "Inglês Britânico"
+msgstr "Brits-Engels"
 
 msgid "Esperanto"
 msgstr "Esperanto"
 
 msgid "Spanish"
-msgstr "Espanhol"
+msgstr "Spaans"
 
 msgid "Argentinian Spanish"
-msgstr "Espanhol Argentino"
+msgstr "Argentijns Spaans"
 
 msgid "Colombian Spanish"
-msgstr "Espanhol Colombiano"
+msgstr "Colombiaans Spaans"
 
 msgid "Mexican Spanish"
-msgstr "Espanhol Mexicano"
+msgstr "Mexicaans Spaans"
 
 msgid "Nicaraguan Spanish"
-msgstr "Espanhol Nicaraguense"
+msgstr "Nicaraguaans Spaans"
 
 msgid "Venezuelan Spanish"
-msgstr "Espanhol Venuzuelano"
+msgstr "Venezolaans Spaans"
 
 msgid "Estonian"
-msgstr "Estoniano"
+msgstr "Ests"
 
 msgid "Basque"
-msgstr "Basco"
+msgstr "Baskisch"
 
 msgid "Persian"
-msgstr "Persa"
+msgstr "Perzisch"
 
 msgid "Finnish"
-msgstr "Finlandês"
+msgstr "Fins"
 
 msgid "French"
-msgstr "Francês"
+msgstr "Frans"
 
 msgid "Frisian"
-msgstr "Frísia"
+msgstr "Fries"
 
 msgid "Irish"
-msgstr "Irlandês"
+msgstr "Iers"
 
 msgid "Scottish Gaelic"
-msgstr "Gaélico Escocês"
+msgstr "Schots-Gaelisch"
 
 msgid "Galician"
-msgstr "Galiciano"
+msgstr "Galicisch"
 
 msgid "Hebrew"
-msgstr "Hebraico"
+msgstr "Hebreeuws"
 
 msgid "Hindi"
 msgstr "Hindi"
 
 msgid "Croatian"
-msgstr "Croata"
+msgstr "Kroatisch"
 
 msgid "Upper Sorbian"
-msgstr "Sorábio Alto"
+msgstr "Oppersorbisch"
 
 msgid "Haitian Creole"
-msgstr "Língua Crioula Haitiana"
+msgstr "Haïtiaans Creools"
 
 msgid "Hungarian"
-msgstr "Húngaro"
+msgstr "Hongaars"
 
 msgid "Armenian"
-msgstr "Armênio"
+msgstr "Armeens"
 
 msgid "Interlingua"
-msgstr "Interlíngua"
+msgstr "Interlingua"
 
 msgid "Indonesian"
-msgstr "Indonésio"
+msgstr "Indonesisch"
 
 msgid "Igbo"
 msgstr "Igbo"
@@ -200,172 +176,172 @@ msgid "Ido"
 msgstr "Ido"
 
 msgid "Icelandic"
-msgstr "Islandês"
+msgstr "IJslands"
 
 msgid "Italian"
-msgstr "Italiano"
+msgstr "Italiaans"
 
 msgid "Japanese"
-msgstr "Japonês"
+msgstr "Japans"
 
 msgid "Georgian"
-msgstr "Georgiano"
+msgstr "Georgisch"
 
 msgid "Kabyle"
-msgstr "Cabila"
+msgstr "Kabylisch"
 
 msgid "Kazakh"
-msgstr "Cazaque"
+msgstr "Kazachs"
 
 msgid "Khmer"
 msgstr "Khmer"
 
 msgid "Kannada"
-msgstr "Canarês"
+msgstr "Kannada"
 
 msgid "Korean"
-msgstr "Coreano"
+msgstr "Koreaans"
 
 msgid "Kyrgyz"
-msgstr "Quirguiz"
+msgstr "Kirgizisch"
 
 msgid "Luxembourgish"
-msgstr "Luxemburguês"
+msgstr "Luxemburgs"
 
 msgid "Lithuanian"
-msgstr "Lituano"
+msgstr "Litouws"
 
 msgid "Latvian"
-msgstr "Letão"
+msgstr "Lets"
 
 msgid "Macedonian"
-msgstr "Macedônio"
+msgstr "Macedonisch"
 
 msgid "Malayalam"
-msgstr "Malaiala"
+msgstr "Malayalam"
 
 msgid "Mongolian"
-msgstr "Mongol"
+msgstr "Mongools"
 
 msgid "Marathi"
 msgstr "Marathi"
 
 msgid "Malay"
-msgstr "Malaia"
+msgstr "Maleis"
 
 msgid "Burmese"
-msgstr "Birmanês"
+msgstr "Birmaans"
 
 msgid "Norwegian Bokmål"
-msgstr "Dano-norueguês"
+msgstr "Noors Bokmål"
 
 msgid "Nepali"
-msgstr "Nepalês"
+msgstr "Nepalees"
 
 msgid "Dutch"
-msgstr "Neerlandês"
+msgstr "Nederlands"
 
 msgid "Norwegian Nynorsk"
-msgstr "Novo Norueguês"
+msgstr "Noors Nynorsk"
 
 msgid "Ossetic"
-msgstr "Osseto"
+msgstr "Ossetisch"
 
 msgid "Punjabi"
 msgstr "Punjabi"
 
 msgid "Polish"
-msgstr "Polonês"
+msgstr "Pools"
 
 msgid "Portuguese"
-msgstr "Português"
+msgstr "Portugees"
 
 msgid "Brazilian Portuguese"
-msgstr "Português Brasileiro"
+msgstr "Braziliaans Portugees"
 
 msgid "Romanian"
-msgstr "Romeno"
+msgstr "Roemeens"
 
 msgid "Russian"
-msgstr "Russo"
+msgstr "Russisch"
 
 msgid "Slovak"
-msgstr "Eslovaco"
+msgstr "Slovaaks"
 
 msgid "Slovenian"
-msgstr "Esloveno"
+msgstr "Sloveens"
 
 msgid "Albanian"
-msgstr "Albanesa"
+msgstr "Albanisch"
 
 msgid "Serbian"
-msgstr "Sérvio"
+msgstr "Servisch"
 
 msgid "Serbian Latin"
-msgstr "Sérvio Latino"
+msgstr "Servisch Latijn"
 
 msgid "Swedish"
-msgstr "Sueco"
+msgstr "Zweeds"
 
 msgid "Swahili"
-msgstr "Suaíli"
+msgstr "Swahili"
 
 msgid "Tamil"
-msgstr "Tâmil"
+msgstr "Tamil"
 
 msgid "Telugu"
-msgstr "Telugu"
+msgstr "Telegu"
 
 msgid "Tajik"
-msgstr "Tadjique"
+msgstr "Tadzjieks"
 
 msgid "Thai"
-msgstr "Tailandês"
+msgstr "Thai"
 
 msgid "Turkmen"
-msgstr "Turcomano"
+msgstr "Turkmeens"
 
 msgid "Turkish"
-msgstr "Turco"
+msgstr "Turks"
 
 msgid "Tatar"
-msgstr "Tatar"
+msgstr "Tataars"
 
 msgid "Udmurt"
-msgstr "Udmurt"
+msgstr "Oedmoerts"
 
 msgid "Uyghur"
-msgstr "Uigur"
+msgstr "Oeigoers"
 
 msgid "Ukrainian"
-msgstr "Ucraniano"
+msgstr "Oekraïens"
 
 msgid "Urdu"
 msgstr "Urdu"
 
 msgid "Uzbek"
-msgstr "Uzbeque"
+msgstr "Oezbeeks"
 
 msgid "Vietnamese"
-msgstr "Vietnamita"
+msgstr "Vietnamees"
 
 msgid "Simplified Chinese"
-msgstr "Chinês Simplificado"
+msgstr "Vereenvoudigd Chinees"
 
 msgid "Traditional Chinese"
-msgstr "Chinês Tradicional"
+msgstr "Traditioneel Chinees"
 
 msgid "Messages"
-msgstr "Mensagens"
+msgstr "Berichten"
 
 msgid "Site Maps"
-msgstr "Site Maps"
+msgstr "Sitemaps"
 
 msgid "Static Files"
-msgstr "Arquivos Estáticos"
+msgstr "Statische bestanden"
 
 msgid "Syndication"
-msgstr "Syndication"
+msgstr "Syndicatie"
 
 #. Translators: String used to replace omitted page numbers in elided page
 #. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
@@ -373,45 +349,46 @@ msgid "…"
 msgstr "…"
 
 msgid "That page number is not an integer"
-msgstr "Esse número de página não é um número inteiro"
+msgstr "Dat paginanummer is geen geheel getal"
 
 msgid "That page number is less than 1"
-msgstr "Esse número de página é menor que 1"
+msgstr "Dat paginanummer is kleiner dan 1"
 
 msgid "That page contains no results"
-msgstr "Essa página não contém resultados"
+msgstr "Die pagina bevat geen resultaten"
 
 msgid "Enter a valid value."
-msgstr "Informe um valor válido."
+msgstr "Voer een geldige waarde in."
 
 msgid "Enter a valid domain name."
-msgstr "Informe um domínio válido."
+msgstr "Voer een geldige domeinnaam in."
 
 msgid "Enter a valid URL."
-msgstr "Informe uma URL válida."
+msgstr "Voer een geldige URL in."
 
 msgid "Enter a valid integer."
-msgstr "Insira um número inteiro válido."
+msgstr "Voer een geldig geheel getal in."
 
 msgid "Enter a valid email address."
-msgstr "Informe um endereço de email válido."
+msgstr "Voer een geldig e-mailadres in."
 
 #. Translators: "letters" means latin letters: a-z and A-Z.
 msgid ""
 "Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
 msgstr ""
-"Informe um “slug” válido tendo letras, números, \"underscores\" e hífens."
+"Voer een geldige ‘slug’ in, bestaande uit letters, cijfers, liggende "
+"streepjes en verbindingsstreepjes."
 
 msgid ""
 "Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or "
 "hyphens."
 msgstr ""
-"Informe um “slug” válido tendo letras em Unicode, números, \"underscores\" e "
-"hífens."
+"Voer een geldige ‘slug’ in, bestaande uit Unicode-letters, cijfers, liggende "
+"streepjes en verbindingsstreepjes."
 
 #, python-format
 msgid "Enter a valid %(protocol)s address."
-msgstr "Insira um endereço %(protocol)s válido."
+msgstr "Voer een geldig %(protocol)s-adres in."
 
 msgid "IPv4"
 msgstr "IPv4"
@@ -420,37 +397,38 @@ msgid "IPv6"
 msgstr "IPv6"
 
 msgid "IPv4 or IPv6"
-msgstr "IPv4 ou IPv6"
+msgstr "IPv4- of IPv6"
 
 msgid "Enter only digits separated by commas."
-msgstr "Insira apenas dígitos separados por vírgulas."
+msgstr "Voer alleen cijfers in, gescheiden door komma's."
 
 #, python-format
 msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
-msgstr "Certifique-se de que o valor é %(limit_value)s (ele é %(show_value)s)."
+msgstr ""
+"Zorg ervoor dat deze waarde gelijk is aan %(limit_value)s (het is nu "
+"%(show_value)s)."
 
 #, python-format
 msgid "Ensure this value is less than or equal to %(limit_value)s."
-msgstr "Certifique-se que este valor seja menor ou igual a %(limit_value)s."
+msgstr "Zorg ervoor dat deze waarde hoogstens %(limit_value)s is."
 
 #, python-format
 msgid "Ensure this value is greater than or equal to %(limit_value)s."
-msgstr "Certifique-se que este valor seja maior ou igual a %(limit_value)s."
+msgstr "Zorg ervoor dat deze waarde minstens %(limit_value)s is."
 
 #, python-format
 msgid "Ensure this value is a multiple of step size %(limit_value)s."
 msgstr ""
-"Certifique-se que este valor seja múltiplo do tamanho do passo "
-"%(limit_value)s."
+"Zorg ervoor dat deze waarde een veelvoud is van stapgrootte %(limit_value)s."
 
 #, python-format
 msgid ""
 "Ensure this value is a multiple of step size %(limit_value)s, starting from "
 "%(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
 msgstr ""
-"Certifique-se que este valor seja múltiplo do tamanho do passo "
-"%(limit_value)s, começando por %(offset)s, por exemplo %(offset)s, "
-"%(valid_value1)s, %(valid_value2)s, e assim por diante."
+"Zorg dat deze waarde een veelvoud is van stapgrootte %(limit_value)s, "
+"beginnend bij %(offset)s, bv. %(offset)s, %(valid_value1)s, "
+"%(valid_value2)s, enzovoort."
 
 #, python-format
 msgid ""
@@ -460,14 +438,11 @@ msgid_plural ""
 "Ensure this value has at least %(limit_value)d characters (it has "
 "%(show_value)d)."
 msgstr[0] ""
-"Certifique-se de que o valor tenha no mínimo %(limit_value)d caractere (ele "
-"possui %(show_value)d)."
+"Zorg dat deze waarde ten minste %(limit_value)d teken bevat (het zijn er nu "
+"%(show_value)d)."
 msgstr[1] ""
-"Certifique-se de que o valor tenha no mínimo %(limit_value)d caracteres (ele "
-"possui %(show_value)d)."
-msgstr[2] ""
-"Certifique-se de que o valor tenha no mínimo %(limit_value)d caracteres (ele "
-"possui %(show_value)d)."
+"Zorg dat deze waarde ten minste %(limit_value)d tekens bevat (het zijn er nu "
+"%(show_value)d)."
 
 #, python-format
 msgid ""
@@ -477,81 +452,70 @@ msgid_plural ""
 "Ensure this value has at most %(limit_value)d characters (it has "
 "%(show_value)d)."
 msgstr[0] ""
-"Certifique-se de que o valor tenha no máximo %(limit_value)d caractere (ele "
-"possui %(show_value)d)."
+"Zorg dat deze waarde niet meer dan %(limit_value)d teken bevat (het zijn er "
+"nu %(show_value)d)."
 msgstr[1] ""
-"Certifique-se de que o valor tenha no máximo %(limit_value)d caracteres (ele "
-"possui %(show_value)d)."
-msgstr[2] ""
-"Certifique-se de que o valor tenha no máximo %(limit_value)d caracteres (ele "
-"possui %(show_value)d)."
+"Zorg dat deze waarde niet meer dan %(limit_value)d tekens bevat (het zijn er "
+"nu %(show_value)d)."
 
 msgid "Enter a number."
-msgstr "Informe um número."
+msgstr "Voer een getal in."
 
 #, python-format
 msgid "Ensure that there are no more than %(max)s digit in total."
 msgid_plural "Ensure that there are no more than %(max)s digits in total."
-msgstr[0] "Certifique-se de que não tenha mais de %(max)s dígito no total."
-msgstr[1] "Certifique-se de que não tenha mais de %(max)s dígitos no total."
-msgstr[2] "Certifique-se de que não tenha mais de %(max)s dígitos no total."
+msgstr[0] "Zorg dat er niet meer dan %(max)s cijfer is."
+msgstr[1] "Zorg dat er niet meer dan %(max)s cijfers zijn."
 
 #, python-format
 msgid "Ensure that there are no more than %(max)s decimal place."
 msgid_plural "Ensure that there are no more than %(max)s decimal places."
-msgstr[0] "Certifique-se de que não tenha mais de %(max)s casa decimal."
-msgstr[1] "Certifique-se de que não tenha mais de %(max)s casas decimais."
-msgstr[2] "Certifique-se de que não tenha mais de %(max)s casas decimais."
+msgstr[0] "Zorg dat er niet meer dan %(max)s cijfer achter de komma staat."
+msgstr[1] "Zorg dat er niet meer dan %(max)s cijfers achter de komma staan."
 
 #, python-format
 msgid ""
 "Ensure that there are no more than %(max)s digit before the decimal point."
 msgid_plural ""
 "Ensure that there are no more than %(max)s digits before the decimal point."
-msgstr[0] ""
-"Certifique-se de que não tenha mais de %(max)s dígito antes do ponto decimal."
-msgstr[1] ""
-"Certifique-se de que não tenha mais de %(max)s dígitos antes do ponto "
-"decimal."
-msgstr[2] ""
-"Certifique-se de que não tenha mais de %(max)s dígitos antes do ponto "
-"decimal."
+msgstr[0] "Zorg dat er niet meer dan %(max)s cijfer voor de komma staat."
+msgstr[1] "Zorg dat er niet meer dan %(max)s cijfers voor de komma staan."
 
 #, python-format
 msgid ""
 "File extension “%(extension)s” is not allowed. Allowed extensions are: "
 "%(allowed_extensions)s."
 msgstr ""
-"A extensão de arquivo “%(extension)s” não é permitida. As extensões válidas "
-"são: %(allowed_extensions)s ."
+"Bestandsextensie ‘%(extension)s’ is niet toegestaan. Toegestane extensies "
+"zijn: ‘%(allowed_extensions)s’."
 
 msgid "Null characters are not allowed."
-msgstr "Caracteres nulos não são permitidos."
+msgstr "Null-tekens zijn niet toegestaan."
 
 msgid "and"
-msgstr "e"
+msgstr "en"
 
 #, python-format
 msgid "%(model_name)s with this %(field_labels)s already exists."
-msgstr "%(model_name)s com este %(field_labels)s já existe."
+msgstr "%(model_name)s met deze %(field_labels)s bestaat al."
 
 #, python-format
 msgid "Constraint “%(name)s” is violated."
-msgstr "Restrição \"%(name)s\" foi violada."
+msgstr "Beperking ‘%(name)s’ is geschonden."
 
 #, python-format
 msgid "Value %(value)r is not a valid choice."
-msgstr "Valor %(value)r não é uma opção válida."
+msgstr "Waarde %(value)r is geen geldige keuze."
 
 msgid "This field cannot be null."
-msgstr "Este campo não pode ser nulo."
+msgstr "Dit veld mag niet leeg zijn."
 
 msgid "This field cannot be blank."
-msgstr "Este campo não pode estar vazio."
+msgstr "Dit veld kan niet leeg zijn"
 
 #, python-format
 msgid "%(model_name)s with this %(field_label)s already exists."
-msgstr "%(model_name)s com este %(field_label)s já existe."
+msgstr "Er bestaat al een %(model_name)s met eenzelfde %(field_label)s."
 
 #. Translators: The 'lookup_type' is one of 'date', 'year' or
 #. 'month'. Eg: "Title must be unique for pub_date year"
@@ -559,208 +523,208 @@ msgstr "%(model_name)s com este %(field_label)s já existe."
 msgid ""
 "%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
 msgstr ""
-"%(field_label)s deve ser único para %(date_field_label)s %(lookup_type)s."
+"%(field_label)s moet uniek zijn voor %(date_field_label)s %(lookup_type)s."
 
 #, python-format
 msgid "Field of type: %(field_type)s"
-msgstr "Campo do tipo: %(field_type)s"
+msgstr "Veld van type: %(field_type)s"
 
 #, python-format
 msgid "“%(value)s” value must be either True or False."
-msgstr "o valor “%(value)s”  deve ser True ou False."
+msgstr "Waarde van ‘%(value)s’ moet True of False zijn."
 
 #, python-format
 msgid "“%(value)s” value must be either True, False, or None."
-msgstr "o valor “%(value)s” deve ser True, False ou None."
+msgstr "Waarde van ‘%(value)s’ moet True, False of None zijn."
 
 msgid "Boolean (Either True or False)"
-msgstr "Booleano (Verdadeiro ou Falso)"
+msgstr "Boolean (True of False)"
 
 #, python-format
 msgid "String (up to %(max_length)s)"
-msgstr "String (até %(max_length)s)"
+msgstr "Tekenreeks (hooguit %(max_length)s)"
 
 msgid "String (unlimited)"
-msgstr "String (ilimitado)"
+msgstr "Tekenreeks (onbeperkt)"
 
 msgid "Comma-separated integers"
-msgstr "Inteiros separados por vírgula"
+msgstr "Komma-gescheiden gehele getallen"
 
 #, python-format
 msgid ""
 "“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
 "format."
 msgstr ""
-"O valor \"%(value)s\" tem um formato de data inválido. Deve ser no formato  "
-"YYYY-MM-DD."
+"Waarde van ‘%(value)s’ heeft een ongeldige datumnotatie. De juiste notatie "
+"is YYYY-MM-DD."
 
 #, python-format
 msgid ""
 "“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
 "date."
 msgstr ""
-"O valor “%(value)s” tem o formato correto (YYYY-MM-DD) mas uma data inválida."
+"Waarde van ‘%(value)s’ heeft de juiste notatie (YYYY-MM-DD), maar het is een "
+"ongeldige datum."
 
 msgid "Date (without time)"
-msgstr "Data (sem hora)"
+msgstr "Datum (zonder tijd)"
 
 #, python-format
 msgid ""
 "“%(value)s” value has an invalid format. It must be in YYYY-MM-DD HH:MM[:ss[."
 "uuuuuu]][TZ] format."
 msgstr ""
-"O valor “%(value)s” tem um formato inválido. Deve estar no formato YYYY-MM-"
-"DD HH:MM[:ss[.uuuuuu]][TZ]."
+"Waarde van ‘%(value)s’ heeft een ongeldige notatie. De juiste notatie is "
+"YYYY-MM-DD HH:MM[:ss[.uuuuuu]][TZ]."
 
 #, python-format
 msgid ""
 "“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
 "[TZ]) but it is an invalid date/time."
 msgstr ""
-"O valor “%(value)s” está no formato correto. (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
-"[TZ]) mas é uma data/hora inválida"
+"Waarde van ‘%(value)s’ heeft de juiste notatie (YYYY-MM-DD HH:MM[:ss[."
+"uuuuuu]][TZ]), maar het is een ongeldige datum/tijd."
 
 msgid "Date (with time)"
-msgstr "Data (com hora)"
+msgstr "Datum (met tijd)"
 
 #, python-format
 msgid "“%(value)s” value must be a decimal number."
-msgstr "O valor “%(value)s” deve ser um número decimal."
+msgstr "Waarde van ‘%(value)s’ moet een decimaal getal zijn."
 
 msgid "Decimal number"
-msgstr "Número decimal"
+msgstr "Decimaal getal"
 
 #, python-format
 msgid ""
 "“%(value)s” value has an invalid format. It must be in [DD] [[HH:]MM:]ss[."
 "uuuuuu] format."
 msgstr ""
-"O valor “%(value)s” está em um formato inválido. Deve ser no formato  [DD] "
-"[[HH:]MM:]ss[.uuuuuu]."
+"Waarde van ‘%(value)s’ heeft een ongeldige notatie. De juiste notatie is "
+"[DD] [[HH:]MM:]ss[.uuuuuu]."
 
 msgid "Duration"
-msgstr "Duração"
+msgstr "Tijdsduur"
 
 msgid "Email address"
-msgstr "Endereço de e-mail"
+msgstr "E-mailadres"
 
 msgid "File path"
-msgstr "Caminho do arquivo"
+msgstr "Bestandspad"
 
 #, python-format
 msgid "“%(value)s” value must be a float."
-msgstr "O valor “%(value)s” deve ser um float."
+msgstr "Waarde van ‘%(value)s’ moet een drijvende-kommagetal zijn."
 
 msgid "Floating point number"
-msgstr "Número de ponto flutuante"
+msgstr "Drijvende-kommagetal"
 
 #, python-format
 msgid "“%(value)s” value must be an integer."
-msgstr "O valor “%(value)s” deve ser inteiro."
+msgstr "Waarde van ‘%(value)s’ moet een geheel getal zijn."
 
 msgid "Integer"
-msgstr "Inteiro"
+msgstr "Geheel getal"
 
 msgid "Big (8 byte) integer"
-msgstr "Inteiro grande (8 byte)"
+msgstr "Groot (8 byte) geheel getal"
 
 msgid "Small integer"
-msgstr "Inteiro curto"
+msgstr "Klein geheel getal"
 
 msgid "IPv4 address"
-msgstr "Endereço IPv4"
+msgstr "IPv4-adres"
 
 msgid "IP address"
-msgstr "Endereço IP"
+msgstr "IP-adres"
 
 #, python-format
 msgid "“%(value)s” value must be either None, True or False."
-msgstr "O valor “%(value)s” deve ser None, True ou False."
+msgstr "Waarde van ‘%(value)s’ moet None, True of False zijn."
 
 msgid "Boolean (Either True, False or None)"
-msgstr "Booleano (Verdadeiro, Falso ou Nada)"
+msgstr "Boolean (True, False of None)"
 
 msgid "Positive big integer"
-msgstr "Inteiro grande positivo"
+msgstr "Positief groot geheel getal"
 
 msgid "Positive integer"
-msgstr "Inteiro positivo"
+msgstr "Positief geheel getal"
 
 msgid "Positive small integer"
-msgstr "Inteiro curto positivo"
+msgstr "Positief klein geheel getal"
 
 #, python-format
 msgid "Slug (up to %(max_length)s)"
-msgstr "Slug (até %(max_length)s)"
+msgstr "Slug (max. lengte %(max_length)s)"
 
 msgid "Text"
-msgstr "Texto"
+msgstr "Tekst"
 
 #, python-format
 msgid ""
 "“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
 "format."
 msgstr ""
-"O valor “%(value)s” tem um formato inválido. Deve estar no formato HH:MM[:"
-"ss[.uuuuuu]]."
+"Waarde van ‘%(value)s’ heeft een ongeldige notatie. De juiste notatie is HH:"
+"MM[:ss[.uuuuuu]]."
 
 #, python-format
 msgid ""
 "“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
 "invalid time."
 msgstr ""
-"O valor “%(value)s” está no formato correto (HH:MM[:ss[.uuuuuu]]) mas é uma "
-"hora inválida."
+"Waarde van ‘%(value)s’ heeft de juiste notatie (HH:MM[:ss[.uuuuuu]]), maar "
+"het is een ongeldige tijd."
 
 msgid "Time"
-msgstr "Hora"
+msgstr "Tijd"
 
 msgid "URL"
 msgstr "URL"
 
 msgid "Raw binary data"
-msgstr "Dados binários bruto"
+msgstr "Onbewerkte binaire gegevens"
 
 #, python-format
 msgid "“%(value)s” is not a valid UUID."
-msgstr "O valor “%(value)s” não é um UUID válido"
+msgstr "‘%(value)s’ is geen geldige UUID."
 
 msgid "Universally unique identifier"
-msgstr "Identificador único universal"
+msgstr "Universally unique identifier"
 
 msgid "File"
-msgstr "Arquivo"
+msgstr "Bestand"
 
 msgid "Image"
-msgstr "Imagem"
+msgstr "Afbeelding"
 
 msgid "A JSON object"
-msgstr "Um objeto JSON"
+msgstr "Een JSON-object"
 
 msgid "Value must be valid JSON."
-msgstr "O valor deve ser um JSON válido."
+msgstr "Waarde moet geldige JSON zijn."
 
 #, python-format
 msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
-msgstr ""
-"A instância de %(model)s com %(field)s %(value)r não é uma escolha válida."
+msgstr "Instantie %(model)s met %(field)s %(value)r is geen geldige keuze."
 
 msgid "Foreign Key (type determined by related field)"
-msgstr "Chave Estrangeira (tipo determinado pelo campo relacionado)"
+msgstr "Refererende sleutel (type wordt bepaald door gerelateerde veld)"
 
 msgid "One-to-one relationship"
-msgstr "Relacionamento um-para-um"
+msgstr "Een-op-een-relatie"
 
 #, python-format
 msgid "%(from)s-%(to)s relationship"
-msgstr "Relacionamento %(from)s-%(to)s"
+msgstr "%(from)s-%(to)s-relatie"
 
 #, python-format
 msgid "%(from)s-%(to)s relationships"
-msgstr "Relacionamentos %(from)s-%(to)s"
+msgstr "%(from)s-%(to)s-relaties"
 
 msgid "Many-to-many relationship"
-msgstr "Relacionamento muitos-para-muitos"
+msgstr "Veel-op-veel-relatie"
 
 #. Translators: If found as last label character, these punctuation
 #. characters will prevent the default label_suffix to be appended to
@@ -769,75 +733,73 @@ msgid ":?.!"
 msgstr ":?.!"
 
 msgid "This field is required."
-msgstr "Este campo é obrigatório."
+msgstr "Dit veld is verplicht."
 
 msgid "Enter a whole number."
-msgstr "Informe um número inteiro."
+msgstr "Voer een geheel getal in."
 
 msgid "Enter a valid date."
-msgstr "Informe uma data válida."
+msgstr "Voer een geldige datum in."
 
 msgid "Enter a valid time."
-msgstr "Informe uma hora válida."
+msgstr "Voer een geldige tijd in."
 
 msgid "Enter a valid date/time."
-msgstr "Informe uma data/hora válida."
+msgstr "Voer een geldige datum/tijd in."
 
 msgid "Enter a valid duration."
-msgstr "Insira uma duração válida."
+msgstr "Voer een geldige tijdsduur in."
 
 #, python-brace-format
 msgid "The number of days must be between {min_days} and {max_days}."
-msgstr "O número de dias deve ser entre {min_days} e {max_days}."
+msgstr "Het aantal dagen moet tussen {min_days} en {max_days} liggen."
 
 msgid "No file was submitted. Check the encoding type on the form."
-msgstr "Nenhum arquivo enviado. Verifique o tipo de codificação do formulário."
+msgstr ""
+"Er is geen bestand verstuurd. Controleer het coderingstype op het formulier."
 
 msgid "No file was submitted."
-msgstr "Nenhum arquivo foi enviado."
+msgstr "Er is geen bestand verstuurd."
 
 msgid "The submitted file is empty."
-msgstr "O arquivo enviado está vazio."
+msgstr "Het verstuurde bestand is leeg."
 
 #, python-format
 msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
 msgid_plural ""
 "Ensure this filename has at most %(max)d characters (it has %(length)d)."
 msgstr[0] ""
-"Certifique-se de que o arquivo tenha no máximo %(max)d caractere (ele possui "
+"Zorg dat deze bestandsnaam niet meer dan %(max)d teken bevat (het zijn er nu "
 "%(length)d)."
 msgstr[1] ""
-"Certifique-se de que o arquivo tenha no máximo %(max)d caracteres (ele "
-"possui %(length)d)."
-msgstr[2] ""
-"Certifique-se de que o arquivo tenha no máximo %(max)d caracteres (ele "
-"possui %(length)d)."
+"Zorg dat deze bestandsnaam niet meer dan %(max)d tekens bevat (het zijn er "
+"nu %(length)d)."
 
 msgid "Please either submit a file or check the clear checkbox, not both."
-msgstr "Por favor, envie um arquivo ou marque o checkbox, mas não ambos."
+msgstr "Upload een bestand of vink het vakje Wissen aan, niet allebei."
 
 msgid ""
 "Upload a valid image. The file you uploaded was either not an image or a "
 "corrupted image."
 msgstr ""
-"Envie uma imagem válida. O arquivo enviado não é uma imagem ou está "
-"corrompido."
+"Upload een geldige afbeelding. Het geüploade bestand is geen of een "
+"beschadigde afbeelding."
 
 #, python-format
 msgid "Select a valid choice. %(value)s is not one of the available choices."
-msgstr "Faça uma escolha válida. %(value)s não é uma das escolhas disponíveis."
+msgstr "Selecteer een geldige keuze. %(value)s is geen beschikbare keuze."
 
 msgid "Enter a list of values."
-msgstr "Informe uma lista de valores."
+msgstr "Voer een lijst met waarden in."
 
 msgid "Enter a complete value."
-msgstr "Insira um valor completo."
+msgstr "Voer een volledige waarde in."
 
 msgid "Enter a valid UUID."
-msgstr "Insira um UUID válido."
+msgstr "Voer een geldige UUID in."
 
 msgid "Enter a valid JSON."
-msgstr "Insira um JSON válido"
+msgstr "Voer een geldige JSON in."
 
 #. Translators: This is the default suffix added to form field labels
 msgid ":"
@@ -845,119 +807,115 @@ msgstr ":"
 
 #, python-format
 msgid "(Hidden field %(name)s) %(error)s"
-msgstr "(Campo oculto %(name)s) %(error)s"
+msgstr "(Verborgen veld %(name)s) %(error)s"
 
 #, python-format
 msgid ""
 "ManagementForm data is missing or has been tampered with. Missing fields: "
 "%(field_names)s. You may need to file a bug report if the issue persists."
 msgstr ""
-"Dados de ManagementForm estão faltando ou foram adulterados. Campos "
-"ausentes: %(field_names)s. Você pode precisar enviar um relatório de bug se "
-"o problema persistir."
+"ManagementForm-gegevens ontbreken of er is mee geknoeid. Ontbrekende velden: "
+"%(field_names)s. Mogelijk dient u een bug te melden als het probleem "
+"aanhoudt."
 
 #, python-format
 msgid "Please submit at most %(num)d form."
 msgid_plural "Please submit at most %(num)d forms."
-msgstr[0] "Por favor, envie no máximo %(num)d formulário."
-msgstr[1] "Por favor, envie no máximo %(num)d formulários."
-msgstr[2] "Por favor, envie no máximo %(num)d formulários."
+msgstr[0] "Verstuur maximaal %(num)d formulier."
+msgstr[1] "Verstuur maximaal %(num)d formulieren."
 
 #, python-format
 msgid "Please submit at least %(num)d form."
 msgid_plural "Please submit at least %(num)d forms."
-msgstr[0] "Por favor, envie ao menos %(num)d formulário."
-msgstr[1] "Por favor, envie ao menos %(num)d formulários."
-msgstr[2] "Por favor, envie ao menos %(num)d formulários."
+msgstr[0] "Verstuur minimaal %(num)d formulier."
+msgstr[1] "Verstuur minimaal %(num)d formulieren."
 
 msgid "Order"
-msgstr "Ordem"
+msgstr "Volgorde"
 
 msgid "Delete"
-msgstr "Remover"
+msgstr "Verwijderen"
 
 #, python-format
 msgid "Please correct the duplicate data for %(field)s."
-msgstr "Por favor, corrija o valor duplicado para %(field)s."
+msgstr "Corrigeer de dubbele gegevens voor %(field)s."
 
 #, python-format
 msgid "Please correct the duplicate data for %(field)s, which must be unique."
-msgstr ""
-"Por favor, corrija o valor duplicado para %(field)s, o qual deve ser único."
+msgstr "Corrigeer de dubbele gegevens voor %(field)s, dat uniek moet zijn."
 
 #, python-format
 msgid ""
 "Please correct the duplicate data for %(field_name)s which must be unique "
 "for the %(lookup)s in %(date_field)s."
 msgstr ""
-"Por favor, corrija o dado duplicado para %(field_name)s, o qual deve ser "
-"único para %(lookup)s em %(date_field)s."
+"Corrigeer de dubbele gegevens voor %(field_name)s, dat uniek moet zijn voor "
+"de %(lookup)s in %(date_field)s."
 
 msgid "Please correct the duplicate values below."
-msgstr "Por favor, corrija os valores duplicados abaixo."
+msgstr "Corrigeer de dubbele waarden hieronder."
 
 msgid "The inline value did not match the parent instance."
-msgstr "O valor na linha não correspondeu com a instância pai."
+msgstr "De inline waarde komt niet overeen met de bovenliggende instantie."
 
 msgid "Select a valid choice. That choice is not one of the available choices."
-msgstr "Faça uma escolha válida. Sua escolha não é uma das disponíveis."
+msgstr "Selecteer een geldige keuze. Deze keuze is niet beschikbaar."
 
 #, python-format
 msgid "“%(pk)s” is not a valid value."
-msgstr "“%(pk)s” não é um valor válido."
+msgstr "‘%(pk)s’ is geen geldige waarde."
 
 #, python-format
 msgid ""
 "%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
 "may be ambiguous or it may not exist."
 msgstr ""
-"%(datetime)s não pode ser interpretada dentro da fuso horário "
-"%(current_timezone)s; está ambíguo ou não existe."
+"%(datetime)s kon niet worden geïnterpreteerd in tijdzone "
+"%(current_timezone)s; mogelijk is deze dubbelzinnig of bestaat deze niet."
 
 msgid "Clear"
-msgstr "Limpar"
+msgstr "Wissen"
 
 msgid "Currently"
-msgstr "Atualmente"
+msgstr "Huidige"
 
 msgid "Change"
-msgstr "Modificar"
+msgstr "Wijzigen"
 
 msgid "Unknown"
-msgstr "Desconhecido"
+msgstr "Onbekend"
 
 msgid "Yes"
-msgstr "Sim"
+msgstr "Ja"
 
 msgid "No"
-msgstr "Não"
+msgstr "Nee"
 
 msgctxt "Task"
 msgid "Ready"
-msgstr "Preparada"
+msgstr "Gereed"
 
 msgctxt "Task"
 msgid "Running"
-msgstr "Executando"
+msgstr "Actief"
 
 msgctxt "Task"
 msgid "Failed"
-msgstr "Falhou"
+msgstr "Mislukt"
 
 msgctxt "Task"
 msgid "Successful"
-msgstr "Bem-sucedida"
+msgstr "Gelukt"
 
 #. Translators: Please do not add spaces around commas.
 msgid "yes,no,maybe"
-msgstr "sim,não,talvez"
+msgstr "ja,nee,misschien"
 
 #, python-format
 msgid "%(size)d byte"
 msgid_plural "%(size)d bytes"
 msgstr[0] "%(size)d byte"
 msgstr[1] "%(size)d bytes"
-msgstr[2] "%(size)d bytes"
 
 #, python-format
 msgid "%s KB"
@@ -992,103 +950,103 @@ msgid "AM"
 msgstr "AM"
 
 msgid "midnight"
-msgstr "meia-noite"
+msgstr "middernacht"
 
 msgid "noon"
-msgstr "meio-dia"
+msgstr "middag"
 
 msgid "Monday"
-msgstr "Segunda-feira"
+msgstr "maandag"
 
 msgid "Tuesday"
-msgstr "Terça-feira"
+msgstr "dinsdag"
 
 msgid "Wednesday"
-msgstr "Quarta-feira"
+msgstr "woensdag"
 
 msgid "Thursday"
-msgstr "Quinta-feira"
+msgstr "donderdag"
 
 msgid "Friday"
-msgstr "Sexta-feira"
+msgstr "vrijdag"
 
 msgid "Saturday"
-msgstr "Sábado"
+msgstr "zaterdag"
 
 msgid "Sunday"
-msgstr "Domingo"
+msgstr "zondag"
 
 msgid "Mon"
-msgstr "Seg"
+msgstr "ma"
 
 msgid "Tue"
-msgstr "Ter"
+msgstr "di"
 
 msgid "Wed"
-msgstr "Qua"
+msgstr "wo"
 
 msgid "Thu"
-msgstr "Qui"
+msgstr "do"
 
 msgid "Fri"
-msgstr "Sex"
+msgstr "vr"
 
 msgid "Sat"
-msgstr "Sab"
+msgstr "za"
 
 msgid "Sun"
-msgstr "Dom"
+msgstr "zo"
 
 msgid "January"
-msgstr "Janeiro"
+msgstr "januari"
 
 msgid "February"
-msgstr "Fevereiro"
+msgstr "februari"
 
 msgid "March"
-msgstr "Março"
+msgstr "maart"
 
 msgid "April"
-msgstr "Abril"
+msgstr "april"
 
 msgid "May"
-msgstr "Maio"
+msgstr "mei"
 
 msgid "June"
-msgstr "Junho"
+msgstr "juni"
 
 msgid "July"
-msgstr "Julho"
+msgstr "juli"
 
 msgid "August"
-msgstr "Agosto"
+msgstr "augustus"
 
 msgid "September"
-msgstr "Setembro"
+msgstr "september"
 
 msgid "October"
-msgstr "Outubro"
+msgstr "oktober"
 
 msgid "November"
-msgstr "Novembro"
+msgstr "november"
 
 msgid "December"
-msgstr "Dezembro"
+msgstr "december"
 
 msgid "jan"
 msgstr "jan"
 
 msgid "feb"
-msgstr "fev"
+msgstr "feb"
 
 msgid "mar"
-msgstr "mar"
+msgstr "mrt"
 
 msgid "apr"
-msgstr "abr"
+msgstr "apr"
 
 msgid "may"
-msgstr "mai"
+msgstr "mei"
 
 msgid "jun"
 msgstr "jun"
@@ -1097,126 +1055,126 @@ msgid "jul"
 msgstr "jul"
 
 msgid "aug"
-msgstr "ago"
+msgstr "aug"
 
 msgid "sep"
-msgstr "set"
+msgstr "sep"
 
 msgid "oct"
-msgstr "out"
+msgstr "okt"
 
 msgid "nov"
 msgstr "nov"
 
 msgid "dec"
-msgstr "dez"
+msgstr "dec"
 
 msgctxt "abbrev. month"
 msgid "Jan."
-msgstr "Jan."
+msgstr "jan"
 
 msgctxt "abbrev. month"
 msgid "Feb."
-msgstr "Fev."
+msgstr "feb"
 
 msgctxt "abbrev. month"
 msgid "March"
-msgstr "Março"
+msgstr "mrt"
 
 msgctxt "abbrev. month"
 msgid "April"
-msgstr "Abril"
+msgstr "apr"
 
 msgctxt "abbrev. month"
 msgid "May"
-msgstr "Maio"
+msgstr "mei"
 
 msgctxt "abbrev. month"
 msgid "June"
-msgstr "Junho"
+msgstr "jun"
 
 msgctxt "abbrev. month"
 msgid "July"
-msgstr "Julho"
+msgstr "jul"
 
 msgctxt "abbrev. month"
 msgid "Aug."
-msgstr "Ago."
+msgstr "aug"
 
 msgctxt "abbrev. month"
 msgid "Sept."
-msgstr "Set."
+msgstr "sep"
 
 msgctxt "abbrev. month"
 msgid "Oct."
-msgstr "Out."
+msgstr "okt"
 
 msgctxt "abbrev. month"
 msgid "Nov."
-msgstr "Nov."
+msgstr "nov"
 
 msgctxt "abbrev. month"
 msgid "Dec."
-msgstr "Dez."
+msgstr "dec"
 
 msgctxt "alt. month"
 msgid "January"
-msgstr "Janeiro"
+msgstr "januari"
 
 msgctxt "alt. month"
 msgid "February"
-msgstr "Fevereiro"
+msgstr "februari"
 
 msgctxt "alt. month"
 msgid "March"
-msgstr "Março"
+msgstr "maart"
 
 msgctxt "alt. month"
 msgid "April"
-msgstr "Abril"
+msgstr "april"
 
 msgctxt "alt. month"
 msgid "May"
-msgstr "Maio"
+msgstr "mei"
 
 msgctxt "alt. month"
 msgid "June"
-msgstr "Junho"
+msgstr "juni"
 
 msgctxt "alt. month"
 msgid "July"
-msgstr "Julho"
+msgstr "juli"
 
 msgctxt "alt. month"
 msgid "August"
-msgstr "Agosto"
+msgstr "augustus"
 
 msgctxt "alt. month"
 msgid "September"
-msgstr "Setembro"
+msgstr "september"
 
 msgctxt "alt. month"
 msgid "October"
-msgstr "Outubro"
+msgstr "oktober"
 
 msgctxt "alt. month"
 msgid "November"
-msgstr "Novembro"
+msgstr "november"
 
 msgctxt "alt. month"
 msgid "December"
-msgstr "Dezembro"
+msgstr "december"
 
 msgid "This is not a valid IPv6 address."
-msgstr "Este não é um endereço IPv6 válido."
+msgstr "Dit is geen geldig IPv6-adres."
 
 #, python-format
 msgctxt "String to return when truncating text"
 msgid "%(truncated_text)s…"
-msgstr " %(truncated_text)s…"
+msgstr "%(truncated_text)s…"
 
 msgid "or"
-msgstr "ou"
+msgstr "of"
 
 #. Translators: This string is used as a separator between list elements
 msgid ", "
@@ -1225,50 +1183,44 @@ msgstr ", "
 #, python-format
 msgid "%(num)d year"
 msgid_plural "%(num)d years"
-msgstr[0] "%(num)d ano"
-msgstr[1] "%(num)d anos"
-msgstr[2] "%(num)d anos"
+msgstr[0] "%(num)d jaar"
+msgstr[1] "%(num)d jaar"
 
 #, python-format
 msgid "%(num)d month"
 msgid_plural "%(num)d months"
-msgstr[0] "%(num)d mês"
-msgstr[1] "%(num)d meses"
-msgstr[2] "%(num)d meses"
+msgstr[0] "%(num)d maand"
+msgstr[1] "%(num)d maanden"
 
 #, python-format
 msgid "%(num)d week"
 msgid_plural "%(num)d weeks"
-msgstr[0] "%(num)d semana"
-msgstr[1] "%(num)d semanas"
-msgstr[2] "%(num)d semanas"
+msgstr[0] "%(num)d week"
+msgstr[1] "%(num)d weken"
 
 #, python-format
 msgid "%(num)d day"
 msgid_plural "%(num)d days"
-msgstr[0] "%(num)d dia"
-msgstr[1] "%(num)d dias"
-msgstr[2] "%(num)d dias"
+msgstr[0] "%(num)d dag"
+msgstr[1] "%(num)d dagen"
 
 #, python-format
 msgid "%(num)d hour"
 msgid_plural "%(num)d hours"
-msgstr[0] "%(num)d hora"
-msgstr[1] "%(num)d horas"
-msgstr[2] "%(num)d horas"
+msgstr[0] "%(num)d uur"
+msgstr[1] "%(num)d uur"
 
 #, python-format
 msgid "%(num)d minute"
 msgid_plural "%(num)d minutes"
-msgstr[0] "%(num)d minuto"
-msgstr[1] "%(num)d minutos"
-msgstr[2] "%(num)d minutos"
+msgstr[0] "%(num)d minuut"
+msgstr[1] "%(num)d minuten"
 
 msgid "Forbidden"
-msgstr "Proibido"
+msgstr "Verboden"
 
 msgid "CSRF verification failed. Request aborted."
-msgstr "Verificação CSRF falhou. Pedido cancelado."
+msgstr "CSRF-verificatie mislukt. Aanvraag afgebroken."
 
 msgid ""
 "You are seeing this message because this HTTPS site requires a “Referer "
@@ -1276,19 +1228,19 @@ msgid ""
 "required for security reasons, to ensure that your browser is not being "
 "hijacked by third parties."
 msgstr ""
-"Você está vendo esta mensagem porque este site HTTPS requer que um "
-"“cabeçalho Refer” seja enviado pelo seu navegador da web, mas nenhum foi "
-"enviado. Este cabeçalho é necessário por motivos de segurança, para garantir "
-"que seu navegador não seja invadido por terceiros."
+"U ziet deze melding, omdat deze HTTPS-website vereist dat uw webbrowser een "
+"‘Referer header’ meestuurt, maar deze ontbreekt. Deze header is om "
+"veiligheidsredenen vereist om er zeker van te zijn dat uw browser niet door "
+"derden wordt gekaapt."
 
 msgid ""
 "If you have configured your browser to disable “Referer” headers, please re-"
 "enable them, at least for this site, or for HTTPS connections, or for “same-"
 "origin” requests."
 msgstr ""
-"Se você configurou seu browser para desabilitar os cabeçalhos “Referer”, por "
-"favor reabilite-os, ao menos para este site, ou para conexões HTTPS, ou para "
-"requisições “same-origin”."
+"Als u ‘Referer’-headers in uw browser hebt uitgeschakeld, schakel deze dan "
+"weer in, op zijn minst voor deze website, of voor HTTPS-verbindingen, of "
+"voor ‘same-origin’-aanvragen."
 
 msgid ""
 "If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or "
@@ -1297,100 +1249,102 @@ msgid ""
 "If you’re concerned about privacy, use alternatives like <a "
 "rel=\"noreferrer\" …> for links to third-party sites."
 msgstr ""
-"Se estiver usando a tag <meta name=\"referrer\" content=\"no-referrer\"> ou "
-"incluindo o cabeçalho “Referrer-Policy: no-referrer”, por favor remova-os. A "
-"proteção CSRF requer o cabeçalho “Referer” para fazer a checagem de "
-"referência. Se estiver preocupado com privacidade, use alternativas como <a "
-"rel=\"noreferrer\" …> para links de sites de terceiros."
+"Als u de tag <meta name=\"referrer\" content=\"no-referrer\"> gebruikt of de "
+"header ‘Referrer-Policy: no-referrer’ opneemt, verwijder deze dan. De CSRF-"
+"bescherming vereist de ‘Referer’-header voor strenge referer-controle. Als u "
+"bezorgd bent om privacy, gebruik dan alternatieven zoals <a "
+"rel=\"noreferrer\" …> voor koppelingen naar websites van derden."
 
 msgid ""
 "You are seeing this message because this site requires a CSRF cookie when "
 "submitting forms. This cookie is required for security reasons, to ensure "
 "that your browser is not being hijacked by third parties."
 msgstr ""
-"Você está vendo esta mensagem, porque este site requer um cookie CSRF no "
-"envio de formulários. Este cookie é necessário por razões de segurança, para "
-"garantir que o seu browser não está sendo sequestrado por terceiros."
+"U ziet deze melding, omdat deze website vereist dat een CSRF-cookie wordt "
+"meegestuurd bij het verzenden van formulieren. Dit cookie is om "
+"veiligheidsredenen vereist om er zeker van te zijn dat uw browser niet door "
+"derden wordt gekaapt."
 
 msgid ""
 "If you have configured your browser to disable cookies, please re-enable "
 "them, at least for this site, or for “same-origin” requests."
 msgstr ""
-"Se você configurou seu browser para desabilitar cookies, por favor reabilite-"
-"os, ao menos para este site ou para requisições do tipo \"same-origin\"."
+"Als u cookies in uw webbrowser hebt uitgeschakeld, schakel deze dan weer in, "
+"op zijn minst voor deze website, of voor ‘same-origin’-aanvragen."
 
 msgid "More information is available with DEBUG=True."
-msgstr "Mais informações estão disponíveis com DEBUG=True."
+msgstr "Meer informatie is beschikbaar met DEBUG=True."
 
 msgid "No year specified"
-msgstr "Ano não especificado"
+msgstr "Geen jaar opgegeven"
 
 msgid "Date out of range"
-msgstr "Data fora de alcance"
+msgstr "Datum buiten bereik"
 
 msgid "No month specified"
-msgstr "Mês não especificado"
+msgstr "Geen maand opgegeven"
 
 msgid "No day specified"
-msgstr "Dia não especificado"
+msgstr "Geen dag opgegeven"
 
 msgid "No week specified"
-msgstr "Semana não especificada"
+msgstr "Geen week opgegeven"
 
 #, python-format
 msgid "No %(verbose_name_plural)s available"
-msgstr "Nenhum(a) %(verbose_name_plural)s disponível"
+msgstr "Geen %(verbose_name_plural)s beschikbaar"
 
 #, python-format
 msgid ""
 "Future %(verbose_name_plural)s not available because %(class_name)s."
 "allow_future is False."
 msgstr ""
-"%(verbose_name_plural)s futuros não disponíveis pois %(class_name)s."
-"allow_future é False."
+"Geen toekomstige %(verbose_name_plural)s beschikbaar, omdat %(class_name)s."
+"allow_future de waarde False (Onwaar) heeft."
 
 #, python-format
 msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
-msgstr ""
-"String de data com formato inválido “%(datestr)s” dado o formato “%(format)s”"
+msgstr "Ongeldige datumtekst ‘%(datestr)s’ op basis van notatie ‘%(format)s’"
 
 #, python-format
 msgid "No %(verbose_name)s found matching the query"
-msgstr "%(verbose_name)s  não encontrado de acordo com a consulta"
+msgstr "Geen %(verbose_name)s gevonden die voldoet aan de query"
 
 msgid "Page is not “last”, nor can it be converted to an int."
-msgstr "Página não é  “last”, e também não pode ser convertida para um int."
+msgstr ""
+"Pagina is niet ‘last’ en kan ook niet naar een geheel getal worden "
+"geconverteerd."
 
 #, python-format
 msgid "Invalid page (%(page_number)s): %(message)s"
-msgstr "Página inválida (%(page_number)s): %(message)s"
+msgstr "Ongeldige pagina (%(page_number)s): %(message)s"
 
 #, python-format
 msgid "Empty list and “%(class_name)s.allow_empty” is False."
-msgstr "Lista vazia e o \"%(class_name)s.allow_empty\" está como False."
+msgstr "Lege lijst en ‘%(class_name)s.allow_empty’ is False."
 
 msgid "Directory indexes are not allowed here."
-msgstr "Índices de diretório não são permitidos aqui."
+msgstr "Directoryindexen zijn hier niet toegestaan."
 
 #, python-format
 msgid "“%(path)s” does not exist"
-msgstr "\"%(path)s\" não existe"
+msgstr "‘%(path)s’ bestaat niet"
 
 #, python-format
 msgid "Index of %(directory)s"
-msgstr "Índice de %(directory)s "
+msgstr "Index van %(directory)s"
 
 msgid "The install worked successfully! Congratulations!"
-msgstr "A instalação foi com sucesso! Parabéns!"
+msgstr "De installatie is gelukt! Gefeliciteerd!"
 
 #, python-format
 msgid ""
 "View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
 "target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
 msgstr ""
-"Ver as <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
-"target=\"_blank\" rel=\"noopener\">notas de lançamento</a> do Django "
-"%(version)s"
+"<a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
+"target=\"_blank\" rel=\"noopener\">Uitgaveopmerkingen</a> voor Django "
+"%(version)s weergeven"
 
 #, python-format
 msgid ""
@@ -1399,25 +1353,24 @@ msgid ""
 "rel=\"noopener\">DEBUG=True</a> is in your settings file and you have not "
 "configured any URLs."
 msgstr ""
-"Você está vendo esta página pois possui <a href=\"https://docs.djangoproject."
-"com/en/%(version)s/ref/settings/#debug\" target=\"_blank\" "
-"rel=\"noopener\">DEBUG=True</a> no seu arquivo de configurações e não "
-"configurou nenhuma URL."
+"U ziet deze pagina, omdat uw instellingenbestand <a href=\"https://docs."
+"djangoproject.com/en/%(version)s/ref/settings/#debug\" target=\"_blank\" "
+"rel=\"noopener\">DEBUG=True</a> bevat en u geen URL's hebt geconfigureerd."
 
 msgid "Django Documentation"
-msgstr "Documentação do Django"
+msgstr "Django-documentatie"
 
 msgid "Topics, references, &amp; how-to’s"
-msgstr "Tópicos, referências, &amp; how-to’s"
+msgstr "Onderwerpen, referenties en instructies"
 
 msgid "Tutorial: A Polling App"
-msgstr "Tutorial: Um aplicativo de votação"
+msgstr "Handleiding: een app voor peilingen"
 
 msgid "Get started with Django"
-msgstr "Comece a usar Django"
+msgstr "Aan de slag met Django"
 
 msgid "Django Community"
-msgstr "Comunidade Django"
+msgstr "Django-gemeenschap"
 
 msgid "Connect, get help, or contribute"
-msgstr "Conecte-se, obtenha ajuda ou contribua"
+msgstr "Contact met anderen, hulp verkrijgen of bijdragen"
