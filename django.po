@@ -1,89 +1,88 @@
 # This file is distributed under the same license as the Django package.
 #
 # Translators:
-# Soyuzbek Orozbek uulu <soyuzbek196.kg@gmail.com>, 2020
-# Soyuzbek Orozbek uulu <soyuzbek196.kg@gmail.com>, 2020
+# ilay <ilay@ilay.tw>, 2012
+# Jannis Leidel <jannis@leidel.info>, 2011
+# 619e61dbdb61c57213f62815aaf60e01, 2011
+# Tzu-ping Chung <uranusjr@gmail.com>, 2016,2019
+# YAO WEN LIANG, 2024
 msgid ""
 msgstr ""
 "Project-Id-Version: django\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-09-08 17:27+0200\n"
-"PO-Revision-Date: 2020-05-23 06:23+0000\n"
-"Last-Translator: Soyuzbek Orozbek uulu <soyuzbek196.kg@gmail.com>\n"
-"Language-Team: Kyrgyz (http://www.transifex.com/django/django/language/ky/)\n"
+"PO-Revision-Date: 2024-08-07 19:03+0000\n"
+"Last-Translator: YAO WEN LIANG, 2024\n"
+"Language-Team: Chinese (Taiwan) (http://app.transifex.com/django/django/"
+"language/zh_TW/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ky\n"
+"Language: zh_TW\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Advanced options"
-msgstr "Дагы мүмкүнчүлүктөр"
+msgstr "進階選項"
 
 msgid "Flat Pages"
-msgstr "Туруктуу барактар"
+msgstr "靜態頁面"
 
 msgid "URL"
 msgstr "URL"
 
 msgid ""
 "Example: “/about/contact/”. Make sure to have leading and trailing slashes."
-msgstr ""
-"Мисалы: “/about/contact/”. Башында жана аягында бөлчөк бар экендигин "
-"текшериңиз."
+msgstr "例如：「/about/contact/」。注意必須包含開頭與結束的斜線。"
 
 msgid ""
 "This value must contain only letters, numbers, dots, underscores, dashes, "
 "slashes or tildes."
 msgstr ""
-"Бул маани жалаң арип, сан, чекит, астсызык, сызык, бөлчөк же тилда камтый "
-"алат."
+"此欄位只能有: 英文字母、數字、點(.)、底線(_)、刪節號(-)、斜線(/)、波浪號(~)。"
 
 msgid "Example: “/about/contact”. Make sure to have a leading slash."
-msgstr "Мисалы: “/about/contact”. Башында бөлчөк бар экендигин текшериңиз."
+msgstr "例如：「/about/contact」。注意必須包含開頭的斜線。"
 
 msgid "URL is missing a leading slash."
-msgstr "URL башында бөлчөгү жок."
+msgstr "URL 缺少前導的斜線。"
 
 msgid "URL is missing a trailing slash."
-msgstr "URL аягында бөлчөгү жок."
+msgstr "URL 缺少一個斜線。"
 
 #, python-format
 msgid "Flatpage with url %(url)s already exists for site %(site)s"
-msgstr "%(url)s URLдүү барак %(site)sсайтында мурдатан эле бар."
+msgstr "網站 %(site)s 已經存在一個靜態頁面，其 url 為 %(url)s。"
 
 msgid "title"
-msgstr "наам"
+msgstr "標題"
 
 msgid "content"
-msgstr "мазмун"
+msgstr "內容"
 
 msgid "enable comments"
-msgstr "пикирлерди күйгүзүү"
+msgstr "啟用評論"
 
 msgid "template name"
-msgstr "калып аты"
+msgstr "模板名稱"
 
 msgid ""
 "Example: “flatpages/contact_page.html”. If this isn’t provided, the system "
 "will use “flatpages/default.html”."
 msgstr ""
-"Мисалы: “flatpages/contact_page.html”. Эгер бул көрсөтүлбөсө, систем "
-"“flatpages/default.html” колдоно берет."
+"例如：\"flatpages/contact_page.html\"。若未提供，系統會使用 \"flatpages/"
+"default.html\"。"
 
 msgid "registration required"
-msgstr "катталуу талап кылынат."
+msgstr "請先註冊"
 
 msgid "If this is checked, only logged-in users will be able to view the page."
-msgstr ""
-"Эгер бул тандалса жалаң гана катталып кирген колдонуучулар бул баракты көрө "
-"алышат."
+msgstr "如果此項被選取，則只有登入的使用者可以檢視頁面。"
 
 msgid "sites"
-msgstr "сайттар"
+msgstr "網站"
 
 msgid "flat page"
-msgstr "туруктуу барак"
+msgstr "靜態頁面"
 
 msgid "flat pages"
-msgstr "туруктуу барактар"
+msgstr "靜態頁面"
