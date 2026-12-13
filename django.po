@@ -1,363 +1,325 @@
 # This file is distributed under the same license as the Django package.
 #
 # Translators:
-# Allisson Azevedo <allisson@gmail.com>, 2014
-# Amanda Savluchinske <amandasavluchinske@gmail.com>, 2019
-# amcorreia <mutley.sandro@gmail.com>, 2018
-# Camilo B. Moreira <camilo.moreira@fatec.sp.gov.br>, 2017
-# Carlos Cadu “Cadu” Leite <caduado@gmail.com>, 2016
-# Filipe Cifali <cifali.filipe@gmail.com>, 2016
-# Claudemiro Alves Feitosa Neto <dimiro1@gmail.com>, 2015
-# dudanogueira <dudanogueira@gmail.com>, 2012
-# dudanogueira <dudanogueira@gmail.com>, 2014
-# Eduardo Cereto Carvalho, 2013
-# Eduardo Felipe Castegnaro <eduardo@onsign.tv>, 2024
-# Elyézer Rezende <elyezermr@gmail.com>, 2013
-# Evandro da Costa <evandrodacosta@gmail.com>, 2023
-# Fábio C. Barrionuevo da Luz <bnafta@gmail.com>, 2015
-# gilberto dos santos alves <gsavix@gmail.com>, 2013
-# fa9e10542e458baef0599ae856e43651_13d2225, 2012
-# Guilherme <guilherme0xff@proton.me>, 2022
+# Chen Chun-Chia <ccc.larc@gmail.com>, 2015
+# Claude Paroz <claude@2xlibre.net>, 2016
+# coby2023t, 2024-2025
+# ilay <ilay@ilay.tw>, 2012
 # Jannis Leidel <jannis@leidel.info>, 2011
-# Lucas Infante <maccinza@gmail.com>, 2015
-# Rafael Fontenelle <rffontenelle@gmail.com>, 2022,2025
-# Sandro <sandrossv@hotmail.com>, 2011
+# tcc <tcchou@tcchou.org>, 2011
+# Tzu-ping Chung <uranusjr@gmail.com>, 2016-2017,2019
+# YAO WEN LIANG, 2024
+# Yeh-Yung <yyc1217@gmail.com>, 2013
+# coby2023t, 2024
+# Yeh-Yung <yyc1217@gmail.com>, 2012
 msgid ""
 msgstr ""
 "Project-Id-Version: django\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-22 11:46-0300\n"
-"PO-Revision-Date: 2025-03-19 11:30-0500\n"
-"Last-Translator: Rafael Fontenelle <rffontenelle@gmail.com>, 2022,2025\n"
-"Language-Team: Portuguese (Brazil) (http://app.transifex.com/django/django/"
-"language/pt_BR/)\n"
+"POT-Creation-Date: 2025-03-19 11:30-0500\n"
+"PO-Revision-Date: 2025-04-01 15:04-0500\n"
+"Last-Translator: coby2023t, 2024-2025\n"
+"Language-Team: Chinese (Taiwan) (http://app.transifex.com/django/django/"
+"language/zh_TW/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: pt_BR\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Language: zh_TW\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Personal info"
-msgstr "Informações pessoais"
+msgstr "個人資訊"
 
 msgid "Permissions"
-msgstr "Permissões"
+msgstr "權限"
 
 msgid "Important dates"
-msgstr "Datas importantes"
+msgstr "重要日期"
 
 #, python-format
 msgid "%(name)s object with primary key %(key)r does not exist."
-msgstr "objeto %(name)s com chave primária %(key)r não existe."
+msgstr "主鍵 %(key)r 的 %(name)s 物件不存在。"
 
 msgid "Conflicting form data submitted. Please try again."
-msgstr "Formulário com datos conflitantes. Por favor, tente novamente."
+msgstr "提交的表單資料有衝突。請再試一次。"
 
 msgid "Password changed successfully."
-msgstr "Senha modificada com sucesso."
+msgstr "密碼修改成功"
 
 msgid "Password-based authentication was disabled."
-msgstr "Autenticação baseada em senha foi desabilitada."
+msgstr "基於密碼的驗證已停用。"
 
 #, python-format
 msgid "Change password: %s"
-msgstr "Alterar senha: %s"
+msgstr "修改密碼: %s"
 
 #, python-format
 msgid "Set password: %s"
-msgstr "Configurar senha: %s"
+msgstr "設定密碼: %s"
 
 msgid "Authentication and Authorization"
-msgstr "Autenticação e Autorização"
+msgstr "認證與授權"
 
 msgid "password"
-msgstr "senha"
+msgstr "密碼"
 
 msgid "last login"
-msgstr "último login"
+msgstr "上次登入"
 
 msgid "Invalid password format or unknown hashing algorithm."
-msgstr "Formato de senha inválido ou algoritmo de hash desconhecido."
+msgstr "無效的密碼格式或未知的雜湊演算法。"
 
 msgid "No password set."
-msgstr "Nenhuma senha definida."
+msgstr "無設定密碼。"
 
 msgid "Reset password"
-msgstr "Reconfigurar senha"
+msgstr "重設密碼"
 
 msgid "Set password"
-msgstr "Configurar senha"
+msgstr "設定密碼"
 
 msgid "The two password fields didn’t match."
-msgstr "Os dois campos de senha não correspondem."
+msgstr "輸入的兩個密碼不一致。"
 
 msgid "Password"
-msgstr "Senha"
+msgstr "密碼"
 
 msgid "Password confirmation"
-msgstr "Confirmação de senha"
+msgstr "密碼確認"
 
 msgid "Enter the same password as before, for verification."
-msgstr "Informe a mesma senha informada anteriormente, para verificação."
+msgstr "輸入與之前相同的密碼以進行驗證。"
 
 msgid ""
 "Whether the user will be able to authenticate using a password or not. If "
 "disabled, they may still be able to authenticate using other backends, such "
 "as Single Sign-On or LDAP."
 msgstr ""
-"Se este usuário conseguirá autenticar usando uma senha ou não. Se "
-"desabilitado ainda será possível autenticar utilizando outros métodos, como "
-"Login Único ou LDAP."
+"用戶是否能夠使用密碼進行認證。如果禁用，他們仍可能能夠使用其他後端進行認證，"
+"例如單一登入或LDAP。"
 
 msgid "Password-based authentication"
-msgstr "Autenticação baseada em senha"
+msgstr "基於密碼的驗證"
 
 msgid "Enabled"
-msgstr "Habilitado"
+msgstr "啟用"
 
 msgid "Disabled"
-msgstr "Desabilitado"
+msgstr "停用"
 
 msgid ""
 "Raw passwords are not stored, so there is no way to see the user’s password."
-msgstr ""
-"Senhas não são armazenadas diretamente, então não é possível ver a senha do "
-"usuário."
+msgstr "原始密碼不會被儲存，因此無法查看用戶的密碼。"
 
 msgid ""
 "Enable password-based authentication for this user by setting a password."
-msgstr ""
-"Habilitar autenticação baseada em senha para este usuário ao configurar uma "
-"senha."
+msgstr "通過設定密碼為此用戶啟用基於密碼的認證。"
 
 #, python-format
 msgid ""
 "Please enter a correct %(username)s and password. Note that both fields may "
 "be case-sensitive."
-msgstr ""
-"Por favor, entre com um %(username)s  e senha corretos. Note que ambos os "
-"campos diferenciam maiúsculas e minúsculas."
+msgstr "輸入正確的 %(username)s 和密碼。請注意兩者皆區分大小寫。"
 
 msgid "This account is inactive."
-msgstr "Esta conta está inativa."
+msgstr "這個帳戶未啟用"
 
 msgid "Email"
-msgstr "Email"
+msgstr "電子信箱"
 
 msgid "New password"
-msgstr "Nova senha"
+msgstr "新密碼"
 
 msgid "New password confirmation"
-msgstr "Confirmação da nova senha"
+msgstr "新密碼確認"
 
 msgid "Your old password was entered incorrectly. Please enter it again."
-msgstr ""
-"A senha antiga foi digitada incorretamente. Por favor, informe-a novamente."
+msgstr "你的舊密碼不正確。請重新輸入。"
 
 msgid "Old password"
-msgstr "Senha antiga"
+msgstr "舊密碼"
 
 msgid "algorithm"
-msgstr "algoritmo"
+msgstr "演算法"
 
 msgid "iterations"
-msgstr "iterações"
+msgstr "迭代"
 
 msgid "salt"
-msgstr "salt"
+msgstr "鹽值"
 
 msgid "hash"
-msgstr "hash"
+msgstr "哈希"
 
 msgid "variety"
-msgstr "variedade"
+msgstr "類型"
 
 msgid "version"
-msgstr "versão"
+msgstr "版本"
 
 msgid "memory cost"
-msgstr "custo de memória"
+msgstr "記憶體成本"
 
 msgid "time cost"
-msgstr "custo de tempo"
+msgstr "時間成本"
 
 msgid "parallelism"
-msgstr "paralelismo"
+msgstr "平行性"
 
 msgid "work factor"
-msgstr "fator de trabalho"
+msgstr "作用因素"
 
 msgid "checksum"
-msgstr "checksum"
+msgstr "校驗"
 
 msgid "block size"
-msgstr "tamanho de bloco"
+msgstr "區塊大小"
 
 msgid "name"
-msgstr "nome"
+msgstr "名稱"
 
 msgid "content type"
-msgstr "tipo de conteúdo"
+msgstr "內容類型"
 
 msgid "codename"
-msgstr "apelido"
+msgstr "代碼"
 
 msgid "permission"
-msgstr "permissão"
+msgstr "權限"
 
 msgid "permissions"
-msgstr "permissões"
+msgstr "權限"
 
 msgid "group"
-msgstr "grupo"
+msgstr "群組"
 
 msgid "groups"
-msgstr "grupos"
+msgstr "群組"
 
 msgid "superuser status"
-msgstr "status de superusuário"
+msgstr "超級使用者狀態"
 
 msgid ""
 "Designates that this user has all permissions without explicitly assigning "
 "them."
-msgstr ""
-"Indica que este usuário tem todas as permissões sem atribuí-las "
-"explicitamente."
+msgstr "指定這個用戶擁有所有權限，無需特別指定。"
 
 msgid ""
 "The groups this user belongs to. A user will get all permissions granted to "
 "each of their groups."
-msgstr ""
-"Os grupos que este usuário pertence. Um usuário terá todas as permissões "
-"concedidas a cada um dos seus grupos."
+msgstr "此用戶所屬的群組。用戶將獲得其所屬每個群組的所有權限。"
 
 msgid "user permissions"
-msgstr "permissões do usuário"
+msgstr "使用者權限"
 
 msgid "Specific permissions for this user."
-msgstr "Permissões específicas para este usuário."
+msgstr "本使用者的專屬權限。"
 
 msgid "username"
-msgstr "usuário"
+msgstr "使用者名稱"
 
 msgid "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
-msgstr ""
-"Obrigatório. 150 caracteres ou menos. Letras, números e @/./+/-/_ apenas."
+msgstr "必填。長度為150個字或以下，僅限字母、數字和 @/./+/-/_。"
 
 msgid "A user with that username already exists."
-msgstr "Um usuário com este nome de usuário já existe."
+msgstr "一個相同名稱的使用者已經存在。"
 
 msgid "first name"
-msgstr "primeiro nome"
+msgstr "名字"
 
 msgid "last name"
-msgstr "último nome"
+msgstr "姓氏"
 
 msgid "email address"
-msgstr "endereço de email"
+msgstr "電子郵件"
 
 msgid "staff status"
-msgstr "membro da equipe"
+msgstr "工作人員狀態"
 
 msgid "Designates whether the user can log into this admin site."
-msgstr "Indica que usuário consegue acessar este site de administração."
+msgstr "指定用戶是否可以登入此管理網站。"
 
 msgid "active"
-msgstr "ativo"
+msgstr "有效"
 
 msgid ""
 "Designates whether this user should be treated as active. Unselect this "
 "instead of deleting accounts."
-msgstr ""
-"Indica que o usuário será tratado como ativo. Ao invés de excluir contas de "
-"usuário, desmarque isso."
+msgstr "指定是否將此用戶視為活躍用戶。取消選擇此選項而不是刪除帳戶。"
 
 msgid "date joined"
-msgstr "data de registro"
+msgstr "加入日期"
 
 msgid "user"
-msgstr "usuário"
+msgstr "使用者"
 
 msgid "users"
-msgstr "usuários"
+msgstr "使用者"
 
 #, python-format
 msgid "This password is too short. It must contain at least %d character."
 msgid_plural ""
 "This password is too short. It must contain at least %d characters."
-msgstr[0] ""
-"Esta senha é muito curta. Ela precisa conter pelo menos %d caractere."
-msgstr[1] ""
-"Esta senha é muito curta. Ela precisa conter pelo menos %d caracteres."
-msgstr[2] ""
-"Esta senha é muito curta. Ela precisa conter pelo menos %d caracteres."
+msgstr[0] "密碼太短，必須至少 %d 個字元。"
 
 #, python-format
 msgid "Your password must contain at least %(min_length)d character."
 msgid_plural "Your password must contain at least %(min_length)d characters."
-msgstr[0] "Sua senha precisa conter pelo menos %(min_length)d caracteres."
-msgstr[1] "Sua senha precisa conter pelo menos %(min_length)d caracteres."
-msgstr[2] "Sua senha precisa conter pelo menos %(min_length)d caracteres."
+msgstr[0] "你的密碼必須包含至少 %(min_length)d 個字元。"
 
 #, python-format
 msgid "The password is too similar to the %(verbose_name)s."
-msgstr "A senha é muito parecida com %(verbose_name)s"
+msgstr "這個密碼與%(verbose_name)s太相近。"
 
 msgid "Your password can’t be too similar to your other personal information."
-msgstr ""
-"Sua senha não pode ser muito parecida com o resto das suas informações "
-"pessoais."
+msgstr "你的密碼不能與其他個人資訊太相近。"
 
 msgid "This password is too common."
-msgstr "Esta senha é muito comum."
+msgstr "這個密碼太常見了。"
 
 msgid "Your password can’t be a commonly used password."
-msgstr "Sua senha não pode ser uma senha comumente utilizada."
+msgstr "你不能使用常見的密碼。"
 
 msgid "This password is entirely numeric."
-msgstr "Esta senha é inteiramente numérica."
+msgstr "這個密碼只包含數字。"
 
 msgid "Your password can’t be entirely numeric."
-msgstr "Sua senha não pode ser inteiramente numérica."
+msgstr "你的密碼不能全都是數字。"
 
 #, python-format
 msgid "Password reset on %(site_name)s"
-msgstr "Redefinição de senha em %(site_name)s "
+msgstr "在 %(site_name)s 進行密碼重置"
 
 msgid ""
 "Enter a valid username. This value may contain only unaccented lowercase a-z "
 "and uppercase A-Z letters, numbers, and @/./+/-/_ characters."
-msgstr ""
-"Insira um nome de usuário válido. Este valor pode conter apenas letras, "
-"números e os caracteres @/./+/-/_."
+msgstr "輸入合法的使用者名稱。只能包含大寫和小寫字母、數字和 @/./+/-/_ 符號。"
 
 msgid ""
 "Enter a valid username. This value may contain only letters, numbers, and "
 "@/./+/-/_ characters."
-msgstr ""
-"Informe um nome de usuário válido. Este valor pode conter apenas letras, "
-"números e os seguintes caracteres @/./+/-/_."
+msgstr "輸入合法的使用者名稱。只能包含字母、數字和 @/./+/-/_ 符號。"
 
 msgid "Logged out"
-msgstr "Sessão encerrada"
+msgstr "登出"
 
 msgid "Password reset"
-msgstr "Redefinição de senha"
+msgstr "重設密碼"
 
 msgid "Password reset sent"
-msgstr "Redefinição de senha enviada"
+msgstr "密碼重設連結已發送"
 
 msgid "Enter new password"
-msgstr "Digite a nova senha"
+msgstr "輸入新密碼"
 
 msgid "Password reset unsuccessful"
-msgstr "Redefinição de senha sem sucesso"
+msgstr "密碼重設失敗"
 
 msgid "Password reset complete"
-msgstr "Redefinição de senha completa"
+msgstr "密碼重設完成"
 
 msgid "Password change"
-msgstr "Alteração de Senha"
+msgstr "修改密碼"
 
 msgid "Password change successful"
-msgstr "Mudança de senha bem sucedida"
+msgstr "成功修改密碼"
