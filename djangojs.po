@@ -1,271 +1,349 @@
 # This file is distributed under the same license as the Django package.
 #
 # Translators:
-# Ali Nikneshan <ali@nikneshan.com>, 2011-2012
-# Alireza Savand <alireza.savand@gmail.com>, 2012
-# Ali Vakilzade <ali.vakilzade@gmail.com>, 2015
+# Goto Hayato <habita.gh@gmail.com>, 2021
 # Jannis Leidel <jannis@leidel.info>, 2011
-# Pouya Abbassi, 2016
-# rahim agh <rahim.aghareb@gmail.com>, 2020-2021
-# Reza Mohammadi <reza@teeleh.ir>, 2014
-# Sina Cheraghi <sinacher@gmail.com>, 2011
+# Shinya Okano <tokibito@gmail.com>, 2012,2014-2016,2023,2025-2026
+# TANIGUCHI Taichi, 2022
+# Takuro Onoue <kusanaginoturugi@gmail.com>, 2020
 msgid ""
 msgstr ""
 "Project-Id-Version: django\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-01-15 09:00+0100\n"
-"PO-Revision-Date: 2021-04-03 13:56+0000\n"
-"Last-Translator: rahim agh <rahim.aghareb@gmail.com>\n"
-"Language-Team: Persian (http://www.transifex.com/django/django/language/"
-"fa/)\n"
+"POT-Creation-Date: 2026-05-20 15:53-0400\n"
+"PO-Revision-Date: 2026-08-05 07:59+0000\n"
+"Last-Translator: Shinya Okano <tokibito@gmail.com>, "
+"2012,2014-2016,2023,2025-2026\n"
+"Language-Team: Japanese (http://app.transifex.com/django/django/language/"
+"ja/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: fa\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #, javascript-format
 msgid "Available %s"
-msgstr "%sی موجود"
+msgstr "利用可能 %s"
 
 #, javascript-format
 msgid ""
-"This is the list of available %s. You may choose some by selecting them in "
-"the box below and then clicking the \"Choose\" arrow between the two boxes."
-msgstr ""
-"این لیست%s های  در دسترس است. شما ممکن است برخی از آنها را در محل  زیرانتخاب "
-"نمایید و سپس روی \"انتخاب\" بین دو جعبه کلیک کنید."
+"Choose %s by selecting them and then select the \"Choose\" arrow button."
+msgstr "%sを選択するには、項目を選択してから\"選択\"矢印ボタンを選択します。"
 
 #, javascript-format
 msgid "Type into this box to filter down the list of available %s."
-msgstr "برای غربال فهرست %sی موجود درون این جعبه تایپ کنید."
+msgstr "使用可能な %s のリストを絞り込むには、このボックスに入力します。"
 
 msgid "Filter"
-msgstr "غربال"
-
-msgid "Choose all"
-msgstr "انتخاب همه"
+msgstr "フィルター"
 
 #, javascript-format
-msgid "Click to choose all %s at once."
-msgstr "برای انتخاب یکجای همهٔ %s کلیک کنید."
+msgid "Choose all %s"
+msgstr "%sをすべて選択"
 
-msgid "Choose"
-msgstr "انتخاب"
+#, javascript-format
+msgid "Choose selected %s"
+msgstr "選択された%sを選択"
 
-msgid "Remove"
-msgstr "حذف"
+#, javascript-format
+msgid "Remove selected %s"
+msgstr "選択された%sを削除"
 
 #, javascript-format
 msgid "Chosen %s"
-msgstr "%s انتخاب شده"
+msgstr "選択された %s"
 
 #, javascript-format
 msgid ""
-"This is the list of chosen %s. You may remove some by selecting them in the "
-"box below and then clicking the \"Remove\" arrow between the two boxes."
-msgstr ""
-"این فهرست %s های انتخاب شده است. شما ممکن است برخی از انتخاب آنها را در محل "
-"زیر وارد نمایید و سپس روی \"حذف\" جهت دار بین دو جعبه حذف شده است."
-
-msgid "Remove all"
-msgstr "حذف همه"
+"Remove %s by selecting them and then select the \"Remove\" arrow button."
+msgstr "%sを削除するには、項目を選択してから\"削除\"矢印ボタンを選択します。"
 
 #, javascript-format
-msgid "Click to remove all chosen %s at once."
-msgstr "برای حذف یکجای همهٔ %sی انتخاب شده کلیک کنید."
+msgid "Type into this box to filter down the list of selected %s."
+msgstr "選択された%sのリストを絞り込むには、このボックスに入力します。"
+
+msgid "(click to clear)"
+msgstr "(クリックでクリア)"
+
+#, javascript-format
+msgid "Remove all %s"
+msgstr "%sをすべて削除"
+
+#, javascript-format
+msgid "%s selected option not visible"
+msgid_plural "%s selected options not visible"
+msgstr[0] "選択された%s件のオプションは非表示です。"
 
 msgid "%(sel)s of %(cnt)s selected"
 msgid_plural "%(sel)s of %(cnt)s selected"
-msgstr[0] " %(sel)s از %(cnt)s انتخاب شده‌اند"
-msgstr[1] " %(sel)s از %(cnt)s انتخاب شده‌اند"
+msgstr[0] "%(cnt)s個中%(sel)s個選択"
 
 msgid ""
 "You have unsaved changes on individual editable fields. If you run an "
 "action, your unsaved changes will be lost."
 msgstr ""
-"شما تغییراتی در بعضی فیلدهای قابل تغییر انجام داده اید. اگر کاری انجام "
-"دهید،  تغییرات از دست خواهند رفت"
+"フィールドに未保存の変更があります。操作を実行すると未保存の変更は失われま"
+"す。"
 
 msgid ""
 "You have selected an action, but you haven’t saved your changes to "
 "individual fields yet. Please click OK to save. You’ll need to re-run the "
 "action."
 msgstr ""
-"شما یک اقدام را انتخاب کرده‌اید، ولی تغییراتی که در فیلدهای شخصی وارد کرده‌اید "
-"هنوز ذخیره نشده‌اند. لطفاً کلید OK را برای ذخیره کردن تغییرات بزنید. لازم است "
-"که اقدام را دوباره اجرا کنید."
+"操作を選択しましたが、フィールドに未保存の変更があります。OKをクリックして保"
+"存してください。その後、操作を再度実行する必要があります。"
 
 msgid ""
 "You have selected an action, and you haven’t made any changes on individual "
-"fields. You’re probably looking for the Go button rather than the Save "
+"fields. You’re probably looking for the Run button rather than the Save "
 "button."
 msgstr ""
-"شما یک اقدام را انتخاب کرده‌اید، ولی تغییراتی در فیلدهای شخصی وارد نکرده‌اید. "
-"احتمالاً به جای کلید Save به دنبال کلید Go می‌گردید."
+"操作を選択しましたが、フィールドに変更はありませんでした。もしかして保存ボタ"
+"ンではなくて実行ボタンをお探しですか。"
 
 msgid "Now"
-msgstr "اکنون"
+msgstr "現在"
 
 msgid "Midnight"
-msgstr "نیمه‌شب"
+msgstr "0時"
 
 msgid "6 a.m."
-msgstr "۶ صبح"
+msgstr "午前 6 時"
 
 msgid "Noon"
-msgstr "ظهر"
+msgstr "12時"
 
 msgid "6 p.m."
-msgstr "۶ بعدازظهر"
+msgstr "午後 6 時"
 
-#, javascript-format
-msgid "Note: You are %s hour ahead of server time."
-msgid_plural "Note: You are %s hours ahead of server time."
-msgstr[0] "توجه: شما %s ساعت از زمان سرور جلو هستید."
-msgstr[1] "توجه: شما %s ساعت از زمان سرور جلو هستید."
+msgid "server"
+msgstr ""
 
-#, javascript-format
-msgid "Note: You are %s hour behind server time."
-msgid_plural "Note: You are %s hours behind server time."
-msgstr[0] "توجه: شما %s ساعت از زمان سرور عقب هستید."
-msgstr[1] "توجه: شما %s ساعت از زمان سرور عقب هستید."
+msgid ""
+"Note: Enter times in the %(timezone)s timezone. (You are %(offset)s hour "
+"ahead.)"
+msgid_plural ""
+"Note: Enter times in the %(timezone)s timezone. (You are %(offset)s hours "
+"ahead.)"
+msgstr[0] ""
+
+msgid ""
+"Note: Enter times in the %(timezone)s timezone. (You are %(offset)s hour "
+"behind.)"
+msgid_plural ""
+"Note: Enter times in the %(timezone)s timezone. (You are %(offset)s hours "
+"behind.)"
+msgstr[0] ""
 
 msgid "Choose a Time"
-msgstr "یک زمان انتخاب کنید"
+msgstr "時間を選択"
 
 msgid "Choose a time"
-msgstr "یک زمان انتخاب کنید"
+msgstr "時間を選択"
 
 msgid "Cancel"
-msgstr "انصراف"
+msgstr "キャンセル"
 
 msgid "Today"
-msgstr "امروز"
+msgstr "今日"
+
+msgid "Today (%(date)s)"
+msgstr ""
 
 msgid "Choose a Date"
-msgstr "یک تاریخ انتخاب کنید"
+msgstr "日付を選択"
 
 msgid "Yesterday"
-msgstr "دیروز"
+msgstr "昨日"
+
+msgid "Yesterday (%(date)s)"
+msgstr ""
 
 msgid "Tomorrow"
-msgstr "فردا"
+msgstr "明日"
+
+msgid "Tomorrow (%(date)s)"
+msgstr ""
+
+msgid "Previous (%(month)s %(year)s)"
+msgstr ""
+
+msgid "Next (%(month)s %(year)s)"
+msgstr ""
 
 msgid "January"
-msgstr "ژانویه"
+msgstr "1月"
 
 msgid "February"
-msgstr "فوریه"
+msgstr "2月"
 
 msgid "March"
-msgstr "مارس"
+msgstr "3月"
 
 msgid "April"
-msgstr "آوریل"
+msgstr "4月"
 
 msgid "May"
-msgstr "می"
+msgstr "5月"
 
 msgid "June"
-msgstr "ژوئن"
+msgstr "6月"
 
 msgid "July"
-msgstr "جولای"
+msgstr "7月"
 
 msgid "August"
-msgstr "آگوست"
+msgstr "8月"
 
 msgid "September"
-msgstr "سپتامبر"
+msgstr "9月"
 
 msgid "October"
-msgstr "اکتبر"
+msgstr "10月"
 
 msgid "November"
-msgstr "نوامبر"
+msgstr "11月"
 
 msgid "December"
-msgstr "دسامبر"
+msgstr "12月"
 
 msgctxt "abbrev. month January"
 msgid "Jan"
-msgstr "ژانویه"
+msgstr "1月"
 
 msgctxt "abbrev. month February"
 msgid "Feb"
-msgstr "فوریه"
+msgstr "2月"
 
 msgctxt "abbrev. month March"
 msgid "Mar"
-msgstr "مارس"
+msgstr "3月"
 
 msgctxt "abbrev. month April"
 msgid "Apr"
-msgstr "آوریل"
+msgstr "4月"
 
 msgctxt "abbrev. month May"
 msgid "May"
-msgstr "می"
+msgstr "5月"
 
 msgctxt "abbrev. month June"
 msgid "Jun"
-msgstr "ژوئن"
+msgstr "6月"
 
 msgctxt "abbrev. month July"
 msgid "Jul"
-msgstr "ژوئیه"
+msgstr "7月"
 
 msgctxt "abbrev. month August"
 msgid "Aug"
-msgstr "اوت"
+msgstr "8月"
 
 msgctxt "abbrev. month September"
 msgid "Sep"
-msgstr "سپتامبر"
+msgstr "9月"
 
 msgctxt "abbrev. month October"
 msgid "Oct"
-msgstr "اکتبر"
+msgstr "10月"
 
 msgctxt "abbrev. month November"
 msgid "Nov"
-msgstr "نوامبر"
+msgstr "11月"
 
 msgctxt "abbrev. month December"
 msgid "Dec"
-msgstr "دسامبر"
+msgstr "12月"
+
+msgid "Sunday"
+msgstr "日曜日"
+
+msgid "Monday"
+msgstr "月曜日"
+
+msgid "Tuesday"
+msgstr "火曜日"
+
+msgid "Wednesday"
+msgstr "水曜日"
+
+msgid "Thursday"
+msgstr "木曜日"
+
+msgid "Friday"
+msgstr "金曜日"
+
+msgid "Saturday"
+msgstr "土曜日"
+
+msgctxt "abbrev. day Sunday"
+msgid "Sun"
+msgstr "日"
+
+msgctxt "abbrev. day Monday"
+msgid "Mon"
+msgstr "月"
+
+msgctxt "abbrev. day Tuesday"
+msgid "Tue"
+msgstr "火"
+
+msgctxt "abbrev. day Wednesday"
+msgid "Wed"
+msgstr "水"
+
+msgctxt "abbrev. day Thursday"
+msgid "Thur"
+msgstr "木"
+
+msgctxt "abbrev. day Friday"
+msgid "Fri"
+msgstr "金"
+
+msgctxt "abbrev. day Saturday"
+msgid "Sat"
+msgstr "土"
 
 msgctxt "one letter Sunday"
 msgid "S"
-msgstr "ی"
+msgstr "日"
 
 msgctxt "one letter Monday"
 msgid "M"
-msgstr "د"
+msgstr "月"
 
 msgctxt "one letter Tuesday"
 msgid "T"
-msgstr "س"
+msgstr "火"
 
 msgctxt "one letter Wednesday"
 msgid "W"
-msgstr "چ"
+msgstr "水"
 
 msgctxt "one letter Thursday"
 msgid "T"
-msgstr "پ"
+msgstr "木"
 
 msgctxt "one letter Friday"
 msgid "F"
-msgstr "ج"
+msgstr "金"
 
 msgctxt "one letter Saturday"
 msgid "S"
-msgstr "ش"
+msgstr "土"
 
-msgid "Show"
-msgstr "نمایش"
+msgid "%(month)s %(day)s, %(year)s"
+msgstr ""
 
-msgid "Hide"
-msgstr "پنهان کردن"
+#, javascript-format
+msgid "%s (today, current selection)"
+msgstr ""
+
+#, javascript-format
+msgid "%s (today)"
+msgstr ""
+
+#, javascript-format
+msgid "%s (current selection)"
+msgstr ""
