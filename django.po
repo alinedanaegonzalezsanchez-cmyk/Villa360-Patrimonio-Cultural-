@@ -1,94 +1,86 @@
 # This file is distributed under the same license as the Django package.
 #
 # Translators:
-# yakky <i.spalletti@nephila.it>, 2015
-# Jannis Leidel <jannis@leidel.info>, 2011
-# Marco Bonetti, 2014
-# Mirco Grillo <mirco.grillomg@gmail.com>, 2020
-# Nicola Larosa <transifex@teknico.net>, 2012
-# palmux <palmux@gmail.com>, 2015
-# Mattia Procopio <promat85@gmail.com>, 2015
+# Abduqadir Abliz <sahranbay@gmail.com>, 2023
+# Azat, 2023
 msgid ""
 msgstr ""
 "Project-Id-Version: django\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-09-08 17:27+0200\n"
-"PO-Revision-Date: 2020-07-23 08:59+0000\n"
-"Last-Translator: Mirco Grillo <mirco.grillomg@gmail.com>\n"
-"Language-Team: Italian (http://www.transifex.com/django/django/language/"
-"it/)\n"
+"POT-Creation-Date: 2023-09-18 11:41-0300\n"
+"PO-Revision-Date: 2023-12-04 18:45+0000\n"
+"Last-Translator: Azat, 2023\n"
+"Language-Team: Uyghur (http://app.transifex.com/django/django/language/ug/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: it\n"
+"Language: ug\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "GIS"
 msgstr "GIS"
 
 msgid "The base GIS field."
-msgstr "Il campo GIS base."
+msgstr "ئاساسىي GIS بۆلىكى."
 
 msgid ""
 "The base Geometry field — maps to the OpenGIS Specification Geometry type."
 msgstr ""
-"Il campo Geometry -- corrisponde al tipo Geometry delle specifiche OpenGIS."
+"ئاساسىي گېئومېتىرىيە سۆز بۆلىكى_OpenGIS ئۆلچەملىك گېئومېتىرىيە تىپىدە ئەكس "
+"ئەتتۈرىدۇ."
 
 msgid "Point"
-msgstr "Punto"
+msgstr "نۇقتا"
 
 msgid "Line string"
-msgstr "Stringa linea"
+msgstr "قۇر تىزىقى"
 
 msgid "Polygon"
-msgstr "Poligono"
+msgstr "كۆپ تەرەپلىك"
 
 msgid "Multi-point"
-msgstr "Multipunto"
+msgstr "كۆپ نۇقتا"
 
 msgid "Multi-line string"
-msgstr "Stringa multilinea"
+msgstr "كۆپ قۇر تىزىقى"
 
 msgid "Multi polygon"
-msgstr "Multi poligono"
+msgstr "نۇرغۇن كۆپ تەرەپلىك"
 
 msgid "Geometry collection"
-msgstr "Raccolta Geometry"
+msgstr "گېئومېتىرىيە توپلىمى"
 
 msgid "Extent Aggregate Field"
-msgstr "Campo di aggregazione esteso"
+msgstr "كېڭەيتىلگەن يىغىندا سۆز بۆلىكى"
 
 msgid "Raster Field"
-msgstr "Campo raster"
+msgstr "راستىر ساھەسى"
 
 msgid "No geometry value provided."
-msgstr "Nessun valore geometrico fornito."
+msgstr "گېئومېتىرىيە قىممىتى تەمىنلەنمىگەن."
 
 msgid "Invalid geometry value."
-msgstr "Valore geometrico non valido."
+msgstr "گېئومېتىرىيە قىممىتى ئىناۋەتسىز."
 
 msgid "Invalid geometry type."
-msgstr "Tipo geometrico non valido."
+msgstr "ئىناۋەتسىز گېئومېتىرىيە تىپى"
 
 msgid ""
 "An error occurred when transforming the geometry to the SRID of the geometry "
 "form field."
 msgstr ""
-"Si è verificato un errore durante la trasformazione della geometria nello "
-"SRID del campo geometria della form."
+"گىئومېتىرىيەلىك شەكىلنى گىئومېتىرىيە جەدۋەل سۆز بۆلىكىدىكى SRID غا "
+"ئايلاندۇرغاندا خاتالىق كۆرۈلدى."
 
 msgid "Delete all Features"
-msgstr "Cancella tutti gli oggetti"
-
-msgid "WKT debugging window:"
-msgstr "Finestra di debug WKT:"
+msgstr "ھەممە ئىقتىدارلارنى ئۆچۈر"
 
 msgid "Debugging window (serialized value)"
-msgstr "Finestra di debug (valore serializzato)"
+msgstr "تەڭشەش كۆزنىكى (سېرىللاشتۇرۇلغان قىممەت)"
 
 msgid "No feeds are registered."
-msgstr "Non ci sono feed registrati."
+msgstr "ھېچقانداق مەنبە خەتلەتمىگەن."
 
 #, python-format
 msgid "Slug %r isn’t registered."
-msgstr "Lo slug %r non è registrato."
+msgstr "Slug %r تىزىملىتىلمىغان."
