@@ -1,357 +1,346 @@
 # This file is distributed under the same license as the Django package.
 #
 # Translators:
-# Albin Larsson <albin.post@gmail.com>, 2022
-# Alex Nordlund <deep.alexander@gmail.com>, 2012
-# Anders Hovmöller <boxed@killingar.net>, 2023
-# Anders Jonsson <transifex@norsjovallen.se>, 2022
-# Andreas Pelme <andreas@pelme.se>, 2014,2021
-# Daniel Nylander <po@danielnylander.se>, 2025
-# Elias Johnstone <eli87as@gmail.com>, 2022
-# Gustaf Hansen <gustaf.hansen@gmail.com>, 2015
+# Chen Chun-Chia <ccc.larc@gmail.com>, 2015
+# coby2023t, 2024-2026
+# Eric Ho <eric913@gmail.com>, 2013
+# ilay <ilay@ilay.tw>, 2012
 # Jannis Leidel <jannis@leidel.info>, 2011
-# Jonathan Lindén, 2014-2015
-# Jonathan Lindén, 2015
-# Jörgen Olofsson, 2024
-# Jörgen Olofsson, 2024,2026
-# Ken Lewerentz, 2022
-# Ken Lewerentz, 2022
-# Jonathan Lindén, 2014
-# Mattias Benjaminsson <mattias@colourandcode.se>, 2011
-# Mattias Hansson <mattias.gothenburg@gmail.com>, 2016
-# Mattias Benjaminsson <mattias@colourandcode.se>, 2011
-# Petter Strandmark <petter.strandmark@gmail.com>, 2019
-# Rasmus Précenth <prillan91@gmail.com>, 2014
-# Samuel Linde <samuel@linde.im>, 2011
-# Thomas Lundqvist, 2013,2016
-# Thomas Lundqvist, 2013,2016
-# Tomas Lööw <tomas.loow@mailbox.org>, 2021
+# mail6543210 <mail6543210@yahoo.com.tw>, 2013
+# 0a3cb7bfd0810218facdfb511e592a6d_8d19d07 <c136e508049103f37d35b6c3314e9b1d_5225>, 2011
+# Natalia, 2025
+# tcc <tcchou@tcchou.org>, 2011
+# Tzu-ping Chung <uranusjr@gmail.com>, 2016-2017
+# YAO WEN LIANG, 2024
+# Yeh-Yung <yyc1217@gmail.com>, 2013
+# coby2023t, 2024
+# Yeh-Yung <yyc1217@gmail.com>, 2012
 msgid ""
 msgstr ""
 "Project-Id-Version: django\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-22 16:14-0400\n"
-"PO-Revision-Date: 2026-11-18 06:49+0000\n"
-"Last-Translator: Jörgen Olofsson, 2024,2026\n"
-"Language-Team: Swedish (http://app.transifex.com/django/django/language/"
-"sv/)\n"
+"POT-Creation-Date: 2025-09-17 18:23-0300\n"
+"PO-Revision-Date: 2026-06-01 06:49+0000\n"
+"Last-Translator: coby2023t, 2024-2026\n"
+"Language-Team: Chinese (Taiwan) (http://app.transifex.com/django/django/"
+"language/zh_TW/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: sv\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: zh_TW\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Afrikaans"
-msgstr "Afrikaans"
+msgstr "南非語"
 
 msgid "Arabic"
-msgstr "Arabiska"
+msgstr "阿拉伯語"
 
 msgid "Algerian Arabic"
-msgstr "Algerisk arabiska"
+msgstr "阿爾及利亞式阿拉伯語"
 
 msgid "Asturian"
-msgstr "Asturiska"
+msgstr "阿斯圖里亞斯語"
 
 msgid "Azerbaijani"
-msgstr "Azerbajdzjanska"
+msgstr "亞塞拜然語"
 
 msgid "Bulgarian"
-msgstr "Bulgariska"
+msgstr "保加利亞語"
 
 msgid "Belarusian"
-msgstr "Vitryska"
+msgstr "白俄羅斯語"
 
 msgid "Bengali"
-msgstr "Bengaliska"
+msgstr "孟加拉語"
 
 msgid "Breton"
-msgstr "Bretonska"
+msgstr "布列塔尼語"
 
 msgid "Bosnian"
-msgstr "Bosniska"
+msgstr "波士尼亞語"
 
 msgid "Catalan"
-msgstr "Katalanska"
+msgstr "加泰隆語"
 
 msgid "Central Kurdish (Sorani)"
-msgstr "Kurdiska (Sorani)"
+msgstr "中部庫爾德語 (Sorani)"
 
 msgid "Czech"
-msgstr "Tjeckiska"
+msgstr "捷克語"
 
 msgid "Welsh"
-msgstr "Walesiska"
+msgstr "威爾斯語"
 
 msgid "Danish"
-msgstr "Danska"
+msgstr "丹麥語"
 
 msgid "German"
-msgstr "Tyska"
+msgstr "德語"
 
 msgid "Lower Sorbian"
-msgstr "Lågsorbiska"
+msgstr "下索布語"
 
 msgid "Greek"
-msgstr "Grekiska"
+msgstr "希臘語"
 
 msgid "English"
-msgstr "Engelska"
+msgstr "英語"
 
 msgid "Australian English"
-msgstr "Australisk engelska"
+msgstr "澳大利亞英語"
 
 msgid "British English"
-msgstr "Brittisk engelska"
+msgstr "英國英語"
 
 msgid "Esperanto"
-msgstr "Esperanto"
+msgstr "世界語"
 
 msgid "Spanish"
-msgstr "Spanska"
+msgstr "西班牙語"
 
 msgid "Argentinian Spanish"
-msgstr "Argentinsk spanska"
+msgstr "阿根廷西班牙語"
 
 msgid "Colombian Spanish"
-msgstr "Colombiansk spanska"
+msgstr "哥倫比亞西班牙語"
 
 msgid "Mexican Spanish"
-msgstr "Mexikansk spanska"
+msgstr "墨西哥西班牙語"
 
 msgid "Nicaraguan Spanish"
-msgstr "Nicaraguansk spanska"
+msgstr "尼加拉瓜西班牙語"
 
 msgid "Venezuelan Spanish"
-msgstr "Spanska (Venezuela)"
+msgstr "委內瑞拉西班牙語"
 
 msgid "Estonian"
-msgstr "Estländska"
+msgstr "愛沙尼亞語"
 
 msgid "Basque"
-msgstr "Baskiska"
+msgstr "巴斯克語"
 
 msgid "Persian"
-msgstr "Persiska"
+msgstr "波斯語"
 
 msgid "Finnish"
-msgstr "Finska"
+msgstr "芬蘭語"
 
 msgid "French"
-msgstr "Franska"
+msgstr "法語"
 
 msgid "Frisian"
-msgstr "Frisiska"
+msgstr "菲士蘭語"
 
 msgid "Irish"
-msgstr "Irländska"
+msgstr "愛爾蘭語"
 
 msgid "Scottish Gaelic"
-msgstr "Skotsk gäliska"
+msgstr "蘇格蘭蓋爾語"
 
 msgid "Galician"
-msgstr "Galisiska"
+msgstr "加利西亞語"
 
 msgid "Hebrew"
-msgstr "Hebreiska"
+msgstr "希伯來語"
 
 msgid "Hindi"
-msgstr "Hindi"
+msgstr "印地語"
 
 msgid "Croatian"
-msgstr "Kroatiska"
+msgstr "克羅埃西亞語"
 
 msgid "Upper Sorbian"
-msgstr "Högsorbiska"
+msgstr "上索布語"
 
 msgid "Haitian Creole"
-msgstr "Haitisk kreol"
+msgstr "海地語"
 
 msgid "Hungarian"
-msgstr "Ungerska"
+msgstr "匈牙利語"
 
 msgid "Armenian"
-msgstr "Armeniska"
+msgstr "亞美尼亞語"
 
 msgid "Interlingua"
-msgstr "Interlingua"
+msgstr "國際語"
 
 msgid "Indonesian"
-msgstr "Indonesiska"
+msgstr "印尼語"
 
 msgid "Igbo"
-msgstr "Igbo"
+msgstr "伊博語"
 
 msgid "Ido"
-msgstr "Ido"
+msgstr "伊多語"
 
 msgid "Icelandic"
-msgstr "Isländska"
+msgstr "冰島語"
 
 msgid "Italian"
-msgstr "Italienska"
+msgstr "義大利語"
 
 msgid "Japanese"
-msgstr "Japanska"
+msgstr "日語"
 
 msgid "Georgian"
-msgstr "Georgiska"
+msgstr "喬治亞語"
 
 msgid "Kabyle"
-msgstr "Kabyliska"
+msgstr "卡拜爾語"
 
 msgid "Kazakh"
-msgstr "Kazakiska"
+msgstr "哈薩克語"
 
 msgid "Khmer"
-msgstr "Khmer"
+msgstr "高棉語"
 
 msgid "Kannada"
-msgstr "Kannada"
+msgstr "康納達語"
 
 msgid "Korean"
-msgstr "Koreanska"
+msgstr "韓語"
 
 msgid "Kyrgyz"
-msgstr "Kirgiziska"
+msgstr "吉爾吉斯語"
 
 msgid "Luxembourgish"
-msgstr "Luxemburgiska"
+msgstr "盧森堡語"
 
 msgid "Lithuanian"
-msgstr "Lettiska"
+msgstr "立陶宛語"
 
 msgid "Latvian"
-msgstr "Lettiska"
+msgstr "拉脫維亞語"
 
 msgid "Macedonian"
-msgstr "Makedonska"
+msgstr "馬其頓語"
 
 msgid "Malayalam"
-msgstr "Malayalam"
+msgstr "馬拉雅拉姆語"
 
 msgid "Mongolian"
-msgstr "Mongoliska"
+msgstr "蒙古語"
 
 msgid "Marathi"
-msgstr "Marathi"
+msgstr "馬拉提語"
 
 msgid "Malay"
-msgstr "Malajiska"
+msgstr "馬來語"
 
 msgid "Burmese"
-msgstr "Burmesiska"
+msgstr "緬甸語"
 
 msgid "Norwegian Bokmål"
-msgstr "Norskt Bokmål"
+msgstr "書面挪威語"
 
 msgid "Nepali"
-msgstr "Nepali"
+msgstr "尼泊爾語"
 
 msgid "Dutch"
-msgstr "Holländska"
+msgstr "荷蘭語"
 
 msgid "Norwegian Nynorsk"
-msgstr "Norska (nynorsk)"
+msgstr "新挪威語"
 
 msgid "Ossetic"
-msgstr "Ossetiska"
+msgstr "奧塞梯語"
 
 msgid "Punjabi"
-msgstr "Punjabi"
+msgstr "旁遮普語"
 
 msgid "Polish"
-msgstr "Polska"
+msgstr "波蘭語"
 
 msgid "Portuguese"
-msgstr "Portugisiska"
+msgstr "葡萄牙語"
 
 msgid "Brazilian Portuguese"
-msgstr "Brasiliensk portugisiska"
+msgstr "巴西葡萄牙語"
 
 msgid "Romanian"
-msgstr "Rumänska"
+msgstr "羅馬尼亞語"
 
 msgid "Russian"
-msgstr "Ryska"
+msgstr "俄語"
 
 msgid "Slovak"
-msgstr "Slovakiska"
+msgstr "斯洛伐克語"
 
 msgid "Slovenian"
-msgstr "Slovenska"
+msgstr "斯洛維尼亞語"
 
 msgid "Albanian"
-msgstr "Albanska"
+msgstr "阿爾巴尼亞語"
 
 msgid "Serbian"
-msgstr "Serbiska"
+msgstr "塞爾維亞語"
 
 msgid "Serbian Latin"
-msgstr "Serbiska (latin)"
+msgstr "塞爾維亞拉丁語"
 
 msgid "Swedish"
-msgstr "Svenska"
+msgstr "瑞典語"
 
 msgid "Swahili"
-msgstr "Swahili"
+msgstr "斯瓦希里語"
 
 msgid "Tamil"
-msgstr "Tamilska"
+msgstr "坦米爾語"
 
 msgid "Telugu"
-msgstr "Telugu"
+msgstr "泰盧固語"
 
 msgid "Tajik"
-msgstr "Tadzjikiska"
+msgstr "塔吉克語"
 
 msgid "Thai"
-msgstr "Thailändska"
+msgstr "泰語"
 
 msgid "Turkmen"
-msgstr "Turkmeniska"
+msgstr "土庫曼語"
 
 msgid "Turkish"
-msgstr "Turkiska"
+msgstr "土耳其語"
 
 msgid "Tatar"
-msgstr "Tatariska"
+msgstr "韃靼語"
 
 msgid "Udmurt"
-msgstr "Udmurtiska"
+msgstr "烏德穆爾特語"
 
 msgid "Uyghur"
-msgstr "Uiguriska"
+msgstr "維吾爾語"
 
 msgid "Ukrainian"
-msgstr "Ukrainska"
+msgstr "烏克蘭語"
 
 msgid "Urdu"
-msgstr "Urdu"
+msgstr "烏爾都語"
 
 msgid "Uzbek"
-msgstr "Uzbekiska"
+msgstr "烏茲別克語"
 
 msgid "Vietnamese"
-msgstr "Vietnamesiska"
+msgstr "越南語"
 
 msgid "Simplified Chinese"
-msgstr "Förenklad Kinesiska"
+msgstr "簡體中文"
 
 msgid "Traditional Chinese"
-msgstr "Traditionell Kinesiska"
+msgstr "繁體中文"
 
 msgid "Messages"
-msgstr "Meddelanden"
+msgstr "訊息"
 
 msgid "Site Maps"
-msgstr "Sidkartor"
+msgstr "網站地圖"
 
 msgid "Static Files"
-msgstr "Statiska filer"
+msgstr "靜態文件"
 
 msgid "Syndication"
-msgstr "Syndikering"
+msgstr "聯播"
 
 #. Translators: String used to replace omitted page numbers in elided page
 #. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
@@ -359,46 +348,42 @@ msgid "…"
 msgstr "…"
 
 msgid "That page number is not an integer"
-msgstr "Sidnumret är inte ett heltal"
+msgstr "該頁碼並非整數"
 
 msgid "That page number is less than 1"
-msgstr "Sidnumret är mindre än 1"
+msgstr "該頁碼小於 1"
 
 msgid "That page contains no results"
-msgstr "Sidan innehåller inga resultat"
+msgstr "該頁未包含任何內容"
 
 msgid "Enter a valid value."
-msgstr "Fyll i ett giltigt värde."
+msgstr "請輸入有效的值。"
 
 msgid "Enter a valid domain name."
-msgstr "Fyll i ett giltigt domännamn."
+msgstr "輸入有效的網域名稱。"
 
 msgid "Enter a valid URL."
-msgstr "Fyll i en giltig URL."
+msgstr "請輸入有效的 URL。"
 
 msgid "Enter a valid integer."
-msgstr "Fyll i ett giltigt heltal."
+msgstr "請輸入有效的整數。"
 
 msgid "Enter a valid email address."
-msgstr "Fyll i en giltig e-postadress."
+msgstr "請輸入有效的電子郵件地址。"
 
 #. Translators: "letters" means latin letters: a-z and A-Z.
 msgid ""
 "Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
-msgstr ""
-"Fyll i en giltig 'slug', beståendes av bokstäver, siffror, understreck eller "
-"bindestreck i Unicode."
+msgstr "輸入合適的 \"slug\" 字串，由字母、數字、底線與連字號組成。"
 
 msgid ""
 "Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or "
 "hyphens."
-msgstr ""
-"Fyll i en giltig 'slug', beståendes av bokstäver, siffror, understreck eller "
-"bindestreck i Unicode."
+msgstr "輸入合適的 \"slug\" 字串，內含 Unicode 字元、數字、底線或減號。"
 
 #, python-format
 msgid "Enter a valid %(protocol)s address."
-msgstr "Fyll i en giltig %(protocol)s adress."
+msgstr "輸入正確的 %(protocol)s 位址。."
 
 msgid "IPv4"
 msgstr "IPv4"
@@ -407,39 +392,34 @@ msgid "IPv6"
 msgstr "IPv6"
 
 msgid "IPv4 or IPv6"
-msgstr "IPv4 eller IPv6"
+msgstr "IPv4 或 IPv6"
 
 msgid "Enter only digits separated by commas."
-msgstr "Fyll enbart i siffror separerade med kommatecken."
+msgstr "請輸入以逗號分隔的數字。"
 
 #, python-format
 msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
-msgstr ""
-"Kontrollera att detta värde är %(limit_value)s (det är %(show_value)s)."
+msgstr "請確認這個值是否為 %(limit_value)s (目前是 %(show_value)s)。"
 
 #, python-format
 msgid "Ensure this value is less than or equal to %(limit_value)s."
-msgstr ""
-"Kontrollera att detta värde är mindre än eller lika med %(limit_value)s."
+msgstr "請確認此數值是否小於或等於 %(limit_value)s。"
 
 #, python-format
 msgid "Ensure this value is greater than or equal to %(limit_value)s."
-msgstr ""
-"Kontrollera att detta värde är större än eller lika med %(limit_value)s."
+msgstr "請確認此數值是否大於或等於 %(limit_value)s。"
 
 #, python-format
 msgid "Ensure this value is a multiple of step size %(limit_value)s."
-msgstr ""
-"Kontrollera att detta värde är multipel av stegstorlek %(limit_value)s."
+msgstr "請確認此數值是 %(limit_value)s 的倍數。"
 
 #, python-format
 msgid ""
 "Ensure this value is a multiple of step size %(limit_value)s, starting from "
 "%(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
 msgstr ""
-"Kontrollera att detta värde är en multipel med stegstorlek %(limit_value)s, "
-"med början från %(offset)s, t ex. %(offset)s, %(valid_value1)s, "
-"%(valid_value2)s och så vidare."
+"請確認此數值是 %(limit_value)s的倍數。從 %(offset)s 起始，例如  %(offset)s, "
+"%(valid_value1)s, %(valid_value2)s，以此類推。"
 
 #, python-format
 msgid ""
@@ -449,11 +429,7 @@ msgid_plural ""
 "Ensure this value has at least %(limit_value)d characters (it has "
 "%(show_value)d)."
 msgstr[0] ""
-"Säkerställ att detta värde åtminstone har %(limit_value)d tecken (den har "
-"%(show_value)d)."
-msgstr[1] ""
-"Säkerställ att detta värde åtminstone har %(limit_value)d tecken (den har "
-"%(show_value)d)."
+"請確認這個值至少包含 %(limit_value)d 個字 (目前為 %(show_value)d 個字)。"
 
 #, python-format
 msgid ""
@@ -463,288 +439,257 @@ msgid_plural ""
 "Ensure this value has at most %(limit_value)d characters (it has "
 "%(show_value)d)."
 msgstr[0] ""
-"Säkerställ att detta värde har som mest %(limit_value)d tecken (den har "
-"%(show_value)d)."
-msgstr[1] ""
-"Säkerställ att detta värde har som mest %(limit_value)d tecken (den har "
-"%(show_value)d)."
+"請確認這個值至多包含 %(limit_value)d 個字 (目前為 %(show_value)d 個字)。"
 
 msgid "Enter a number."
-msgstr "Fyll i ett tal."
+msgstr "輸入一個數字"
 
 #, python-format
 msgid "Ensure that there are no more than %(max)s digit in total."
 msgid_plural "Ensure that there are no more than %(max)s digits in total."
-msgstr[0] "Säkerställ att det inte är mer än %(max)s siffra totalt."
-msgstr[1] "Säkerställ att det inte är mer än %(max)s siffror totalt."
+msgstr[0] "請確認數字全長不超過 %(max)s 位。"
 
 #, python-format
 msgid "Ensure that there are no more than %(max)s decimal place."
 msgid_plural "Ensure that there are no more than %(max)s decimal places."
-msgstr[0] "Säkerställ att det inte är mer än %(max)s decimal."
-msgstr[1] "Säkerställ att det inte är mer än %(max)s decimaler."
+msgstr[0] "確認小數不超過 %(max)s 位。"
 
 #, python-format
 msgid ""
 "Ensure that there are no more than %(max)s digit before the decimal point."
 msgid_plural ""
 "Ensure that there are no more than %(max)s digits before the decimal point."
-msgstr[0] ""
-"Säkerställ att det inte är mer än %(max)s siffra före decimalavskiljaren."
-msgstr[1] ""
-"Säkerställ att det inte är mer än %(max)s siffror före decimalavskiljaren."
+msgstr[0] "請確認小數點前不超過 %(max)s 位。"
 
 #, python-format
 msgid ""
 "File extension “%(extension)s” is not allowed. Allowed extensions are: "
 "%(allowed_extensions)s."
-msgstr ""
-"Filändelsen “%(extension)s” är inte giltig. Giltiga filändelser är: "
-"%(allowed_extensions)s."
+msgstr "不允許副檔名為 “%(extension)s” 。可用的像是: %(allowed_extensions)s。"
 
 msgid "Null characters are not allowed."
-msgstr "Null-tecken är inte tillåtna."
+msgstr "不允許空（null）字元。"
 
 msgid "and"
-msgstr "och"
+msgstr "和"
 
 #, python-format
 msgid "%(model_name)s with this %(field_labels)s already exists."
-msgstr "%(model_name)s med samma %(field_labels)s finns redan."
+msgstr "包含 %(field_labels)s 的 %(model_name)s 已經存在。"
 
 #, python-format
 msgid "Constraint “%(name)s” is violated."
-msgstr "Begränsningen “%(name)s” överträds."
-
-msgid "- Select an option -"
-msgstr "- Välj ett alternativ -"
+msgstr "約束條件 “%(name)s” 被違反。"
 
 #, python-format
 msgid "Value %(value)r is not a valid choice."
-msgstr "Värdet %(value)r är inget giltigt alternativ."
+msgstr "數值 %(value)r 不是有效的選項。"
 
 msgid "This field cannot be null."
-msgstr "Detta fält får inte vara null."
+msgstr "這個值不能是 null。"
 
 msgid "This field cannot be blank."
-msgstr "Detta fält får inte vara tomt."
+msgstr "這個欄位不能為空。"
 
 #, python-format
 msgid "%(model_name)s with this %(field_label)s already exists."
-msgstr "%(model_name)s med detta %(field_label)s finns redan."
+msgstr "包含 %(field_label)s 的 %(model_name)s 已經存在。"
 
 #. Translators: The 'lookup_type' is one of 'date', 'year' or
 #. 'month'. Eg: "Title must be unique for pub_date year"
 #, python-format
 msgid ""
 "%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
-msgstr ""
-"%(field_label)s måste vara unikt för %(date_field_label)s %(lookup_type)s."
+msgstr "%(field_label)s 在 %(date_field_label)s %(lookup_type)s 上必須唯一。"
 
 #, python-format
 msgid "Field of type: %(field_type)s"
-msgstr "Fält av typ: %(field_type)s"
+msgstr "欄位類型： %(field_type)s"
 
 #, python-format
 msgid "“%(value)s” value must be either True or False."
-msgstr "Värdet \"%(value)s\" måste vara antingen True eller False."
+msgstr "“%(value)s” 只能是 True 或 False。"
 
 #, python-format
 msgid "“%(value)s” value must be either True, False, or None."
-msgstr "Värdet ”%(value)s” måste vara antingen True, False eller None."
+msgstr "“%(value)s” 只能是 True 或 False 或 None 。"
 
 msgid "Boolean (Either True or False)"
-msgstr "Boolesk (antingen True eller False)"
+msgstr "布林值 (True 或 False)"
 
 #, python-format
 msgid "String (up to %(max_length)s)"
-msgstr "Sträng (upp till %(max_length)s)"
+msgstr "字串 (至多 %(max_length)s 個字)"
 
 msgid "String (unlimited)"
-msgstr "Sträng (obegränsad)"
+msgstr "字串 (無限)"
 
 msgid "Comma-separated integers"
-msgstr "Komma-separerade heltal"
+msgstr "逗號分隔的整數"
 
 #, python-format
 msgid ""
 "“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
 "format."
-msgstr ""
-"“%(value)s” har ett ogiltigt datumformat. Det måste vara i formatet YYYY-MM-"
-"DD."
+msgstr "“%(value)s” 的日期格式錯誤。應該是 YYYY-MM-DD 才對。"
 
 #, python-format
 msgid ""
 "“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
 "date."
-msgstr ""
-"Värdet “%(value)s” har det giltiga formatet (YYYY-MM-DD) men det är ett "
-"ogiltigt datum."
+msgstr "“%(value)s” 的格式正確 (YYYY-MM-DD) 但日期有誤。"
 
 msgid "Date (without time)"
-msgstr "Datum (utan tid)"
+msgstr "日期 (不包括時間)"
 
 #, python-format
 msgid ""
-"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD HH:MM[:ss[."
-"uuuuuu]][TZ] format."
+"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD "
+"HH:MM[:ss[.uuuuuu]][TZ] format."
 msgstr ""
-"“%(value)s” har ett ogiltigt format. Det måste vara i formatet YYYY-MM-DD HH:"
-"MM[:ss[.uuuuuu]][TZ]."
+"“%(value)s” 的格式錯誤。應該是 YYYY-MM-DD HH:MM[:ss[.uuuuuu]][TZ] 才對。"
 
 #, python-format
 msgid ""
 "“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
 "[TZ]) but it is an invalid date/time."
 msgstr ""
-"“%(value)s” har det giltiga formatet (YYYY-MM-DD HH:MM[:ss[.uuuuuu]][TZ]) "
-"men ett ogiltigt datum/tid."
+"“%(value)s” 的格式正確 (YYYY-MM-DD HH:MM[:ss[.uuuuuu]][TZ]) 但日期/時間有誤。"
 
 msgid "Date (with time)"
-msgstr "Datum (med tid)"
+msgstr "日期 (包括時間)"
 
 #, python-format
 msgid "“%(value)s” value must be a decimal number."
-msgstr "Värdet “%(value)s” måste vara ett decimaltal."
+msgstr "“%(value)s” 必須是十進位數。"
 
 msgid "Decimal number"
-msgstr "Decimaltal"
+msgstr "十進位數"
 
 #, python-format
 msgid ""
-"“%(value)s” value has an invalid format. It must be in [DD] [[HH:]MM:]ss[."
-"uuuuuu] format."
-msgstr ""
-"“%(value)s” har ett ogiltigt format. Det måste vara i formatet [DD] "
-"[[HH:]MM:]ss[.uuuuuu]."
+"“%(value)s” value has an invalid format. It must be in [DD] "
+"[[HH:]MM:]ss[.uuuuuu] format."
+msgstr "“%(value)s” 的格式錯誤。格式必須為 [DD] [[HH:]MM:]ss[.uuuuuu] 。"
 
 msgid "Duration"
-msgstr "Tidsspann"
+msgstr "時長"
 
 msgid "Email address"
-msgstr "E-postadress"
+msgstr "電子郵件地址"
 
 msgid "File path"
-msgstr "Sökväg till fil"
+msgstr "檔案路徑"
 
 #, python-format
 msgid "“%(value)s” value must be a float."
-msgstr "Värdet \"%(value)s\" måste vara ett flyttal."
+msgstr "“%(value)s” 必須是浮點小數。"
 
 msgid "Floating point number"
-msgstr "Flyttal"
+msgstr "浮點數"
 
 #, python-format
 msgid "“%(value)s” value must be an integer."
-msgstr "Värdet \"%(value)s\" måste vara ett heltal."
+msgstr "“%(value)s” 必須是整數。"
 
 msgid "Integer"
-msgstr "Heltal"
+msgstr "整數"
 
 msgid "Big (8 byte) integer"
-msgstr "Stort (8 byte) heltal"
+msgstr "大整數 (8位元組)"
 
 msgid "Small integer"
-msgstr "Litet heltal"
+msgstr "小整數"
 
 msgid "IPv4 address"
-msgstr "IPv4-adress"
+msgstr "IPv4 地址"
 
 msgid "IP address"
-msgstr "IP-adress"
+msgstr "IP 位址"
 
 #, python-format
 msgid "“%(value)s” value must be either None, True or False."
-msgstr "Värdet ”%(value)s” måste vara antingen None, True eller False."
+msgstr "“%(value)s” 必須是 None, True 或 False。"
 
 msgid "Boolean (Either True, False or None)"
-msgstr "Boolesk (antingen True, False eller None)"
+msgstr "布林值 (True, False 或 None)"
 
 msgid "Positive big integer"
-msgstr "Positivt stort heltal"
+msgstr "大的正整數"
 
 msgid "Positive integer"
-msgstr "Positivt heltal"
+msgstr "正整數"
 
 msgid "Positive small integer"
-msgstr "Positivt litet heltal"
+msgstr "正小整數"
 
 #, python-format
 msgid "Slug (up to %(max_length)s)"
-msgstr "Slug (upp till %(max_length)s)"
+msgstr "Slug (最多 %(max_length)s個字)"
 
 msgid "Text"
-msgstr "Text"
+msgstr "文字"
 
 #, python-format
 msgid ""
 "“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
 "format."
-msgstr ""
-"“%(value)s” har ett ogiltigt format. Det måste vara i formatet HH:MM[:ss[."
-"uuuuuu]]."
+msgstr "“%(value)s” 格式錯誤。格式必須為 HH:MM[:ss[.uuuuuu]] 。"
 
 #, python-format
 msgid ""
 "“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
 "invalid time."
-msgstr ""
-"Värdet “%(value)s” har det giltiga formatet (HH:MM[:ss[.uuuuuu]]) men det är "
-"en ogiltig tid."
+msgstr "“%(value)s” 的格式正確 (HH:MM[:ss[.uuuuuu]])，但時間有誤。"
 
 msgid "Time"
-msgstr "Tid"
+msgstr "時間"
 
 msgid "URL"
-msgstr "URL"
+msgstr "網址"
 
 msgid "Raw binary data"
-msgstr "Rå binärdata"
-
-#, python-format
-msgid "“%(value)s” is not a valid binary value."
-msgstr "\" %(value)s \" är ett ogiltigt binärt värde."
+msgstr "原始二進制數據"
 
 #, python-format
 msgid "“%(value)s” is not a valid UUID."
-msgstr "“%(value)s” är inget giltigt UUID."
+msgstr "“%(value)s” 不是有效的 UUID。"
 
 msgid "Universally unique identifier"
-msgstr "Globalt unik identifierare"
+msgstr "通用唯一識別碼"
 
 msgid "File"
-msgstr "Fil"
+msgstr "檔案"
 
 msgid "Image"
-msgstr "Bild"
+msgstr "圖像"
 
 msgid "A JSON object"
-msgstr "Ett JSON-objekt"
+msgstr "JSON 物件"
 
 msgid "Value must be valid JSON."
-msgstr "Värdet måste vara giltig JSON."
+msgstr "必須是有效的 JSON 值"
 
 #, python-format
 msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
-msgstr "%(model)s instans med %(field)s %(value)r är inte ett giltigt val."
+msgstr "%(model)s 實體配 %(field)s %(value)r 並不是合法選項。"
 
 msgid "Foreign Key (type determined by related field)"
-msgstr "Främmande nyckel (typ bestäms av relaterat fält)"
+msgstr "外鍵（類型由相關欄位決定）"
 
 msgid "One-to-one relationship"
-msgstr "Ett-till-ett-samband"
+msgstr "一對一關連"
 
 #, python-format
 msgid "%(from)s-%(to)s relationship"
-msgstr "%(from)s-%(to)s relation"
+msgstr "%(from)s-%(to)s 關連"
 
 #, python-format
 msgid "%(from)s-%(to)s relationships"
-msgstr "%(from)s-%(to)s relationer"
+msgstr "%(from)s-%(to)s 關連"
 
 msgid "Many-to-many relationship"
-msgstr "Många-till-många-samband"
+msgstr "多對多關連"
 
 #. Translators: If found as last label character, these punctuation
 #. characters will prevent the default label_suffix to be appended to
@@ -753,200 +698,180 @@ msgid ":?.!"
 msgstr ":?.!"
 
 msgid "This field is required."
-msgstr "Detta fält måste fyllas i."
+msgstr "這個欄位是必須的。"
 
 msgid "Enter a whole number."
-msgstr "Fyll i ett heltal."
+msgstr "輸入整數"
 
 msgid "Enter a valid date."
-msgstr "Fyll i ett giltigt datum."
+msgstr "輸入有效的日期"
 
 msgid "Enter a valid time."
-msgstr "Fyll i en giltig tid."
+msgstr "輸入有效的時間"
 
 msgid "Enter a valid date/time."
-msgstr "Fyll i ett giltigt datum/tid."
+msgstr "輸入有效的日期/時間"
 
 msgid "Enter a valid duration."
-msgstr "Fyll i ett giltigt tidsspann."
+msgstr "輸入有效的時間長。"
 
 #, python-brace-format
 msgid "The number of days must be between {min_days} and {max_days}."
-msgstr "Antalet dagar måste vara mellan {min_days} och {max_days}."
+msgstr "天數必須介於 {min_days} 到 {max_days} 天"
 
 msgid "No file was submitted. Check the encoding type on the form."
-msgstr "Ingen fil skickades. Kontrollera kodningstypen i formuläret."
+msgstr "沒有檔案被送出。請檢查表單的編碼類型。"
 
 msgid "No file was submitted."
-msgstr "Ingen fil skickades."
+msgstr "沒有檔案送出"
 
 msgid "The submitted file is empty."
-msgstr "Den skickade filen är tom."
+msgstr "送出的檔案是空的。"
 
 #, python-format
 msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
 msgid_plural ""
 "Ensure this filename has at most %(max)d characters (it has %(length)d)."
-msgstr[0] ""
-"Säkerställ att filnamnet har som mest %(max)d tecken (den har %(length)d)."
-msgstr[1] ""
-"Säkerställ att filnamnet har som mest %(max)d tecken (den har %(length)d)."
+msgstr[0] "請確認這個檔名至多包含 %(max)d 個字 (目前為 %(length)d)。"
 
 msgid "Please either submit a file or check the clear checkbox, not both."
-msgstr ""
-"Antingen skicka en fil eller markera kryssrutan för att rensa, inte både och."
+msgstr "請提交一個檔案或勾選清除選項，但不能同時進行。"
 
 msgid ""
 "Upload a valid image. The file you uploaded was either not an image or a "
 "corrupted image."
-msgstr ""
-"Ladda upp en giltig bild. Filen du laddade upp var antingen ingen bild eller "
-"en korrupt bild."
+msgstr "請上傳一個有效的圖檔。你上傳的檔案不是圖片或是已損壞的圖檔。"
 
 #, python-format
 msgid "Select a valid choice. %(value)s is not one of the available choices."
-msgstr ""
-"Välj ett giltigt alternativ. %(value)s finns inte bland tillgängliga "
-"alternativ."
+msgstr "請選擇有效的選項, %(value)s 不是一個可用的選項。"
 
 msgid "Enter a list of values."
-msgstr "Fyll i en lista med värden."
+msgstr "請輸入一個列表的值。"
 
 msgid "Enter a complete value."
-msgstr "Fyll i ett fullständigt värde."
+msgstr "請輸入完整的值。"
 
 msgid "Enter a valid UUID."
-msgstr "Fyll i ett giltigt UUID."
+msgstr "請輸入有效的 UUID。"
 
 msgid "Enter a valid JSON."
-msgstr "Fyll i ett giltigt JSON."
+msgstr "輸入有效的 JSON。"
 
 #. Translators: This is the default suffix added to form field labels
 msgid ":"
-msgstr ":"
+msgstr "："
 
 #, python-format
 msgid "(Hidden field %(name)s) %(error)s"
-msgstr "(Gömt fält %(name)s) %(error)s"
+msgstr "(隱藏欄位 %(name)s) %(error)s"
 
 #, python-format
 msgid ""
 "ManagementForm data is missing or has been tampered with. Missing fields: "
 "%(field_names)s. You may need to file a bug report if the issue persists."
 msgstr ""
-"ManagementForm-data saknas eller har manipulerats. Saknade fält: "
-"%(field_names)s. Du kan behöva lämna in en felrapport om problemet kvarstår."
+"ManagementForm 資料遺失或被篡改。缺少欄位：%(field_names)s。如果問題持續存"
+"在，您可能需要提交錯誤報告。"
 
 #, python-format
 msgid "Please submit at most %(num)d form."
 msgid_plural "Please submit at most %(num)d forms."
-msgstr[0] "Skicka som mest %(num)d formulär."
-msgstr[1] "Skicka som mest %(num)d formulär."
+msgstr[0] "請送出最多 %(num)d 個表單。"
 
 #, python-format
 msgid "Please submit at least %(num)d form."
 msgid_plural "Please submit at least %(num)d forms."
-msgstr[0] "Skicka minst %(num)d formulär."
-msgstr[1] "Skicka minst %(num)d formulär."
+msgstr[0] "請送出最少 %(num)d 個表單。"
 
 msgid "Order"
-msgstr "Sortering"
+msgstr "排序"
 
 msgid "Delete"
-msgstr "Radera"
+msgstr "刪除"
 
 #, python-format
 msgid "Please correct the duplicate data for %(field)s."
-msgstr "Korrigera duplikatdata för %(field)s."
+msgstr "請修正 %(field)s 的重覆資料"
 
 #, python-format
 msgid "Please correct the duplicate data for %(field)s, which must be unique."
-msgstr "Korrigera duplikatdata för %(field)s, som måste vara unik."
+msgstr "請修正 %(field)s 的重覆資料, 必須為唯一值"
 
 #, python-format
 msgid ""
 "Please correct the duplicate data for %(field_name)s which must be unique "
 "for the %(lookup)s in %(date_field)s."
 msgstr ""
-"Korrigera duplikatdata för %(field_name)s som måste vara unik för %(lookup)s "
-"i %(date_field)s."
+"請修正 %(field_name)s 重複資料, %(date_field)s 的 %(lookup)s 必須是唯一值。"
 
 msgid "Please correct the duplicate values below."
-msgstr "Korrigera duplikatvärdena nedan."
+msgstr "請修正下方重覆的數值"
 
 msgid "The inline value did not match the parent instance."
-msgstr "Värdet för InlineForeignKeyField motsvarade inte dess motpart."
+msgstr "內含的外鍵無法連接到對應的上層實體。"
 
 msgid "Select a valid choice. That choice is not one of the available choices."
-msgstr ""
-"Välj ett giltigt alternativ. Det valet finns inte bland tillgängliga "
-"alternativ."
+msgstr "選擇有效的選項： 此選擇不在可用的選項中。"
 
 #, python-format
 msgid "“%(pk)s” is not a valid value."
-msgstr "“%(pk)s” är inte ett giltigt värde."
+msgstr "“%(pk)s” 不是一個有效的值。"
 
 #, python-format
 msgid ""
 "%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
 "may be ambiguous or it may not exist."
 msgstr ""
-"%(datetime)s kunde inte tolkas i tidszonen %(current_timezone)s; det kan "
-"vara en ogiltig eller tvetydigt tidpunkt."
+"%(datetime)s 無法被轉換成 %(current_timezone)s時區格式; 可能內容有誤或不存"
+"在。"
 
 msgid "Clear"
-msgstr "Rensa"
+msgstr "清除"
 
 msgid "Currently"
-msgstr "Nuvarande"
+msgstr "目前"
 
 msgid "Change"
-msgstr "Ändra"
+msgstr "變更"
 
 msgid "Unknown"
-msgstr "Okänt"
+msgstr "未知"
 
 msgid "Yes"
-msgstr "Ja"
+msgstr "是"
 
 msgid "No"
-msgstr "Nej"
-
-#. Translators: %s is the name of a model, e.g. "No City matches the
-#. given query."
-#, python-format
-msgid "No %s matches the given query."
-msgstr "Hittade ingen 1%s som matchar frågan."
+msgstr "否"
 
 msgctxt "Task"
 msgid "Ready"
-msgstr "Redo"
+msgstr "就緒"
 
 msgctxt "Task"
 msgid "Running"
-msgstr "Kör"
+msgstr "執行中"
 
 msgctxt "Task"
 msgid "Failed"
-msgstr "Misslyckades"
+msgstr "失敗"
 
 msgctxt "Task"
 msgid "Successful"
-msgstr "Lyckades"
+msgstr "成功"
 
 #. Translators: Please do not add spaces around commas.
 msgid "yes,no,maybe"
-msgstr "ja,nej,kanske"
+msgstr "是,否,也許"
 
 #, python-format
 msgid "%(size)d byte"
 msgid_plural "%(size)d bytes"
-msgstr[0] "%(size)d byte"
-msgstr[1] "%(size)d byte"
+msgstr[0] "%(size)d 位元組"
 
 #, python-format
 msgid "%s KB"
-msgstr "%s kB"
+msgstr "%s KB"
 
 #, python-format
 msgid "%s MB"
@@ -965,235 +890,235 @@ msgid "%s PB"
 msgstr "%s PB"
 
 msgid "p.m."
-msgstr "e.m."
+msgstr "p.m."
 
 msgid "a.m."
-msgstr "f.m."
+msgstr "a.m."
 
 msgid "PM"
-msgstr "FM"
+msgstr "PM"
 
 msgid "AM"
-msgstr "EM"
+msgstr "AM"
 
 msgid "midnight"
-msgstr "midnatt"
+msgstr "午夜"
 
 msgid "noon"
-msgstr "middag"
+msgstr "中午"
 
 msgid "Monday"
-msgstr "måndag"
+msgstr "星期一"
 
 msgid "Tuesday"
-msgstr "tisdag"
+msgstr "星期二"
 
 msgid "Wednesday"
-msgstr "onsdag"
+msgstr "星期三"
 
 msgid "Thursday"
-msgstr "torsdag"
+msgstr "星期四"
 
 msgid "Friday"
-msgstr "fredag"
+msgstr "星期五"
 
 msgid "Saturday"
-msgstr "lördag"
+msgstr "星期六"
 
 msgid "Sunday"
-msgstr "söndag"
+msgstr "星期日"
 
 msgid "Mon"
-msgstr "mån"
+msgstr "星期一"
 
 msgid "Tue"
-msgstr "tis"
+msgstr "星期二"
 
 msgid "Wed"
-msgstr "ons"
+msgstr "星期三"
 
 msgid "Thu"
-msgstr "tors"
+msgstr "星期四"
 
 msgid "Fri"
-msgstr "fre"
+msgstr "星期五"
 
 msgid "Sat"
-msgstr "lör"
+msgstr "星期六"
 
 msgid "Sun"
-msgstr "sön"
+msgstr "星期日"
 
 msgid "January"
-msgstr "januari"
+msgstr "一月"
 
 msgid "February"
-msgstr "februari"
+msgstr "二月"
 
 msgid "March"
-msgstr "mars"
+msgstr "三月"
 
 msgid "April"
-msgstr "april"
+msgstr "四月"
 
 msgid "May"
-msgstr "maj"
+msgstr "五月"
 
 msgid "June"
-msgstr "juni"
+msgstr "六月"
 
 msgid "July"
-msgstr "juli"
+msgstr "七月"
 
 msgid "August"
-msgstr "augusti"
+msgstr "八月"
 
 msgid "September"
-msgstr "september"
+msgstr "九月"
 
 msgid "October"
-msgstr "oktober"
+msgstr "十月"
 
 msgid "November"
-msgstr "november"
+msgstr "十一月"
 
 msgid "December"
-msgstr "december"
+msgstr "十二月"
 
 msgid "jan"
-msgstr "jan"
+msgstr "一月"
 
 msgid "feb"
-msgstr "feb"
+msgstr "二月"
 
 msgid "mar"
-msgstr "mar"
+msgstr "三月"
 
 msgid "apr"
-msgstr "apr"
+msgstr "四月"
 
 msgid "may"
-msgstr "maj"
+msgstr "五月"
 
 msgid "jun"
-msgstr "jun"
+msgstr "六月"
 
 msgid "jul"
-msgstr "jul"
+msgstr "七月"
 
 msgid "aug"
-msgstr "aug"
+msgstr "八月"
 
 msgid "sep"
-msgstr "sep"
+msgstr "九月"
 
 msgid "oct"
-msgstr "okt"
+msgstr "十月"
 
 msgid "nov"
-msgstr "nov"
+msgstr "十一月"
 
 msgid "dec"
-msgstr "dec"
+msgstr "十二月"
 
 msgctxt "abbrev. month"
 msgid "Jan."
-msgstr "jan"
+msgstr "一月"
 
 msgctxt "abbrev. month"
 msgid "Feb."
-msgstr "feb"
+msgstr "二月"
 
 msgctxt "abbrev. month"
 msgid "March"
-msgstr "mars"
+msgstr "三月"
 
 msgctxt "abbrev. month"
 msgid "April"
-msgstr "april"
+msgstr "四月"
 
 msgctxt "abbrev. month"
 msgid "May"
-msgstr "maj"
+msgstr "五月"
 
 msgctxt "abbrev. month"
 msgid "June"
-msgstr "juni"
+msgstr "六月"
 
 msgctxt "abbrev. month"
 msgid "July"
-msgstr "juli"
+msgstr "七月"
 
 msgctxt "abbrev. month"
 msgid "Aug."
-msgstr "aug"
+msgstr "八月"
 
 msgctxt "abbrev. month"
 msgid "Sept."
-msgstr "sep"
+msgstr "九月"
 
 msgctxt "abbrev. month"
 msgid "Oct."
-msgstr "okt"
+msgstr "十月"
 
 msgctxt "abbrev. month"
 msgid "Nov."
-msgstr "nov"
+msgstr "十一月"
 
 msgctxt "abbrev. month"
 msgid "Dec."
-msgstr "dec"
+msgstr "十二月"
 
 msgctxt "alt. month"
 msgid "January"
-msgstr "januari"
+msgstr "一月"
 
 msgctxt "alt. month"
 msgid "February"
-msgstr "februari"
+msgstr "二月"
 
 msgctxt "alt. month"
 msgid "March"
-msgstr "mars"
+msgstr "三月"
 
 msgctxt "alt. month"
 msgid "April"
-msgstr "april"
+msgstr "四月"
 
 msgctxt "alt. month"
 msgid "May"
-msgstr "maj"
+msgstr "五月"
 
 msgctxt "alt. month"
 msgid "June"
-msgstr "juni"
+msgstr "六月"
 
 msgctxt "alt. month"
 msgid "July"
-msgstr "juli"
+msgstr "七月"
 
 msgctxt "alt. month"
 msgid "August"
-msgstr "augusti"
+msgstr "八月"
 
 msgctxt "alt. month"
 msgid "September"
-msgstr "september"
+msgstr "九月"
 
 msgctxt "alt. month"
 msgid "October"
-msgstr "oktober"
+msgstr "十月"
 
 msgctxt "alt. month"
 msgid "November"
-msgstr "november"
+msgstr "十一月"
 
 msgctxt "alt. month"
 msgid "December"
-msgstr "december"
+msgstr "十二月"
 
 msgid "This is not a valid IPv6 address."
-msgstr "Detta är inte en giltig IPv6 adress."
+msgstr "這是無效的 IPv6 位址。"
 
 #, python-format
 msgctxt "String to return when truncating text"
@@ -1201,7 +1126,7 @@ msgid "%(truncated_text)s…"
 msgstr "%(truncated_text)s…"
 
 msgid "or"
-msgstr "eller"
+msgstr "或"
 
 #. Translators: This string is used as a separator between list elements
 msgid ", "
@@ -1210,44 +1135,38 @@ msgstr ", "
 #, python-format
 msgid "%(num)d year"
 msgid_plural "%(num)d years"
-msgstr[0] "%(num)d år"
-msgstr[1] "%(num)d år"
+msgstr[0] "%(num)d 年"
 
 #, python-format
 msgid "%(num)d month"
 msgid_plural "%(num)d months"
-msgstr[0] "%(num)d månad"
-msgstr[1] "%(num)d månader"
+msgstr[0] "%(num)d 月"
 
 #, python-format
 msgid "%(num)d week"
 msgid_plural "%(num)d weeks"
-msgstr[0] "%(num)d vecka"
-msgstr[1] "%(num)d veckor"
+msgstr[0] "%(num)d 週"
 
 #, python-format
 msgid "%(num)d day"
 msgid_plural "%(num)d days"
-msgstr[0] "%(num)d dag"
-msgstr[1] "%(num)d dagar"
+msgstr[0] "%(num)d 日"
 
 #, python-format
 msgid "%(num)d hour"
 msgid_plural "%(num)d hours"
-msgstr[0] "%(num)d timme"
-msgstr[1] "%(num)d timmar"
+msgstr[0] "%(num)d 小時"
 
 #, python-format
 msgid "%(num)d minute"
 msgid_plural "%(num)d minutes"
-msgstr[0] "%(num)d minut"
-msgstr[1] "%(num)d minuter"
+msgstr[0] "%(num)d 分"
 
 msgid "Forbidden"
-msgstr "Otillåtet"
+msgstr "禁止"
 
 msgid "CSRF verification failed. Request aborted."
-msgstr "CSRF-verifikation misslyckades. Förfrågan avbröts."
+msgstr "CSRF 驗證失敗。已中止請求。"
 
 msgid ""
 "You are seeing this message because this HTTPS site requires a “Referer "
@@ -1255,18 +1174,16 @@ msgid ""
 "required for security reasons, to ensure that your browser is not being "
 "hijacked by third parties."
 msgstr ""
-"Du ser detta meddelande eftersom denna HTTPS-sida kräver att en “Referer "
-"header” skickas från din webbläsare, men ingen skickades. Denna header krävs "
-"av säkerhetsskäl, för att säkerställa att din webbläsare inte kapats."
+"您看到此消息是因為這個 HTTPS 網站要求您的網路瀏覽器發送一個“Referer header”，"
+"但並沒有被發送。出於安全原因，需要此標頭來確保您的瀏覽器沒有被第三方劫持。"
 
 msgid ""
 "If you have configured your browser to disable “Referer” headers, please re-"
 "enable them, at least for this site, or for HTTPS connections, or for “same-"
 "origin” requests."
 msgstr ""
-"Om 'Referer' headers är inaktiverade i din webbläsare, återaktivera dem, "
-"åtminstone för denna sida, eller för HTTPS-anslutningar eller för 'same-"
-"origin'-förfrågningar."
+"若您的瀏覽器設定為將「Referer」標頭關閉，請重新為這個網站、HTTPS 連線、或"
+"「same-origin」請求啟用它。"
 
 msgid ""
 "If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or "
@@ -1275,98 +1192,96 @@ msgid ""
 "If you’re concerned about privacy, use alternatives like <a "
 "rel=\"noreferrer\" …> for links to third-party sites."
 msgstr ""
-"Om du använder <meta name=\"referrer\" content=\"no-referrer\">-taggen eller "
-"har med ”Referrer-Policy: no-referrer”, ta bort dem. CSRF-skyddet kräver "
-"”Referer” för att kunna göra sin strikta kontroll. Om du oroar dig över din "
-"integritet, använd alternativ såsom <a rel=\"noreferrer\" ...> för länkar "
-"till tredjepart."
+"若您使用 <meta name=\"referrer\" content=\"no-referrer\"> 標籤或包含"
+"「Referrer-Policy: no-referrer」標頭，請將其移除。 CSRF 保護要求「Referer」標"
+"頭進行嚴格參照檢查。若你擔心隱私問題，可使用如 <a rel=\"noreferrer\" …> 來連"
+"結到第三方網站。"
 
 msgid ""
 "You are seeing this message because this site requires a CSRF cookie when "
 "submitting forms. This cookie is required for security reasons, to ensure "
 "that your browser is not being hijacked by third parties."
 msgstr ""
-"Du ser detta meddelande eftersom denna sida kräver en CSRF-cookie när "
-"formulär skickas. Denna cookie krävs av säkerhetsskäl, för att säkerställa "
-"att din webbläsare inte kapats."
+"你看到這個訊息，是因為這個網站要求在送出表單包含一個 CSRF cookie。這個 "
+"cookie 是用於安全用途，保護你的瀏覽器不被第三方挾持。"
 
 msgid ""
 "If you have configured your browser to disable cookies, please re-enable "
 "them, at least for this site, or for “same-origin” requests."
 msgstr ""
-"Om cookies är inaktiverade i din webbläsare, återaktivera dem, åtminstone "
-"för denna sida eller för “same-origin”-förfrågningar."
+"若你的瀏覽器設定為將 cookie 關閉，請重新為這個網站或「same-origin」請求啟用"
+"它。"
 
 msgid "More information is available with DEBUG=True."
-msgstr "Mer information är tillgänglig med DEBUG=True."
+msgstr "設定 DEBUG=True 以獲得更多資訊。"
 
 msgid "No year specified"
-msgstr "Inget år angivet"
+msgstr "不指定年份"
 
 msgid "Date out of range"
-msgstr "Datum är utanför intervallet"
+msgstr "日期超過範圍"
 
 msgid "No month specified"
-msgstr "Ingen månad angiven"
+msgstr "沒有指定月份"
 
 msgid "No day specified"
-msgstr "Ingen dag angiven"
+msgstr "沒有指定日期"
 
 msgid "No week specified"
-msgstr "Ingen vecka angiven"
+msgstr "沒有指定週數"
 
 #, python-format
 msgid "No %(verbose_name_plural)s available"
-msgstr "Inga %(verbose_name_plural)s är tillgängliga"
+msgstr "%(verbose_name_plural)s 無法使用"
 
 #, python-format
 msgid ""
-"Future %(verbose_name_plural)s not available because %(class_name)s."
-"allow_future is False."
+"Future %(verbose_name_plural)s not available because "
+"%(class_name)s.allow_future is False."
 msgstr ""
-"Framtida %(verbose_name_plural)s är inte tillgängliga eftersom "
-"%(class_name)s.allow_future är False."
+"未來的 %(verbose_name_plural)s 不可用，因為 %(class_name)s.allow_future 設置"
+"為 False."
 
 #, python-format
 msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
-msgstr "Ogiltig datumsträng “%(datestr)s” med givet format “%(format)s”"
+msgstr "日期字串 “%(datestr)s” 不符合 “%(format)s” 格式。"
 
 #, python-format
 msgid "No %(verbose_name)s found matching the query"
-msgstr "Hittade inga %(verbose_name)s  som matchar frågan"
+msgstr "無 %(verbose_name)s 符合本次搜尋"
 
 msgid "Page is not “last”, nor can it be converted to an int."
-msgstr "Sidan är inte 'last', och kan inte heller omvandlas till en int."
+msgstr "頁面不是最後一頁，也無法被轉換為整數。"
 
 #, python-format
 msgid "Invalid page (%(page_number)s): %(message)s"
-msgstr "Ogiltig sida (%(page_number)s): %(message)s"
+msgstr "無效的頁面 (%(page_number)s): %(message)s"
 
 #, python-format
 msgid "Empty list and “%(class_name)s.allow_empty” is False."
-msgstr "Tom lista och '%(class_name)s.allow_empty' är False."
+msgstr "列表是空的，並且 “%(class_name)s.allow_empty” 是 False 。"
 
 msgid "Directory indexes are not allowed here."
-msgstr "Kataloglistningar är inte tillåtna här."
+msgstr "這裡不允許目錄索引。"
 
 #, python-format
 msgid "“%(path)s” does not exist"
-msgstr "\"%(path)s\" finns inte"
+msgstr "“%(path)s” 不存在。"
 
 #, python-format
 msgid "Index of %(directory)s"
-msgstr "Innehåll i %(directory)s"
+msgstr "%(directory)s 的索引"
 
 msgid "The install worked successfully! Congratulations!"
-msgstr "Installationen lyckades! Grattis!"
+msgstr "安裝成功！恭喜！"
 
 #, python-format
 msgid ""
 "View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
 "target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
 msgstr ""
-"Visa <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
-"target=\"_blank\" rel=\"noopener\">release notes</a> för Django %(version)s"
+"查看 Django %(version)s 的 <a href=\"https://docs.djangoproject.com/en/"
+"%(version)s/releases/\" target=\"_blank\" rel=\"noopener\">發行版本說明</a> "
 
 #, python-format
 msgid ""
@@ -1375,25 +1290,24 @@ msgid ""
 "rel=\"noopener\">DEBUG=True</a> is in your settings file and you have not "
 "configured any URLs."
 msgstr ""
-"Du ser den här sidan eftersom <a href=\"https://docs.djangoproject.com/en/"
-"%(version)s/ref/settings/#debug\" target=\"_blank\" "
-"rel=\"noopener\">DEBUG=True</a> i din settings-fil och du har inte "
-"konfigurerat några URL:er."
+"你現在看到這個頁面，是因為在設定檔中設置了 <a href=\"https://"
+"docs.djangoproject.com/en/%(version)s/ref/settings/#debug\" "
+"target=\"_blank\" rel=\"noopener\">DEBUG = True</a>，且尚未配置任何網址。"
 
 msgid "Django Documentation"
-msgstr "Djangodokumentation"
+msgstr "Django 文件"
 
 msgid "Topics, references, &amp; how-to’s"
-msgstr "Ämnen, referenser och how-to’s"
+msgstr "主題、參考、教學"
 
 msgid "Tutorial: A Polling App"
-msgstr "Tutorial: En undersöknings-app"
+msgstr "教學：投票應用"
 
 msgid "Get started with Django"
-msgstr "Kom igång med Django"
+msgstr "初學 Django"
 
 msgid "Django Community"
-msgstr "Djangos gemenskap"
+msgstr "Django 社群"
 
 msgid "Connect, get help, or contribute"
-msgstr "Kontakta, begär hjälp eller bidra"
+msgstr "聯繫、獲得幫助、貢獻"
