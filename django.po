@@ -1,284 +1,289 @@
 # This file is distributed under the same license as the Django package.
 #
 # Translators:
-# Antoni Aloy <aaloy@apsl.net>, 2014-2015,2017,2021
-# Carles Barrobés <carles@barrobes.com>, 2011-2012,2014
-# duub qnnp, 2015
-# Emilio Carrion, 2022
-# GerardoGa <ggarciamaristany@gmail.com>, 2018
-# Gil Obradors Via <gil.obradors@gmail.com>, 2019
-# Gil Obradors Via <gil.obradors@gmail.com>, 2019
-# Isaac Torres, 2026
+# Ahmad Hosseini <ahmadly.com@gmail.com>, 2020
+# Ali Nikneshan <ali@nikneshan.com>, 2015,2020
+# ali salehi, 2023
+# Ali Vakilzade <ali.vakilzade@gmail.com>, 2015
+# Aly Ahmady <better.aly.ahmady@gmail.com>, 2022
+# Amir Ajorloo <amirajorloo@gmail.com>, 2020
+# Arash Fazeli <a.fazeli@gmail.com>, 2012
+# Farshad Asadpour, 2021
 # Jannis Leidel <jannis@leidel.info>, 2011
-# Manel Clos <manelclos@gmail.com>, 2020
-# Marc Compte <marc@compte.cat>, 2021
-# Roger Pons <rogerpons@gmail.com>, 2015
+# MJafar Mashhadi <raindigital2007@gmail.com>, 2018
+# Mohammad Hossein Mojtahedi <Mhm5000@gmail.com>, 2017,2019
+# Peyman Salehi <peymanslh@protonmail.com>, 2023
+# Pouya Abbassi, 2016
+# rahim agh <rahim.aghareb@gmail.com>, 2021
+# Reza Mohammadi <reza@teeleh.ir>, 2013-2014
+# Sajad Rahimi <rahimisajad@outlook.com>, 2021,2025
 msgid ""
 msgstr ""
 "Project-Id-Version: django\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-17 18:23-0300\n"
-"PO-Revision-Date: 2026-06-01 07:05+0000\n"
-"Last-Translator: Isaac Torres, 2026\n"
-"Language-Team: Catalan (http://app.transifex.com/django/django/language/"
-"ca/)\n"
+"POT-Creation-Date: 2025-03-19 11:30-0500\n"
+"PO-Revision-Date: 2025-09-17 07:05+0000\n"
+"Last-Translator: Sajad Rahimi <rahimisajad@outlook.com>, 2021,2025\n"
+"Language-Team: Persian (http://app.transifex.com/django/django/language/"
+"fa/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ca\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #, python-format
 msgid "Delete selected %(verbose_name_plural)s"
-msgstr "Eliminar els %(verbose_name_plural)s seleccionats"
+msgstr "حذف  %(verbose_name_plural)s های انتخاب شده"
 
 #, python-format
 msgid "Successfully deleted %(count)d %(items)s."
-msgstr "Eliminat/s %(count)d %(items)s satisfactòriament."
+msgstr "%(count)d تا %(items)s با موفقیت حذف شدند."
 
 #, python-format
 msgid "Cannot delete %(name)s"
-msgstr "No es pot esborrar %(name)s"
+msgstr "امکان حذف %(name)s نیست."
 
 msgid "Delete multiple objects"
-msgstr "Eliminar múltiples objectes"
+msgstr "حذف اشیاء متعدد"
 
 msgid "Administration"
-msgstr "Administració"
+msgstr "مدیریت"
 
 msgid "All"
-msgstr "Tots"
+msgstr "همه"
 
 msgid "Yes"
-msgstr "Sí"
+msgstr "بله"
 
 msgid "No"
-msgstr "No"
+msgstr "خیر"
 
 msgid "Unknown"
-msgstr "Desconegut"
+msgstr "ناشناخته"
 
 msgid "Any date"
-msgstr "Qualsevol data"
+msgstr "هر تاریخی"
 
 msgid "Today"
-msgstr "Avui"
+msgstr "امروز"
 
 msgid "Past 7 days"
-msgstr "Últims 7 dies"
+msgstr "۷ روز اخیر"
 
 msgid "This month"
-msgstr "Aquest mes"
+msgstr "این ماه"
 
 msgid "This year"
-msgstr "Aquest any"
+msgstr "امسال"
 
 msgid "No date"
-msgstr "Sense data"
+msgstr "بدون تاریخ"
 
 msgid "Has date"
-msgstr "Té data"
+msgstr "دارای تاریخ"
 
 msgid "Empty"
-msgstr "Buit"
+msgstr "خالی"
 
 msgid "Not empty"
-msgstr "No buit"
+msgstr "غیر خالی"
 
 #, python-format
 msgid ""
 "Please enter the correct %(username)s and password for a staff account. Note "
 "that both fields may be case-sensitive."
 msgstr ""
-"Si us plau, introduïu un %(username)s i contrasenya correctes per un compte "
-"de personal. Observeu que ambdós camps són sensibles a majúscules."
+"لطفا %(username)s و گذرواژه را برای یک حساب کارمند وارد کنید.\n"
+"توجه داشته باشید که ممکن است هر دو به کوچکی و بزرگی حروف حساس باشند."
 
 msgid "Action:"
-msgstr "Acció:"
+msgstr "اقدام:"
 
 #, python-format
 msgid "Add another %(verbose_name)s"
-msgstr "Afegir un/a altre/a %(verbose_name)s."
+msgstr "افزودن یک %(verbose_name)s دیگر"
 
 msgid "Remove"
-msgstr "Eliminar"
+msgstr "حذف"
 
 msgid "Addition"
-msgstr "Afegeix"
+msgstr "افزودن"
 
 msgid "Change"
-msgstr "Modificar"
+msgstr "تغییر"
 
 msgid "Deletion"
-msgstr "Supressió"
+msgstr "کاستن"
 
 msgid "action time"
-msgstr "moment de l'acció"
+msgstr "زمان اقدام"
 
 msgid "user"
-msgstr "usuari"
+msgstr "کاربر"
 
 msgid "content type"
-msgstr "tipus de contingut"
+msgstr "نوع محتوی"
 
 msgid "object id"
-msgstr "id de l'objecte"
+msgstr "شناسهٔ شیء"
 
 #. Translators: 'repr' means representation
 #. (https://docs.python.org/library/functions.html#repr)
 msgid "object repr"
-msgstr "'repr' de l'objecte"
+msgstr "صورت شیء"
 
 msgid "action flag"
-msgstr "indicador de l'acció"
+msgstr "نشانه عمل"
 
 msgid "change message"
-msgstr "missatge del canvi"
+msgstr "پیغام تغییر"
 
 msgid "log entry"
-msgstr "entrada del registre"
+msgstr "مورد اتفاقات"
 
 msgid "log entries"
-msgstr "entrades del registre"
+msgstr "موارد اتفاقات"
 
 #, python-format
 msgid "Added “%(object)s”."
-msgstr "Afegit \"1%(object)s\"."
+msgstr "\"%(object)s\" افروده شد."
 
 #, python-format
 msgid "Changed “%(object)s” — %(changes)s"
-msgstr "Modificat \"%(object)s\" - %(changes)s"
+msgstr "تغییر یافت \"%(object)s\" - %(changes)s"
 
 #, python-format
 msgid "Deleted “%(object)s.”"
-msgstr "Eliminat \"%(object)s.\""
+msgstr "\"%(object)s\" حدف شد."
 
 msgid "LogEntry Object"
-msgstr "Objecte entrada del registre"
+msgstr "شئ LogEntry"
 
 #, python-brace-format
 msgid "Added {name} “{object}”."
-msgstr "Afegit  {name} \"{object}\"."
+msgstr "{name} \"{object}\" اضافه شد."
 
 msgid "Added."
-msgstr "Afegit."
+msgstr "اضافه شد"
 
 msgid "and"
-msgstr "i"
+msgstr "و"
 
 #, python-brace-format
 msgid "Changed {fields} for {name} “{object}”."
-msgstr "Canviat {fields} per {name} \"{object}\"."
+msgstr "{fields} برای {name} \"{object}\" تغییر یافتند."
 
 #, python-brace-format
 msgid "Changed {fields}."
-msgstr "Canviats {fields}."
+msgstr "{fields} تغییر یافتند."
 
 #, python-brace-format
 msgid "Deleted {name} “{object}”."
-msgstr "Eliminat {name} \"{object}\"."
+msgstr "{name} \"{object}\" حذف شد."
 
 msgid "No fields changed."
-msgstr "Cap camp modificat."
+msgstr "فیلدی تغییر نیافته است."
 
 msgid "None"
-msgstr "cap"
+msgstr "هیچ"
 
 msgid "Hold down “Control”, or “Command” on a Mac, to select more than one."
 msgstr ""
-"Premeu la tecla \"Control\", o \"Command\" en un Mac, per seleccionar més "
-"d'un valor."
+"برای انتخاب بیش از یکی، کلید \"Control\"، یا \"Command\" روی Mac، را نگه "
+"دارید."
 
 msgid "Select this object for an action - {}"
-msgstr "Selecciona aquest objecte per a una acció - {}"
+msgstr ""
 
 #, python-brace-format
 msgid "The {name} “{obj}” was added successfully."
-msgstr "El {name} \"{obj}\" fou afegit amb èxit."
+msgstr "{name} \"{obj}\" با موفقیت اضافه شد."
 
 msgid "You may edit it again below."
-msgstr "Podeu editar-lo de nou a sota."
+msgstr "می‌توانید مجدداً ویرایش کنید."
 
 #, python-brace-format
 msgid ""
 "The {name} “{obj}” was added successfully. You may add another {name} below."
 msgstr ""
-"El {name} \"{obj}\" s'ha afegit amb èxit. Podeu afegir un altre {name} a "
-"sota."
+"{name} \"{obj}\" با موفقیت اضافه شد. شما میتوانید {name} دیگری در قسمت پایین "
+"اضافه کنید."
 
 #, python-brace-format
 msgid ""
 "The {name} “{obj}” was changed successfully. You may edit it again below."
 msgstr ""
-"El {name} \"{obj}\" fou canviat amb èxit. Podeu editar-lo de nou a sota."
+"{name} \"{obj}\" با موفقیت تغییر یافت. شما میتوانید دوباره آنرا در قسمت "
+"پایین ویرایش کنید."
 
 #, python-brace-format
 msgid ""
 "The {name} “{obj}” was changed successfully. You may add another {name} "
 "below."
 msgstr ""
-"El {name} \"{obj}\" fou canviat amb èxit. Podeu afegir un altre {name} a "
-"sota."
+"{name} \"{obj}\" با موفقیت تغییر یافت. شما میتوانید {name} دیگری در قسمت "
+"پایین اضافه کنید."
 
 #, python-brace-format
 msgid "The {name} “{obj}” was changed successfully."
-msgstr "El {name} \"{obj}\" fou canviat amb èxit."
+msgstr "{name} \"{obj}\" با موفقیت تغییر یافت."
 
 msgid ""
 "Items must be selected in order to perform actions on them. No items have "
 "been changed."
 msgstr ""
-"Heu de seleccionar els elements per poder realitzar-hi accions. No heu "
-"seleccionat cap element."
+"آیتم ها باید به منظور انجام عملیات بر روی آنها انتخاب شوند. هیچ آیتمی با "
+"تغییر نیافته است."
 
 msgid "No action selected."
-msgstr "No heu seleccionat cap acció."
+msgstr "فعالیتی انتخاب نشده"
 
 #, python-format
 msgid "The %(name)s “%(obj)s” was deleted successfully."
-msgstr "El/la %(name)s \"%(obj)s\" s'ha eliminat amb èxit."
+msgstr "%(name)s·\"%(obj)s\" با موفقیت حذف شد."
 
 #, python-format
 msgid "%(name)s with ID “%(key)s” doesn’t exist. Perhaps it was deleted?"
-msgstr "%(name)s amb ID \"%(key)s\" no existeix. Potser va ser eliminat?"
+msgstr "%(name)s با کلید «%(key)s» وجود ندارد. ممکن است حذف شده باشد."
 
 #, python-format
 msgid "Add %s"
-msgstr "Afegir %s"
+msgstr "اضافه کردن %s"
 
 #, python-format
 msgid "Change %s"
-msgstr "Modificar %s"
+msgstr "تغییر %s"
 
 #, python-format
 msgid "View %s"
-msgstr "Visualitza %s"
+msgstr "مشاهده %s"
 
 msgid "Database error"
-msgstr "Error de base de dades"
+msgstr "خطا در بانک اطلاعاتی"
 
 #, python-format
 msgid "%(count)s %(name)s was changed successfully."
 msgid_plural "%(count)s %(name)s were changed successfully."
-msgstr[0] "%(count)s %(name)s s'ha modificat amb èxit."
-msgstr[1] "%(count)s %(name)s s'han modificat amb èxit."
+msgstr[0] "%(count)s %(name)s با موفقیت تغییر کرد."
+msgstr[1] "%(count)s %(name)s با موفقیت تغییر کرد."
 
 #, python-format
 msgid "%(total_count)s selected"
 msgid_plural "All %(total_count)s selected"
-msgstr[0] "%(total_count)s seleccionat(s)"
-msgstr[1] "Tots %(total_count)s seleccionat(s)"
+msgstr[0] "همه موارد %(total_count)s انتخاب شده"
+msgstr[1] "همه موارد %(total_count)s انتخاب شده"
 
 #, python-format
 msgid "0 of %(cnt)s selected"
-msgstr "0 de %(cnt)s seleccionats"
+msgstr "0 از %(cnt)s انتخاب شده‌اند"
 
 msgid "Delete"
-msgstr "Eliminar"
+msgstr "حذف"
 
 #, python-format
 msgid "Change history: %s"
-msgstr "Modificar històric: %s"
+msgstr "تاریخچهٔ تغییر: %s"
 
 #. Translators: Model verbose name and instance
 #. representation, suitable to be an item in a
@@ -292,216 +297,212 @@ msgid ""
 "Deleting %(class_name)s %(instance)s would require deleting the following "
 "protected related objects: %(related_objects)s"
 msgstr ""
-"Esborrar %(class_name)s %(instance)s requeriria esborrar els següents "
-"objectes relacionats protegits: %(related_objects)s"
+"برای حذف %(class_name)s %(instance)s لازم است اشیای حفاظت شدهٔ زیر هم حذف "
+"شوند: %(related_objects)s"
 
 msgid "Django site admin"
-msgstr "Lloc administratiu de Django"
+msgstr "مدیریت وب‌گاه Django"
 
 msgid "Django administration"
-msgstr "Administració de Django"
+msgstr "مدیریت Django"
 
 msgid "Site administration"
-msgstr "Administració del lloc"
+msgstr "مدیریت وب‌گاه"
 
 msgid "Log in"
-msgstr "Iniciar sessió"
+msgstr "ورود"
 
 #, python-format
 msgid "%(app)s administration"
-msgstr "Administració de %(app)s"
+msgstr "مدیریت ‎%(app)s‎"
 
 msgid "Page not found"
-msgstr "No s'ha pogut trobar la pàgina"
+msgstr "صفحه یافت نشد"
 
 msgid "We’re sorry, but the requested page could not be found."
-msgstr "Ho sentim, però no s'ha pogut trobar la pàgina sol·licitada"
+msgstr "شرمنده، صفحه مورد تقاضا یافت نشد."
 
 msgid "Home"
-msgstr "Inici"
+msgstr "شروع"
 
 msgid "Server error"
-msgstr "Error del servidor"
+msgstr "خطای سرور"
 
 msgid "Server error (500)"
-msgstr "Error del servidor (500)"
+msgstr "خطای سرور (500)"
 
 msgid "Server Error <em>(500)</em>"
-msgstr "Error del servidor <em>(500)</em>"
+msgstr "خطای سرور <em>(500)</em>"
 
 msgid ""
 "There’s been an error. It’s been reported to the site administrators via "
 "email and should be fixed shortly. Thanks for your patience."
 msgstr ""
-"S'ha produït un error. Se n'ha informat els administradors del lloc per "
-"correu electrònic, i hauria d'arreglar-se en breu. Gràcies per la vostra "
-"paciència."
+"مشکلی پیش آمده. این مشکل از طریق ایمیل به مدیران وب‌گاه اطلاع داده شد و به "
+"زودی اصلاح می‌گردد. از صبر شما متشکریم."
 
-msgid "Run"
-msgstr "Executar"
+msgid "Run the selected action"
+msgstr "اجرای حرکت انتخاب شده"
+
+msgid "Go"
+msgstr "برو"
 
 msgid "Click here to select the objects across all pages"
-msgstr "Feu clic aquí per seleccionar els objectes a totes les pàgines"
+msgstr "برای انتخاب موجودیت‌ها در تمام صفحات اینجا را کلیک کنید"
 
 #, python-format
 msgid "Select all %(total_count)s %(module_name)s"
-msgstr "Seleccioneu tots %(total_count)s %(module_name)s"
+msgstr "انتخاب تمامی %(total_count)s %(module_name)s"
 
 msgid "Clear selection"
-msgstr "Netejar la selecció"
+msgstr "لغو انتخاب‌ها"
 
 msgid "Breadcrumbs"
-msgstr "Rutes de navegació"
+msgstr ""
 
 #, python-format
 msgid "Models in the %(name)s application"
-msgstr "Models en l'aplicació %(name)s"
+msgstr "مدلها در برنامه %(name)s "
 
 msgid "Model name"
-msgstr "Nom del model"
+msgstr ""
 
 msgid "Add link"
-msgstr "Afegir enllaç"
+msgstr "اضافه‌کردن پیوند"
 
 msgid "Change or view list link"
-msgstr "Canviar o visualitzar enllaç de la llista"
+msgstr "تغییر یا مشاهده لیست پیوند"
 
 msgid "Add"
-msgstr "Afegir"
+msgstr "اضافه کردن"
 
 msgid "View"
-msgstr "Visualitza"
+msgstr "مشاهده"
 
 msgid "You don’t have permission to view or edit anything."
-msgstr "No teniu permisos per veure o editar"
+msgstr "شما اجازهٔ مشاهده یا ویرایش چیزی را ندارید."
 
 msgid "After you’ve created a user, you’ll be able to edit more user options."
-msgstr "Després de crear un usuari, podreu editar més opcions de l'usuari."
+msgstr "پس از ساخت یک کاربر، امکان ثبت یا تغییر گزینه‌های بیشتری را دارید."
 
 msgid "Error:"
-msgstr "Error:"
+msgstr "خطا:"
 
 msgid "Change password"
-msgstr "Canviar contrasenya"
+msgstr "تغییر گذرواژه"
 
 msgid "Set password"
-msgstr "Establir contrasenya"
+msgstr "تنظیم رمز عبور جدید"
 
 msgid "Please correct the error below."
 msgid_plural "Please correct the errors below."
-msgstr[0] "Si us plau, corregiu l'error de sota."
-msgstr[1] "Si us plau, corregiu els errors de sota."
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "Enter a new password for the user <strong>%(username)s</strong>."
-msgstr "Introduïu una contrasenya per l'usuari <strong>%(username)s</strong>"
+msgstr "برای کابر <strong>%(username)s</strong> یک گذرنامهٔ جدید وارد کنید."
 
 msgid ""
 "This action will <strong>enable</strong> password-based authentication for "
 "this user."
 msgstr ""
-"Aquesta acció <strong>habilitarà</strong> l'autenticació basada en "
-"contrasenya per a aquest usuari."
 
 msgid "Disable password-based authentication"
-msgstr "Deshabilitar l'autenticació basada en contrasenya"
+msgstr "غیرفعال کردن احراز هویت مبتنی بر گذرواژه"
 
 msgid "Enable password-based authentication"
-msgstr "Habilitar l'autenticació basada en contrasenya"
+msgstr "فعال کردن احراز هویت مبتنی بر گذرواژه"
 
 msgid "Skip to main content"
-msgstr "Saltar al contingut principal"
+msgstr "انتقال به محتوای اصلی"
 
 msgid "Welcome,"
-msgstr "Benvingut/da,"
+msgstr "خوش آمدید،"
 
 msgid "View site"
-msgstr "Veure lloc"
+msgstr "نمایش وبگاه"
 
 msgid "Documentation"
-msgstr "Documentació"
+msgstr "مستندات"
 
 msgid "Log out"
-msgstr "Finalitzar sessió"
+msgstr "خروج"
 
 #, python-format
 msgid "Add %(name)s"
-msgstr "Afegir %(name)s"
+msgstr "اضافه‌کردن %(name)s"
 
 msgid "History"
-msgstr "Històric"
+msgstr "تاریخچه"
 
 msgid "View on site"
-msgstr "Veure al lloc"
+msgstr "مشاهده در وب‌گاه"
 
 msgid "Filter"
-msgstr "Filtre"
+msgstr "فیلتر"
 
 msgid "Hide counts"
-msgstr "Ocultar reompte"
+msgstr "مخفی‌کردن تعداد"
 
 msgid "Show counts"
-msgstr "Mostrar recompte"
+msgstr "نمایش تعداد"
 
 msgid "Clear all filters"
-msgstr "Netejar tots els filtres"
-
-msgid "Save"
-msgstr "Desar"
+msgstr "پاک کردن همه فیلترها"
 
 msgid "Remove from sorting"
-msgstr "Treure de la ordenació"
+msgstr "حذف از مرتب سازی"
 
 #, python-format
 msgid "Sorting priority: %(priority_number)s"
-msgstr "Prioritat d'ordenació: %(priority_number)s"
+msgstr "اولویت مرتب‌سازی: %(priority_number)s"
 
 msgid "Toggle sorting"
-msgstr "Commutar ordenació"
+msgstr "تعویض مرتب سازی"
 
 msgid "Toggle theme (current theme: auto)"
-msgstr "Canviar tema (tema actual: automàtic)"
+msgstr "تغییر رنگ پوسته (حالت کنونی: خودکار)"
 
 msgid "Toggle theme (current theme: light)"
-msgstr "Canviar tema (tema actual: clar)"
+msgstr "تغییر رنگ پوسته (حالت کنونی: روشن)"
 
 msgid "Toggle theme (current theme: dark)"
-msgstr "Canviar tema (tema actual: fosc)"
+msgstr "تغییر رنگ پوسته (حالت کنونی: تیره)"
 
 #, python-format
 msgid ""
-"Deleting the %(object_name)s “%(escaped_object)s” would result in deleting "
+"Deleting the %(object_name)s '%(escaped_object)s' would result in deleting "
 "related objects, but your account doesn't have permission to delete the "
 "following types of objects:"
 msgstr ""
-"Eliminar %(object_name)s \"%(escaped_object)s\" resultarà en l'eliminació "
-"dels objectes relacionats, però el vostre compte no té permisos per eliminar "
-"els següents tipus d'objectes:"
+"حذف %(object_name)s·'%(escaped_object)s' می تواند باعث حذف اشیاء مرتبط شود. "
+"اما حساب شما دسترسی لازم برای حذف اشیای از انواع زیر را ندارد:"
 
 #, python-format
 msgid ""
-"Deleting the %(object_name)s “%(escaped_object)s” would require deleting the "
+"Deleting the %(object_name)s '%(escaped_object)s' would require deleting the "
 "following protected related objects:"
 msgstr ""
-"Eliminar %(object_name)s \"%(escaped_object)s\" requeriria eliminar els "
-"següents objectes protegits relacionats:"
+"حذف %(object_name)s '%(escaped_object)s' نیاز به حذف موجودیت‌های مرتبط محافظت "
+"شده ذیل دارد:"
 
 #, python-format
 msgid ""
-"Are you sure you want to delete the %(object_name)s “%(escaped_object)s”? "
+"Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? "
 "All of the following related items will be deleted:"
 msgstr ""
-"Esteu segurs de voler esborrar els/les %(object_name)s "
-"\"%(escaped_object)s\"? S'esborraran els següents elements relacionats:"
+"آیا مطمئنید که می‌خواهید %(object_name)s·\"%(escaped_object)s\" را حذف کنید؟ "
+"کلیهٔ اشیای مرتبط زیر حذف خواهند شد:"
 
 msgid "Objects"
-msgstr "Objectes"
+msgstr "اشیاء"
 
 msgid "Yes, I’m sure"
-msgstr "Sí, n'estic segur"
+msgstr "بله، مطمئن هستم."
 
 msgid "No, take me back"
-msgstr "No, torna endarrere"
+msgstr "نه، من را برگردان"
 
 #, python-format
 msgid ""
@@ -509,302 +510,291 @@ msgid ""
 "objects, but your account doesn't have permission to delete the following "
 "types of objects:"
 msgstr ""
-"Esborrar els %(objects_name)s seleccionats faria que s'esborréssin objectes "
-"relacionats, però el vostre compte no té permisos per esborrar els següents "
-"tipus d'objectes:"
+"حذف %(objects_name)s انتخاب شده منجر به حذف موجودیت‌های مرتبط خواهد شد، ولی "
+"شناسه شما اجازه حذف اینگونه از موجودیت‌های ذیل را ندارد:"
 
 #, python-format
 msgid ""
 "Deleting the selected %(objects_name)s would require deleting the following "
 "protected related objects:"
 msgstr ""
-"Esborrar els %(objects_name)s seleccionats requeriria esborrar els següents "
-"objectes relacionats protegits:"
+"حذف %(objects_name)s انتخاب شده نیاز به حذف موجودیت‌های مرتبط محافظت شده ذیل "
+"دارد:"
 
 #, python-format
 msgid ""
 "Are you sure you want to delete the selected %(objects_name)s? All of the "
 "following objects and their related items will be deleted:"
 msgstr ""
-"N'esteu segur de voler esborrar els %(objects_name)s seleccionats? "
-"S'esborraran tots els objects següents i els seus elements relacionats:"
+"آیا در خصوص حذف %(objects_name)s انتخاب شده اطمینان دارید؟ تمام موجودیت‌های "
+"ذیل به همراه موارد مرتبط با آنها حذف خواهند شد:"
 
 msgid "Delete?"
-msgstr "Eliminar?"
+msgstr "حذف؟"
 
 #, python-format
 msgid " By %(filter_title)s "
-msgstr "Per %(filter_title)s "
+msgstr "براساس %(filter_title)s "
 
 msgid "Summary"
-msgstr "Resum"
+msgstr "خلاصه"
 
 msgid "Recent actions"
-msgstr "Accions recents"
+msgstr "فعالیتهای اخیر"
 
 msgid "My actions"
-msgstr "Les meves accions"
+msgstr "فعالیتهای من"
 
 msgid "None available"
-msgstr "Cap disponible"
+msgstr "چیزی در دسترس نیست"
 
 msgid "Added:"
-msgstr "Afegit:"
+msgstr "اضافه شده:"
 
 msgid "Changed:"
-msgstr "Canviat:"
+msgstr "ویرایش شده:"
 
 msgid "Deleted:"
-msgstr "Eliminat:"
+msgstr "حذف شده:"
 
 msgid "Unknown content"
-msgstr "Contingut desconegut"
+msgstr "محتوا ناشناخته"
 
 msgid ""
 "Something’s wrong with your database installation. Make sure the appropriate "
 "database tables have been created, and make sure the database is readable by "
 "the appropriate user."
 msgstr ""
-"Hi ha algun problema a la instal·lació de la vostra base de dades. Assegureu-"
-"vos que s'han creat les taules adients, i que la base de dades és llegible "
-"per l'usuari apropiat."
+"در نصب بانک اطلاعاتی شما مشکلی وجود دارد. مطمئن شوید که جداول مربوطه به "
+"درستی ایجاد شده‌اند و اطمینان حاصل کنید که بانک اطلاعاتی توسط کاربر مربوطه "
+"قابل خواندن می باشد."
 
 #, python-format
 msgid ""
 "You are authenticated as %(username)s, but are not authorized to access this "
 "page. Would you like to login to a different account?"
 msgstr ""
-"Esteu identificats com a %(username)s, però no esteu autoritzats a accedir a "
-"aquesta pàgina. Voleu identificar-vos amb un compte d'usuari diferent?"
+"شما به عنوان %(username)sوارد شده اید. ولی اجازه مشاهده صفحه فوق را نداریدو "
+"آیا مایلید با کاربر دیگری وارد شوید؟"
 
 msgid "Forgotten your login credentials?"
-msgstr "Heu oblidat les vostres credencials d'accés?"
+msgstr "گذرواژه یا نام کاربری خود را فراموش کرده‌اید؟"
 
 msgid "Toggle navigation"
-msgstr "Canviar mode de navegació"
+msgstr "تعویض جهت یابی"
 
 msgid "Sidebar"
-msgstr "Barra lateral"
+msgstr "ستون کناری"
 
 msgid "Start typing to filter…"
-msgstr "Comença a teclejar per filtrar ..."
+msgstr "آغار به کار نوشتن برای فیلترکردن ..."
 
 msgid "Filter navigation items"
-msgstr "Filtrar els items de navegació"
+msgstr "فیلتر کردن آیتم های مسیریابی"
 
 msgid "Date/time"
-msgstr "Data/hora"
+msgstr "تاریخ/ساعت"
 
 msgid "User"
-msgstr "Usuari"
+msgstr "کاربر"
 
 msgid "Action"
-msgstr "Acció"
-
-#, python-format
-msgid "Pagination %(name)s entries"
-msgstr "Paginació %(name)s entrades"
+msgstr "عمل"
 
 msgid "entry"
 msgid_plural "entries"
-msgstr[0] "entrada"
-msgstr[1] "entrades"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid ""
 "This object doesn’t have a change history. It probably wasn’t added via this "
 "admin site."
 msgstr ""
-"Aquest objecte no té historial de canvis. Probablement no es va afegir "
-"utilitzant aquest lloc administratiu."
-
-#, python-format
-msgid "Pagination %(name)s"
-msgstr "Paginació %(name)s"
+"این شیء هنوز تاریخچه تغییرات ندارد. ممکن است توسط این وب‌گاه مدیر ساخته نشده "
+"باشد."
 
 msgid "Show all"
-msgstr "Mostrar tots"
+msgstr "نمایش همه"
+
+msgid "Save"
+msgstr "ذخیره"
 
 msgid "Popup closing…"
-msgstr "Tancant finestra emergent..."
-
-#, python-format
-msgid "Search %(name)s"
-msgstr "Cerca %(name)s"
+msgstr "در حال بستن پنجره..."
 
 msgid "Search"
-msgstr "Cerca"
+msgstr "جستجو"
 
 #, python-format
 msgid "%(counter)s result"
 msgid_plural "%(counter)s results"
-msgstr[0] "%(counter)s resultat"
-msgstr[1] "%(counter)s resultats"
+msgstr[0] "%(counter)s نتیجه"
+msgstr[1] "%(counter)s نتیجه"
 
 #, python-format
 msgid "%(full_result_count)s total"
-msgstr "%(full_result_count)s en total"
+msgstr "در مجموع %(full_result_count)s تا"
 
 msgid "Save as new"
-msgstr "Desar com a nou"
+msgstr "ذخیره به عنوان جدید"
 
 msgid "Save and add another"
-msgstr "Desar i afegir-ne un de nou"
+msgstr "ذخیره و ایجاد یکی دیگر"
 
 msgid "Save and continue editing"
-msgstr "Desar i continuar editant"
+msgstr "ذخیره و ادامهٔ ویرایش"
 
 msgid "Save and view"
-msgstr "Desa i visualitza"
+msgstr "ذخیره و نمایش"
 
 msgid "Close"
-msgstr "Tanca"
+msgstr "بستن"
 
 #, python-format
 msgid "Change selected %(model)s"
-msgstr "Canvieu el %(model)s seleccionat"
+msgstr "تغییر دادن %(model)s انتخاب شده"
 
 #, python-format
 msgid "Add another %(model)s"
-msgstr "Afegeix un altre %(model)s"
+msgstr "افزدون %(model)s دیگر"
 
 #, python-format
 msgid "Delete selected %(model)s"
-msgstr "Esborra el %(model)s seleccionat"
+msgstr "حذف کردن %(model)s انتخاب شده"
 
 #, python-format
 msgid "View selected %(model)s"
-msgstr "Vista seleccionada %(model)s"
+msgstr "نمایش %(model)sهای انتخاب شده"
 
 msgid "Thanks for spending some quality time with the web site today."
-msgstr "Gràcies per dedicar temps de qualitat avui a aquesta web."
+msgstr ""
+"از شما ممنون هستیم که زمان با ارزش خود را برای این تارنما امروز صرف کرده اید"
 
 msgid "Log in again"
-msgstr "Iniciar sessió de nou"
+msgstr "ورود دوباره"
 
 msgid "Password change"
-msgstr "Canvi de contrasenya"
+msgstr "تغییر گذرواژه"
 
 msgid "Your password was changed."
-msgstr "La seva contrasenya ha estat canviada."
+msgstr "گذرواژهٔ شما تغییر یافت."
 
 msgid ""
 "Please enter your old password, for security’s sake, and then enter your new "
 "password twice so we can verify you typed it in correctly."
 msgstr ""
-"Si us plau, introduïu la vostra contrasenya antiga, per seguretat, i tot "
-"seguit introduïu la vostra contrasenya nova dues vegades per verificar que "
-"l'heu escrita correctament."
+"برای امنیت بیشتر٬ لطفا گذرواژه قدیمی خود را وارد کنید٬ سپس گذرواژه جدیدتان "
+"را دوبار وارد کنید تا ما بتوانیم چک کنیم که به درستی تایپ کرده‌اید. "
 
 msgid "Change my password"
-msgstr "Canviar la meva contrasenya:"
+msgstr "تغییر گذرواژهٔ من"
 
 msgid "Password reset"
-msgstr "Restablir contrasenya"
+msgstr "ایجاد گذرواژهٔ جدید"
 
 msgid "Your password has been set.  You may go ahead and log in now."
-msgstr ""
-"S'ha canviat la vostra contrasenya. Ara podeu continuar i iniciar sessió."
+msgstr "گذرواژهٔ جدیدتان تنظیم شد. اکنون می‌توانید وارد وب‌گاه شوید."
 
 msgid "Password reset confirmation"
-msgstr "Confirmació de restabliment de contrasenya"
+msgstr "تأیید گذرواژهٔ جدید"
 
 msgid ""
 "Please enter your new password twice so we can verify you typed it in "
 "correctly."
 msgstr ""
-"Si us plau, introduïu la vostra nova contrasenya dues vegades, per verificar "
-"que l'heu escrita correctament."
+"گذرواژهٔ جدیدتان را دوبار وارد کنید تا ما بتوانیم چک کنیم که به درستی تایپ "
+"کرده‌اید."
 
 msgid "New password:"
-msgstr "Contrasenya nova:"
+msgstr "گذرواژهٔ جدید:"
 
 msgid "Confirm password:"
-msgstr "Confirmar contrasenya:"
+msgstr "تکرار گذرواژه:"
 
 msgid ""
 "The password reset link was invalid, possibly because it has already been "
 "used.  Please request a new password reset."
 msgstr ""
-"L'enllaç de restabliment de contrasenya era invàlid, potser perquè ja s'ha "
-"utilitzat. Si us plau, sol·liciteu un nou reestabliment de contrasenya."
+"پیوند ایجاد گذرواژهٔ جدید نامعتبر بود، احتمالاً به این علت که قبلاً از آن "
+"استفاده شده است. لطفاً برای یک گذرواژهٔ جدید درخواست دهید."
 
 msgid ""
 "We’ve emailed you instructions for setting your password, if an account "
 "exists with the email you entered. You should receive them shortly."
 msgstr ""
-"Li hem enviat instruccions per establir la seva contrasenya, donat que hi "
-"hagi un compte associat al correu introduït. L'hauríeu de rebre en breu."
+"دستورالعمل تنظیم گذرواژه را برایتان ایمیل کردیم. اگر با ایمیلی که وارد کردید "
+"اکانتی وجود داشته باشد باید به زودی این دستورالعمل‌ها  را دریافت کنید."
 
 msgid ""
 "If you don’t receive an email, please make sure you’ve entered the address "
 "you registered with, and check your spam folder."
 msgstr ""
-"Si no rebeu un correu, assegureu-vos que heu introduït l'adreça amb la que "
-"us vau registrar, i comproveu la vostra carpeta de \"spam\"."
+"اگر ایمیلی دریافت نمی‌کنید، لطفاً بررسی کنید که آدرسی که وارد کرده‌اید همان است "
+"که با آن ثبت نام کرده‌اید، و پوشهٔ اسپم خود را نیز چک کنید."
 
 #, python-format
 msgid ""
 "You're receiving this email because you requested a password reset for your "
 "user account at %(site_name)s."
 msgstr ""
-"Heu rebut aquest correu perquè vau sol·licitar restablir la contrasenya per "
-"al vostre compte d'usuari a %(site_name)s."
+"شما این ایمیل را بخاطر تقاضای تغییر رمز حساب در  %(site_name)s. دریافت کرده "
+"اید."
 
 msgid "Please go to the following page and choose a new password:"
-msgstr "Si us plau, aneu a la pàgina següent i escolliu una nova contrasenya:"
+msgstr "لطفاً به صفحهٔ زیر بروید و یک گذرواژهٔ جدید انتخاب کنید:"
 
 msgid "In case you’ve forgotten, you are:"
-msgstr "En cas que ho hagueu oblidat, sou:"
+msgstr ""
 
 msgid "Thanks for using our site!"
-msgstr "Gràcies per fer ús del nostre lloc!"
+msgstr "ممنون از استفادهٔ شما از وب‌گاه ما"
 
 #, python-format
 msgid "The %(site_name)s team"
-msgstr "L'equip de %(site_name)s"
+msgstr "گروه %(site_name)s"
 
 msgid ""
 "Forgotten your password? Enter your email address below, and we’ll email "
 "instructions for setting a new one."
 msgstr ""
-"Heu oblidat la vostra contrasenya? Introduïu la vostra adreça de correu "
-"electrònic a sota, i us enviarem instruccions per canviar-la."
+"گذرواژه خود را فراموش کرده اید؟ آدرس ایمیل خود را وارد کنید و ما مراحل تعیین "
+"کلمه عبور جدید را برای شما ایمیل می‌کنیم."
 
 msgid "Email address:"
-msgstr "Adreça de correu electrònic:"
+msgstr "آدرس ایمیل:"
 
 msgid "Reset my password"
-msgstr "Restablir la meva contrasenya"
+msgstr "ایجاد گذرواژهٔ جدید"
 
 msgid "Select all objects on this page for an action"
-msgstr "Seleccionar tots els objectes d'aquesta pàgina per realitzar una acció"
+msgstr "انتخاب تمام اشیاء داخل صفحه برای انجام یک اقدام"
 
 msgid "All dates"
-msgstr "Totes les dates"
+msgstr "همهٔ تاریخ‌ها"
 
 #, python-format
 msgid "Select %s"
-msgstr "Seleccioneu %s"
+msgstr "%s انتخاب کنید"
 
 #, python-format
 msgid "Select %s to change"
-msgstr "Seleccioneu %s per modificar"
+msgstr "%s را برای تغییر انتخاب کنید"
 
 #, python-format
 msgid "Select %s to view"
-msgstr "Selecciona %s per a veure"
+msgstr "%s را برای مشاهده انتخاب کنید"
 
 msgid "Date:"
-msgstr "Data:"
+msgstr "تاریخ:"
 
 msgid "Time:"
-msgstr "Hora:"
+msgstr "زمان:"
 
 msgid "Lookup"
-msgstr "Cercar"
+msgstr "جستجو"
 
 msgid "Currently:"
-msgstr "Actualment:"
+msgstr "در حال حاضر:"
 
 msgid "Change:"
-msgstr "Canviar:"
+msgstr "تغییر یافته:"
