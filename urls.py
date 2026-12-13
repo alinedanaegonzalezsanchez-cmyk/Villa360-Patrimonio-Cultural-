@@ -1,46 +1,50 @@
-from django.urls import path
-from . import views
+from django.contrib.admindocs import views
+from django.urls import path, re_path
 
 urlpatterns = [
-    # Inicio de sesión
-    path("", views.login, name="login"),
-
-    # Registro de usuarios
-    path("registro/", views.registro, name="registro"),
-
-    # Página principal
-    path("inicio/", views.inicio, name="inicio"),
-
-    # Cerrar sesión
-    path("cerrar-sesion/", views.cerrar_sesion, name="cerrar_sesion"),
-
-    # Tradiciones
-    path("tradiciones/", views.tradiciones, name="tradiciones"),
-
-    # Audios: sección integrada en tradiciones.html
-    path("audios/", views.tradiciones, name="audios"),
-
-    # Videos: sección integrada en tradiciones.html
-    path("videos/", views.tradiciones, name="videos"),
-
-    # Gastronomía
-    path("gastronomia/", views.gastronomia, name="gastronomia"),
-
-    # Textiles mazahuas
-    path("textiles/", views.textiles, name="textiles"),
-
-    # Artesanías mazahuas
-    path("artesanias/", views.artesanias, name="artesanias"),
-
-    # Artesanos de Villa de Allende
-    path("artesanos/", views.artesanos, name="artesanos"),
-
-    # Turismo
-    path("turismo/", views.turismo, name="turismo"),
-
-    # Opiniones y calificaciones
-    path("contacto/", views.contacto, name="contacto"),
-
-    # Ubicación de Villa de Allende
-    path("ubicacion/", views.ubicacion, name="ubicacion"),
+    path(
+        "",
+        views.BaseAdminDocsView.as_view(template_name="admin_doc/index.html"),
+        name="django-admindocs-docroot",
+    ),
+    path(
+        "bookmarklets/",
+        views.BookmarkletsView.as_view(),
+        name="django-admindocs-bookmarklets",
+    ),
+    path(
+        "tags/",
+        views.TemplateTagIndexView.as_view(),
+        name="django-admindocs-tags",
+    ),
+    path(
+        "filters/",
+        views.TemplateFilterIndexView.as_view(),
+        name="django-admindocs-filters",
+    ),
+    path(
+        "views/",
+        views.ViewIndexView.as_view(),
+        name="django-admindocs-views-index",
+    ),
+    path(
+        "views/<view>/",
+        views.ViewDetailView.as_view(),
+        name="django-admindocs-views-detail",
+    ),
+    path(
+        "models/",
+        views.ModelIndexView.as_view(),
+        name="django-admindocs-models-index",
+    ),
+    re_path(
+        r"^models/(?P<app_label>[^.]+)\.(?P<model_name>[^/]+)/$",
+        views.ModelDetailView.as_view(),
+        name="django-admindocs-models-detail",
+    ),
+    path(
+        "templates/<path:template>/",
+        views.TemplateDetailView.as_view(),
+        name="django-admindocs-templates",
+    ),
 ]
