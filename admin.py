@@ -1,482 +1,251 @@
-from django.contrib import admin
-from django.contrib.auth.models import User, Permission
-from django.contrib.auth.admin import UserAdmin
-
-from .models import (
-    PerfilUsuario,
-    Tradicion,
-    Audio,
-    Video,
-    Gastronomia,
-    Textil,
-    FondoPagina,
-    Artesania,
-    Turismo,
-    ImagenTurismo,
-    CargaInicial,
-    Artesano,
-    Opinion,
-    LogotipoSitio,
-    Administrador,
+from django.conf import settings
+from django.contrib import admin, messages
+from django.contrib.admin.options import IS_POPUP_VAR
+from django.contrib.admin.utils import unquote
+from django.contrib.auth import update_session_auth_hash
+from django.contrib.auth.forms import (
+    AdminPasswordChangeForm,
+    AdminUserCreationForm,
+    UserChangeForm,
 )
+from django.contrib.auth.models import Group, User
+from django.core.exceptions import PermissionDenied
+from django.db import router, transaction
+from django.http import Http404, HttpResponseRedirect
+from django.template.response import TemplateResponse
+from django.urls import path, reverse
+from django.utils.decorators import method_decorator
+from django.utils.html import escape
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
+from django.views.decorators.csrf import csrf_protect
+from django.views.decorators.debug import sensitive_post_parameters
+
+
+@admin.register(Group)
+class GroupAdmin(admin.ModelAdmin):
+    search_fields = ("name",)
+    ordering = ("name",)
+    filter_horizontal = ("permissions",)
+
+    def formfield_for_manytomany(self, db_field, request=None, **kwargs):
+        if db_field.name == "permissions":
+            qs = kwargs.get("queryset", db_field.remote_field.model.objects)
+            # Avoid a major performance hit resolving permission names which
+            # triggers a content_type load:
+            kwargs["queryset"] = qs.select_related("content_type")
+        return super().formfield_for_manytomany(db_field, request=request, **kwargs)
 
-
-admin.site.site_url = '/inicio/'
-admin.site.site_header = "Administración de Villa 360"
-admin.site.site_title = "Panel de administración"
-admin.site.index_title = "Gestión de contenidos"
-
-
-# ==========================================
-# PERFIL DE USUARIO
-# ==========================================
-
-@admin.register(PerfilUsuario)
-class PerfilUsuarioAdmin(admin.ModelAdmin):
-
-    list_display = ("usuario", "telefono")
-    search_fields = ("usuario__username", "telefono")
-
-
-# ==========================================
-# TRADICIONES
-# ==========================================
-
-@admin.register(Tradicion)
-class TradicionAdmin(admin.ModelAdmin):
-
-    list_display = ("nombre", "fecha")
-    search_fields = ("nombre", "descripcion")
-    list_filter = ("fecha",)
-
-
-# ==========================================
-# AUDIOS
-# ==========================================
-
-@admin.register(Audio)
-class AudioAdmin(admin.ModelAdmin):
-
-    list_display = ("nombre", "fecha_subida")
-    search_fields = ("nombre", "descripcion")
-    list_filter = ("fecha_subida",)
-
-
-# ==========================================
-# VIDEOS
-# ==========================================
-
-@admin.register(Video)
-class VideoAdmin(admin.ModelAdmin):
-
-    list_display = ("nombre", "fecha_subida")
-    search_fields = ("nombre", "descripcion")
-    list_filter = ("fecha_subida",)
-
-
-# ==========================================
-# GASTRONOMÍA
-# ==========================================
-
-@admin.register(Gastronomia)
-class GastronomiaAdmin(admin.ModelAdmin):
-
-    list_display = ("nombre", "categoria")
-    search_fields = ("nombre", "descripcion")
-    list_filter = ("categoria",)
-
-
-# ==========================================
-# TEXTILES
-# ==========================================
-
-@admin.register(Textil)
-class TextilAdmin(admin.ModelAdmin):
-
-    list_display = ("nombre",)
-    search_fields = ("nombre", "descripcion")
-
-
-# ==========================================
-# FONDOS DE PÁGINAS
-# ==========================================
-
-@admin.register(FondoPagina)
-class FondoPaginaAdmin(admin.ModelAdmin):
-
-    list_display = ("pagina", "descripcion")
-    list_filter = ("pagina",)
-    search_fields = ("descripcion",)
-
-
-# ==========================================
-# ARTESANÍAS
-# ==========================================
-
-@admin.register(Artesania)
-class ArtesaniaAdmin(admin.ModelAdmin):
-
-    list_display = ("nombre", "categoria")
-    list_filter = ("categoria",)
-    search_fields = ("nombre", "descripcion", "representa")
-    list_per_page = 20
-
-    fields = (
-        "nombre",
-        "categoria",
-        "descripcion",
-        "representa",
-        "imagen",
-        "imagen_estatica",
-    )
-
-
-# ==========================================
-# GALERÍA DE TURISMO
-# ==========================================
-
-class ImagenTurismoInline(admin.TabularInline):
-
-    model = ImagenTurismo
-    extra = 1
-    fields = ("imagen", "imagen_estatica", "orden")
-
-
-@admin.register(Turismo)
-class TurismoAdmin(admin.ModelAdmin):
-
-    list_display = ("nombre", "ubicacion", "orden")
-    search_fields = ("nombre", "descripcion", "ubicacion")
-    list_per_page = 20
-    inlines = [ImagenTurismoInline]
-
-    fields = (
-        "nombre",
-        "descripcion",
-        "ubicacion",
-        "mapa",
-        "imagen",
-        "imagen_estatica",
-        "orden",
-    )
-
-
-# ==========================================
-# CARGA INICIAL
-# ==========================================
-
-@admin.register(CargaInicial)
-class CargaInicialAdmin(admin.ModelAdmin):
-
-    list_display = ("seccion", "fecha")
-    list_filter = ("seccion",)
-    readonly_fields = ("fecha",)
-
-    def has_add_permission(self, request):
-        return False
-
-    def has_delete_permission(self, request, obj=None):
-        return False
-
-
-# ==========================================
-# ARTESANOS
-# ==========================================
-
-@admin.register(Artesano)
-class ArtesanoAdmin(admin.ModelAdmin):
-
-    list_display = (
-        "nombre",
-        "telefono",
-        "comunidad",
-        "producto",
-        "correo",
-    )
-
-    search_fields = (
-        "nombre",
-        "telefono",
-        "comunidad",
-        "correo",
-    )
-
-    list_filter = ("producto", "comunidad")
-    list_per_page = 20
-
-
-# ==========================================
-# OPINIONES Y CALIFICACIONES
-# ==========================================
-
-@admin.register(Opinion)
-class OpinionAdmin(admin.ModelAdmin):
-
-    list_display = (
-        "nombre",
-        "calificacion",
-        "correo",
-        "fecha",
-    )
-
-    search_fields = (
-        "nombre",
-        "correo",
-        "comentario",
-    )
-
-    list_filter = (
-        "calificacion",
-        "fecha",
-    )
-
-    readonly_fields = ("fecha",)
-    list_per_page = 20
-
-
-# ==========================================
-# LOGOTIPO PRINCIPAL DE VILLA 360
-# ==========================================
-
-@admin.register(LogotipoSitio)
-class LogotipoSitioAdmin(admin.ModelAdmin):
-
-    list_display = (
-        "nombre",
-        "activo",
-        "fecha_actualizacion",
-    )
-
-    list_filter = ("activo",)
-    search_fields = ("nombre",)
-    list_editable = ("activo",)
-
-    fields = (
-        "nombre",
-        "imagen",
-        "activo",
-        "fecha_actualizacion",
-    )
-
-    readonly_fields = ("fecha_actualizacion",)
-
-
-# ==========================================
-# SEPARAR USUARIOS Y ADMINISTRADORES
-# ==========================================
-
-# Quitar el registro original de User para personalizarlo.
-admin.site.unregister(User)
-
-
-# ==========================================
-# USUARIOS NORMALES
-# ==========================================
 
 @admin.register(User)
-class UsuarioNormalAdmin(UserAdmin):
-
-    list_display = (
-        "username",
-        "first_name",
-        "email",
-        "is_active",
-    )
-
-    search_fields = (
-        "username",
-        "first_name",
-        "email",
-    )
-
-    ordering = ("username",)
-
+class UserAdmin(admin.ModelAdmin):
+    add_form_template = "admin/auth/user/add_form.html"
+    change_user_password_template = None
     fieldsets = (
-        ("Cuenta", {
-            "fields": ("username", "password")
-        }),
-        ("Información personal", {
-            "fields": ("first_name", "last_name", "email")
-        }),
-        ("Estado", {
-            "fields": ("is_active",)
-        }),
-        ("Fechas", {
-            "fields": ("last_login", "date_joined")
-        }),
+        (None, {"fields": ("username", "password")}),
+        (_("Personal info"), {"fields": ("first_name", "last_name", "email")}),
+        (
+            _("Permissions"),
+            {
+                "fields": (
+                    "is_active",
+                    "is_staff",
+                    "is_superuser",
+                    "groups",
+                    "user_permissions",
+                ),
+            },
+        ),
+        (_("Important dates"), {"fields": ("last_login", "date_joined")}),
     )
-
     add_fieldsets = (
-        (None, {
-            "classes": ("wide",),
-            "fields": (
-                "username",
-                "password1",
-                "password2",
-            ),
-        }),
+        (
+            None,
+            {
+                "classes": ("wide",),
+                "fields": ("username", "usable_password", "password1", "password2"),
+            },
+        ),
     )
-
-    readonly_fields = ("last_login", "date_joined")
-
-    def get_queryset(self, request):
-        return super().get_queryset(request).filter(
-            is_staff=False,
-            is_superuser=False
-        )
-
-    def save_model(self, request, obj, form, change):
-        obj.is_staff = False
-        obj.is_superuser = False
-        super().save_model(request, obj, form, change)
-
-    def has_module_permission(self, request):
-        return request.user.is_staff
-
-    def has_view_permission(self, request, obj=None):
-        return request.user.is_staff
-
-    def has_add_permission(self, request):
-        return request.user.is_staff
-
-    def has_change_permission(self, request, obj=None):
-        return request.user.is_staff
-
-    def has_delete_permission(self, request, obj=None):
-        return request.user.is_staff
-
-
-# ==========================================
-# ADMINISTRADORES DE VILLA 360
-# ==========================================
-
-@admin.register(Administrador)
-class AdministradorAdmin(UserAdmin):
-
-    list_display = (
-        "username",
-        "first_name",
-        "email",
-        "is_active",
-    )
-
-    search_fields = (
-        "username",
-        "first_name",
-        "email",
-    )
-
+    form = UserChangeForm
+    add_form = AdminUserCreationForm
+    change_password_form = AdminPasswordChangeForm
+    list_display = ("username", "email", "first_name", "last_name", "is_staff")
+    list_filter = ("is_staff", "is_superuser", "is_active", "groups")
+    search_fields = ("username", "first_name", "last_name", "email")
     ordering = ("username",)
-
-    fieldsets = (
-        ("Cuenta", {
-            "fields": ("username", "password")
-        }),
-        ("Información personal", {
-            "fields": ("first_name", "last_name", "email")
-        }),
-        ("Estado", {
-            "fields": ("is_active",)
-        }),
-        ("Fechas", {
-            "fields": ("last_login", "date_joined")
-        }),
+    filter_horizontal = (
+        "groups",
+        "user_permissions",
     )
 
-    add_fieldsets = (
-        (None, {
-            "classes": ("wide",),
-            "fields": (
-                "username",
-                "password1",
-                "password2",
-            ),
-        }),
-    )
+    def get_fieldsets(self, request, obj=None):
+        if not obj:
+            return self.add_fieldsets
+        return super().get_fieldsets(request, obj)
 
-    readonly_fields = ("last_login", "date_joined")
+    def get_form(self, request, obj=None, **kwargs):
+        """
+        Use special form during user creation
+        """
+        defaults = {}
+        if obj is None:
+            defaults["form"] = self.add_form
+        defaults.update(kwargs)
+        return super().get_form(request, obj, **defaults)
 
-    def get_queryset(self, request):
-      return super().get_queryset(request).filter(
-        is_staff=True,
-        is_superuser=False
-    )
-
-    def save_model(self, request, obj, form, change):
-        obj.is_staff = True
-
-        super().save_model(request, obj, form, change)
-
-        # Asignar permisos para administrar los contenidos
-        # de la aplicación principal de Villa 360.
-        permisos = Permission.objects.filter(
-            content_type__app_label="principal"
-        )
-
-        obj.user_permissions.set(permisos)
-
-    def has_module_permission(self, request):
-      return request.user.is_superuser
-    
-    def has_view_permission(self, request, obj=None):
-       return request.user.is_superuser
-
-    def has_add_permission(self, request):
-        return request.user.is_superuser
-
-    def has_change_permission(self, request, obj=None):
-        return request.user.is_superuser
-
-    def has_delete_permission(self, request, obj=None):
-        return request.user.is_superuser
-
-# ==========================================
-# ORGANIZAR USUARIOS Y ADMINISTRADORES
-# DENTRO DE AUTENTICACIÓN Y AUTORIZACIÓN
-# ==========================================
-
-_get_app_list_original = admin.site.get_app_list
-
-
-def villa360_get_app_list(request, app_label=None):
-
-    aplicaciones = _get_app_list_original(request)
-
-    autenticacion = next(
-        (app for app in aplicaciones if app["app_label"] == "auth"),
-        None
-    )
-
-    principal = next(
-        (app for app in aplicaciones if app["app_label"] == "principal"),
-        None
-    )
-
-    if autenticacion and principal:
-
-        administradores = [
-            modelo for modelo in principal["models"]
-            if modelo["object_name"] == "Administrador"
-        ]
-
-        principal["models"] = [
-            modelo for modelo in principal["models"]
-            if modelo["object_name"] != "Administrador"
-        ]
-
-        autenticacion["models"].extend(administradores)
-
-        autenticacion["models"].sort(
-            key=lambda modelo: modelo["name"].lower()
-        )
-
-    if app_label is not None:
+    def get_urls(self):
         return [
-            app for app in aplicaciones
-            if app["app_label"] == app_label
+            path(
+                "<id>/password/",
+                self.admin_site.admin_view(self.user_change_password),
+                name="auth_user_password_change",
+            ),
+            *super().get_urls(),
         ]
 
-    return aplicaciones
+    def lookup_allowed(self, lookup, value, request):
+        # Don't allow lookups involving passwords.
+        return not lookup.startswith("password") and super().lookup_allowed(
+            lookup, value, request
+        )
 
+    @method_decorator([sensitive_post_parameters(), csrf_protect])
+    def add_view(self, request, form_url="", extra_context=None):
+        if request.method in ("GET", "HEAD", "OPTIONS", "TRACE"):
+            return self._add_view(request, form_url, extra_context)
 
-admin.site.get_app_list = villa360_get_app_list
+        with transaction.atomic(using=router.db_for_write(self.model)):
+            return self._add_view(request, form_url, extra_context)
+
+    def _add_view(self, request, form_url="", extra_context=None):
+        # It's an error for a user to have add permission but NOT change
+        # permission for users. If we allowed such users to add users, they
+        # could create superusers, which would mean they would essentially have
+        # the permission to change users. To avoid the problem entirely, we
+        # disallow users from adding users if they don't have change
+        # permission.
+        if not self.has_change_permission(request):
+            if self.has_add_permission(request) and settings.DEBUG:
+                # Raise Http404 in debug mode so that the user gets a helpful
+                # error message.
+                raise Http404(
+                    'Your user does not have the "Change user" permission. In '
+                    "order to add users, Django requires that your user "
+                    'account have both the "Add user" and "Change user" '
+                    "permissions set."
+                )
+            raise PermissionDenied
+        if extra_context is None:
+            extra_context = {}
+        username_field = self.opts.get_field(self.model.USERNAME_FIELD)
+        defaults = {
+            "auto_populated_fields": (),
+            "username_help_text": username_field.help_text,
+        }
+        extra_context.update(defaults)
+        return super().add_view(request, form_url, extra_context)
+
+    @method_decorator(sensitive_post_parameters())
+    def user_change_password(self, request, id, form_url=""):
+        user = self.get_object(request, unquote(id))
+        if not self.has_change_permission(request, user):
+            raise PermissionDenied
+        if user is None:
+            raise Http404(
+                _("%(name)s object with primary key %(key)r does not exist.")
+                % {
+                    "name": self.opts.verbose_name,
+                    "key": escape(id),
+                }
+            )
+        if request.method == "POST":
+            form = self.change_password_form(user, request.POST)
+            if form.is_valid():
+                # If disabling password-based authentication was requested
+                # (via the form field `usable_password`), the submit action
+                # must be "unset-password". This check is most relevant when
+                # the admin user has two submit buttons available (for example
+                # when Javascript is disabled).
+                valid_submission = (
+                    form.cleaned_data["set_usable_password"]
+                    or "unset-password" in request.POST
+                )
+                if not valid_submission:
+                    msg = gettext("Conflicting form data submitted. Please try again.")
+                    messages.error(request, msg)
+                    return HttpResponseRedirect(request.get_full_path())
+
+                user = form.save()
+                change_message = self.construct_change_message(request, form, None)
+                self.log_change(request, user, change_message)
+                if user.has_usable_password():
+                    msg = gettext("Password changed successfully.")
+                else:
+                    msg = gettext("Password-based authentication was disabled.")
+                messages.success(request, msg)
+                update_session_auth_hash(request, form.user)
+                return HttpResponseRedirect(
+                    reverse(
+                        "%s:%s_%s_change"
+                        % (
+                            self.admin_site.name,
+                            user._meta.app_label,
+                            user._meta.model_name,
+                        ),
+                        args=(user.pk,),
+                    )
+                )
+        else:
+            form = self.change_password_form(user)
+
+        fieldsets = [(None, {"fields": list(form.base_fields)})]
+        admin_form = admin.helpers.AdminForm(form, fieldsets, {})
+
+        if user.has_usable_password():
+            title = _("Change password: %s")
+        else:
+            title = _("Set password: %s")
+        context = {
+            "title": title % escape(user.get_username()),
+            "adminForm": admin_form,
+            "form_url": form_url,
+            "form": form,
+            "is_popup": (IS_POPUP_VAR in request.POST or IS_POPUP_VAR in request.GET),
+            "is_popup_var": IS_POPUP_VAR,
+            "add": True,
+            "change": False,
+            "has_delete_permission": False,
+            "has_change_permission": True,
+            "has_absolute_url": False,
+            "opts": self.opts,
+            "original": user,
+            "save_as": False,
+            "show_save": True,
+            **self.admin_site.each_context(request),
+        }
+
+        request.current_app = self.admin_site.name
+
+        return TemplateResponse(
+            request,
+            self.change_user_password_template
+            or "admin/auth/user/change_password.html",
+            context,
+        )
+
+    def response_add(self, request, obj, post_url_continue=None):
+        """
+        Determine the HttpResponse for the add_view stage. It mostly defers to
+        its superclass implementation but is customized because the User model
+        has a slightly different workflow.
+        """
+        # We should allow further modification of the user just added i.e. the
+        # 'Save' button should behave like the 'Save and continue editing'
+        # button except in two scenarios:
+        # * The user has pressed the 'Save and add another' button
+        # * We are adding a user in a popup
+        if "_addanother" not in request.POST and IS_POPUP_VAR not in request.POST:
+            request.POST = request.POST.copy()
+            request.POST["_continue"] = 1
+        return super().response_add(request, obj, post_url_continue)
