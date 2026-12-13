@@ -1,357 +1,199 @@
+import json
+
+from django.conf import settings
+from django.contrib.admin.utils import quote
+from django.contrib.contenttypes.models import ContentType
 from django.db import models
-from django.contrib.auth.models import User
+from django.urls import NoReverseMatch, reverse
+from django.utils import timezone
+from django.utils.text import get_text_list
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
+
+ADDITION = 1
+CHANGE = 2
+DELETION = 3
+
+ACTION_FLAG_CHOICES = [
+    (ADDITION, _("Addition")),
+    (CHANGE, _("Change")),
+    (DELETION, _("Deletion")),
+]
 
 
-class PerfilUsuario(models.Model):
-    usuario = models.OneToOneField(
-        User,
-        on_delete=models.CASCADE,
-        related_name='perfil'
+class LogEntryManager(models.Manager):
+    use_in_migrations = True
+
+    def log_actions(
+        self, user_id, queryset, action_flag, change_message="", *, single_object=False
+    ):
+        if isinstance(change_message, list):
+            change_message = json.dumps(change_message)
+
+        log_entry_list = [
+            self.model(
+                user_id=user_id,
+                content_type_id=ContentType.objects.get_for_model(
+                    obj, for_concrete_model=False
+                ).id,
+                object_id=obj.pk,
+                object_repr=str(obj)[:200],
+                action_flag=action_flag,
+                change_message=change_message,
+            )
+            for obj in queryset
+        ]
+
+        if len(log_entry_list) == 1:
+            instance = log_entry_list[0]
+            instance.save()
+            if single_object:
+                return instance
+            return [instance]
+
+        return self.model.objects.bulk_create(log_entry_list)
+
+
+class LogEntry(models.Model):
+    action_time = models.DateTimeField(
+        _("action time"),
+        default=timezone.now,
+        editable=False,
     )
-    telefono = models.CharField(
-        max_length=10,
-        verbose_name='Teléfono'
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        models.CASCADE,
+        verbose_name=_("user"),
     )
-
-    class Meta:
-        verbose_name = "Perfil de usuario"
-        verbose_name_plural = "Perfiles de usuario"
-
-    def __str__(self):
-        return self.usuario.username
-
-
-class Tradicion(models.Model):
-    nombre = models.CharField(max_length=150, verbose_name='Nombre de la tradición')
-    descripcion = models.TextField(verbose_name='Descripción')
-    fecha = models.CharField(max_length=100, blank=True, verbose_name='Fecha de celebración')
-    imagen = models.ImageField(upload_to='tradiciones/', blank=True, null=True, verbose_name='Fotografía')
-
-    class Meta:
-        verbose_name = "Tradición"
-        verbose_name_plural = "Tradiciones"
-
-    def __str__(self):
-        return self.nombre
-
-
-class Audio(models.Model):
-    nombre = models.CharField(max_length=150, verbose_name='Nombre del audio')
-    descripcion = models.TextField(blank=True, verbose_name='Descripción')
-    archivo = models.FileField(upload_to='audios/', blank=True, null=True, verbose_name='Archivo de audio')
-    url = models.URLField(blank=True, null=True, verbose_name='Enlace del audio')
-    fecha_subida = models.DateTimeField(auto_now_add=True, verbose_name='Fecha de subida')
-
-    class Meta:
-        verbose_name = "Audio"
-        verbose_name_plural = "Audios"
-
-    def __str__(self):
-        return self.nombre
-
-
-class Video(models.Model):
-    nombre = models.CharField(max_length=150, verbose_name='Nombre del video')
-    descripcion = models.TextField(blank=True, verbose_name='Descripción')
-    archivo = models.FileField(upload_to='videos/', blank=True, null=True, verbose_name='Archivo del video')
-    url = models.URLField(blank=True, null=True, verbose_name='Enlace del video')
-    fecha_subida = models.DateTimeField(auto_now_add=True, verbose_name='Fecha de subida')
-
-    class Meta:
-        verbose_name = "Video"
-        verbose_name_plural = "Videos"
-
-    def __str__(self):
-        return self.nombre
-
-
-class Gastronomia(models.Model):
-    CATEGORIAS = [
-        ('bebidas', 'Bebidas'),
-        ('postres', 'Postres'),
-        ('platillos', 'Platillos'),
-    ]
-
-    nombre = models.CharField(max_length=150, verbose_name='Nombre del alimento')
-    categoria = models.CharField(max_length=20, choices=CATEGORIAS, verbose_name='Categoría')
-    descripcion = models.TextField(verbose_name='Descripción')
-    imagen = models.ImageField(upload_to='gastronomia/', blank=True, null=True, verbose_name='Fotografía')
-
-    class Meta:
-        verbose_name = "Platillo de gastronomía"
-        verbose_name_plural = "Gastronomía"
-
-    def __str__(self):
-        return self.nombre
-
-
-class Textil(models.Model):
-    nombre = models.CharField(max_length=150, verbose_name='Nombre del textil')
-    descripcion = models.TextField(verbose_name='Descripción')
-    imagen = models.ImageField(upload_to='textiles/', blank=True, null=True, verbose_name='Fotografía')
-
-    class Meta:
-        verbose_name = "Textil"
-        verbose_name_plural = "Textiles"
-
-    def __str__(self):
-        return self.nombre
-
-
-class FondoPagina(models.Model):
-    PAGINAS = [
-        ('inicio', 'Inicio'),
-        ('tradiciones', 'Tradiciones'),
-        ('textiles', 'Textiles'),
-        ('gastronomia', 'Gastronomía'),
-        ('artesanias', 'Artesanías'),
-        ('turismo', 'Turismo'),
-        ('artesanos', 'Artesanos'),
-        ('ubicacion', 'Ubicación'),
-        ('contacto', 'Contacto'),
-    ]
-
-    pagina = models.CharField(max_length=30, choices=PAGINAS, unique=True, verbose_name='Página')
-    imagen = models.ImageField(upload_to='fondos/', verbose_name='Imagen de portada')
-    descripcion = models.CharField(max_length=200, blank=True, verbose_name='Descripción')
-
-    class Meta:
-        verbose_name = 'Fondo de página'
-        verbose_name_plural = 'Fondos de páginas'
-
-    def __str__(self):
-        return self.get_pagina_display()
-
-
-class Artesania(models.Model):
-    CATEGORIAS = [
-        ('ceramica', 'Cerámica'),
-        ('figuras', 'Figuras'),
-        ('accesorios', 'Accesorios'),
-        ('cesteria', 'Cestería'),
-    ]
-
-    nombre = models.CharField(max_length=150, verbose_name='Nombre de la artesanía')
-    categoria = models.CharField(max_length=20, choices=CATEGORIAS, verbose_name='Categoría')
-    descripcion = models.TextField(verbose_name='Descripción')
-    representa = models.TextField(blank=True, verbose_name='¿Qué representa?')
-    imagen = models.ImageField(upload_to='artesanias/', blank=True, null=True, verbose_name='Fotografía')
-    imagen_estatica = models.CharField(max_length=255, blank=True, verbose_name='Imagen original del sitio')
-
-    class Meta:
-        verbose_name = 'Artesanía'
-        verbose_name_plural = 'Artesanías'
-        ordering = ['categoria', 'nombre']
-
-    def __str__(self):
-        return self.nombre
-
-
-class Turismo(models.Model):
-    nombre = models.CharField(max_length=150, verbose_name='Nombre del lugar')
-    descripcion = models.TextField(verbose_name='Descripción')
-    ubicacion = models.CharField(max_length=255, verbose_name='Ubicación')
-    mapa = models.URLField(blank=True, verbose_name='Enlace de Google Maps')
-    imagen = models.ImageField(upload_to='turismo/', blank=True, null=True, verbose_name='Imagen principal')
-    imagen_estatica = models.CharField(max_length=255, blank=True, verbose_name='Imagen original del sitio')
-    orden = models.PositiveIntegerField(default=0, verbose_name='Orden de aparición')
-
-    class Meta:
-        verbose_name = 'Lugar turístico'
-        verbose_name_plural = 'Lugares turísticos'
-        ordering = ['orden', 'nombre']
-
-    def __str__(self):
-        return self.nombre
-
-
-class ImagenTurismo(models.Model):
-    turismo = models.ForeignKey(
-        Turismo,
-        on_delete=models.CASCADE,
-        related_name='imagenes_galeria',
-        verbose_name='Lugar turístico'
-    )
-    imagen = models.ImageField(upload_to='turismo/galerias/', blank=True, null=True, verbose_name='Fotografía')
-    imagen_estatica = models.CharField(max_length=255, blank=True, verbose_name='Imagen original del sitio')
-    orden = models.PositiveIntegerField(default=0, verbose_name='Orden de aparición')
-
-    class Meta:
-        verbose_name = 'Imagen de galería'
-        verbose_name_plural = 'Imágenes de galerías'
-        ordering = ['orden', 'id']
-
-    def __str__(self):
-        return f'{self.turismo.nombre} - Imagen {self.orden}'
-
-
-class CargaInicial(models.Model):
-    SECCIONES = [
-        ('tradiciones', 'Tradiciones'),
-        ('gastronomia', 'Gastronomía'),
-        ('textiles', 'Textiles'),
-        ('artesanias', 'Artesanías'),
-        ('turismo', 'Turismo'),
-    ]
-
-    seccion = models.CharField(
-        max_length=30,
-        choices=SECCIONES,
-        unique=True,
-        verbose_name='Sección cargada'
-    )
-    fecha = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name='Fecha de carga'
-    )
-
-    class Meta:
-        verbose_name = 'Registro de carga inicial'
-        verbose_name_plural = 'Registros de cargas iniciales'
-
-    def __str__(self):
-        return self.get_seccion_display()
-
-class Artesano(models.Model):
-
-    CATEGORIAS = [
-        ('Ropa Mazahua', 'Ropa Mazahua'),
-        ('Textiles y Bordados', 'Textiles y Bordados'),
-        ('Tejidos y Manualidades', 'Tejidos y Manualidades'),
-        ('Alfarería y Cerámica', 'Alfarería y Cerámica'),
-        ('Artesanias de Madera', 'Artesanias de Madera'),
-        ('Cestería', 'Cestería'),
-        ('Accesorios', 'Accesorios'),
-        ('Figuras y Adornos', 'Figuras y Adornos'),
-        ('Gastronomía', 'Gastronomía'),
-    ]
-
-    nombre = models.CharField(
-        max_length=150,
-        verbose_name='Nombre completo'
-    )
-
-    telefono = models.CharField(
-        max_length=10,
-        verbose_name='Teléfono'
-    )
-
-    comunidad = models.CharField(
-        max_length=150,
-        verbose_name='Comunidad'
-    )
-
-    producto = models.CharField(
-        max_length=30,
-        choices=CATEGORIAS,
-        verbose_name='Producto artesanal'
-    )
-
-    correo = models.EmailField(
-        max_length=254,
-        verbose_name='Correo electrónico',
-        blank=True
-    )
-
-    comentario = models.TextField(
-        verbose_name='Comentario o descripción'
-    )
-
-    class Meta:
-        verbose_name = 'Artesano'
-        verbose_name_plural = 'Artesanos'
-        ordering = ['nombre']
-
-    def __str__(self):
-        return self.nombre
-
-# ==========================================
-# OPINIONES Y CALIFICACIONES DE VILLA 360
-# ==========================================
-
-class Opinion(models.Model):
-
-    nombre = models.CharField(
-        max_length=150,
-        verbose_name='Nombre de la persona'
-    )
-
-    correo = models.EmailField(
-        max_length=254,
+    content_type = models.ForeignKey(
+        ContentType,
+        models.SET_NULL,
+        verbose_name=_("content type"),
         blank=True,
-        verbose_name='Correo electrónico (opcional)'
+        null=True,
     )
+    object_id = models.TextField(_("object id"), blank=True, null=True)
+    # Translators: 'repr' means representation
+    # (https://docs.python.org/library/functions.html#repr)
+    object_repr = models.CharField(_("object repr"), max_length=200)
+    action_flag = models.PositiveSmallIntegerField(
+        _("action flag"), choices=ACTION_FLAG_CHOICES
+    )
+    # change_message is either a string or a JSON structure
+    change_message = models.TextField(_("change message"), blank=True)
 
-    calificacion = models.DecimalField(
-        max_digits=2,
-        decimal_places=1,
-        verbose_name='Calificación en estrellas'
-    )
-
-    comentario = models.TextField(
-        verbose_name='Opinión o comentario'
-    )
-
-    fecha = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name='Fecha de publicación'
-    )
+    objects = LogEntryManager()
 
     class Meta:
-        verbose_name = 'Opinión'
-        verbose_name_plural = 'Opiniones'
-        ordering = ['-fecha']
+        verbose_name = _("log entry")
+        verbose_name_plural = _("log entries")
+        db_table = "django_admin_log"
+        ordering = ["-action_time"]
+
+    def __repr__(self):
+        return str(self.action_time)
 
     def __str__(self):
-        return f'{self.nombre} - {self.calificacion} estrellas'
+        if self.is_addition():
+            return gettext("Added “%(object)s”.") % {"object": self.object_repr}
+        elif self.is_change():
+            return gettext("Changed “%(object)s” — %(changes)s") % {
+                "object": self.object_repr,
+                "changes": self.get_change_message(),
+            }
+        elif self.is_deletion():
+            return gettext("Deleted “%(object)s.”") % {"object": self.object_repr}
 
-# ==========================================
-# LOGOTIPO PRINCIPAL DE VILLA 360
-# ==========================================
+        return gettext("LogEntry Object")
 
-class LogotipoSitio(models.Model):
+    def is_addition(self):
+        return self.action_flag == ADDITION
 
-    nombre = models.CharField(
-        max_length=100,
-        default='Logotipo de Villa 360',
-        verbose_name='Nombre'
-    )
+    def is_change(self):
+        return self.action_flag == CHANGE
 
-    imagen = models.ImageField(
-        upload_to='logotipos/',
-        verbose_name='Imagen del logotipo'
-    )
+    def is_deletion(self):
+        return self.action_flag == DELETION
 
-    activo = models.BooleanField(
-        default=True,
-        verbose_name='Logotipo activo'
-    )
+    def get_change_message(self):
+        """
+        If self.change_message is a JSON structure, interpret it as a change
+        string, properly translated.
+        """
+        if self.change_message and self.change_message[0] == "[":
+            try:
+                change_message = json.loads(self.change_message)
+            except json.JSONDecodeError:
+                return self.change_message
+            messages = []
+            for sub_message in change_message:
+                if "added" in sub_message:
+                    if sub_message["added"]:
+                        sub_message["added"]["name"] = gettext(
+                            sub_message["added"]["name"]
+                        )
+                        messages.append(
+                            gettext("Added {name} “{object}”.").format(
+                                **sub_message["added"]
+                            )
+                        )
+                    else:
+                        messages.append(gettext("Added."))
 
-    fecha_actualizacion = models.DateTimeField(
-        auto_now=True,
-        verbose_name='Última actualización'
-    )
+                elif "changed" in sub_message:
+                    sub_message["changed"]["fields"] = get_text_list(
+                        [
+                            gettext(field_name)
+                            for field_name in sub_message["changed"]["fields"]
+                        ],
+                        gettext("and"),
+                    )
+                    if "name" in sub_message["changed"]:
+                        sub_message["changed"]["name"] = gettext(
+                            sub_message["changed"]["name"]
+                        )
+                        messages.append(
+                            gettext("Changed {fields} for {name} “{object}”.").format(
+                                **sub_message["changed"]
+                            )
+                        )
+                    else:
+                        messages.append(
+                            gettext("Changed {fields}.").format(
+                                **sub_message["changed"]
+                            )
+                        )
 
-    class Meta:
-        verbose_name = 'Logotipo del sitio'
-        verbose_name_plural = 'Logotipo del sitio'
+                elif "deleted" in sub_message:
+                    sub_message["deleted"]["name"] = gettext(
+                        sub_message["deleted"]["name"]
+                    )
+                    messages.append(
+                        gettext("Deleted {name} “{object}”.").format(
+                            **sub_message["deleted"]
+                        )
+                    )
 
-    def __str__(self):
-        return self.nombre
+            change_message = " ".join(msg[0].upper() + msg[1:] for msg in messages)
+            return change_message or gettext("No fields changed.")
+        else:
+            return self.change_message
 
-    def save(self, *args, **kwargs):
-        if self.activo:
-            LogotipoSitio.objects.exclude(pk=self.pk).update(activo=False)
+    def get_edited_object(self):
+        """Return the edited object represented by this log entry."""
+        return self.content_type.get_object_for_this_type(pk=self.object_id)
 
-        super().save(*args, **kwargs)
-
-# ==========================================
-# ADMINISTRADORES DE VILLA 360
-# ==========================================
-
-class Administrador(User):
-
-    class Meta:
-        proxy = True
-        verbose_name = "Administrador"
-        verbose_name_plural = "Administradores"
+    def get_admin_url(self):
+        """
+        Return the admin URL to edit the object represented by this log entry.
+        """
+        if self.content_type and self.object_id:
+            url_name = "admin:%s_%s_change" % (
+                self.content_type.app_label,
+                self.content_type.model,
+            )
+            try:
+                return reverse(url_name, args=(quote(self.object_id),))
+            except NoReverseMatch:
+                pass
+        return None
