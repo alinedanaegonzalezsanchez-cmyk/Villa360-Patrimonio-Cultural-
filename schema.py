@@ -1,32 +1,33 @@
-from django.contrib.gis.db.models import GeometryField
-from django.db.backends.oracle.schema import DatabaseSchemaEditor
-from django.db.backends.utils import strip_quotes, truncate_name
+from django.db import DatabaseError
+from django.db.backends.sqlite3.schema import DatabaseSchemaEditor
 
 
-class OracleGISSchemaEditor(DatabaseSchemaEditor):
-    sql_add_geometry_metadata = """
-        INSERT INTO USER_SDO_GEOM_METADATA
-            ("TABLE_NAME", "COLUMN_NAME", "DIMINFO", "SRID")
-        VALUES (
-            %(table)s,
-            %(column)s,
-            MDSYS.SDO_DIM_ARRAY(
-                MDSYS.SDO_DIM_ELEMENT('LONG', %(dim0)s, %(dim2)s, %(tolerance)s),
-                MDSYS.SDO_DIM_ELEMENT('LAT', %(dim1)s, %(dim3)s, %(tolerance)s)
-            ),
-            %(srid)s
-        )"""
-    sql_add_spatial_index = (
-        "CREATE INDEX %(index)s ON %(table)s(%(column)s) "
-        "INDEXTYPE IS MDSYS.SPATIAL_INDEX"
+class SpatialiteSchemaEditor(DatabaseSchemaEditor):
+    sql_add_geometry_column = (
+        "SELECT AddGeometryColumn(%(table)s, %(column)s, %(srid)s, "
+        "%(geom_type)s, %(dim)s, %(null)s)"
     )
-    sql_clear_geometry_table_metadata = (
-        "DELETE FROM USER_SDO_GEOM_METADATA WHERE TABLE_NAME = %(table)s"
+    sql_add_spatial_index = "SELECT CreateSpatialIndex(%(table)s, %(column)s)"
+    sql_drop_spatial_index = "DROP TABLE idx_%(table)s_%(column)s"
+    sql_recover_geometry_metadata = (
+        "SELECT RecoverGeometryColumn(%(table)s, %(column)s, %(srid)s, "
+        "%(geom_type)s, %(dim)s)"
     )
-    sql_clear_geometry_field_metadata = (
-        "DELETE FROM USER_SDO_GEOM_METADATA WHERE TABLE_NAME = %(table)s "
-        "AND COLUMN_NAME = %(column)s"
+    sql_remove_geometry_metadata = "SELECT DiscardGeometryColumn(%(table)s, %(column)s)"
+    sql_discard_geometry_columns = (
+        "DELETE FROM %(geom_table)s WHERE f_table_name = %(table)s"
     )
+    sql_update_geometry_columns = (
+        "UPDATE %(geom_table)s SET f_table_name = %(new_table)s "
+        "WHERE f_table_name = %(old_table)s"
+    )
+
+    geometry_tables = [
+        "geometry_columns",
+        "geometry_columns_auth",
+        "geometry_columns_time",
+        "geometry_columns_statistics",
+    ]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -35,117 +36,160 @@ class OracleGISSchemaEditor(DatabaseSchemaEditor):
     def geo_quote_name(self, name):
         return self.connection.ops.geo_quote_name(name)
 
-    def quote_value(self, value):
-        if isinstance(value, self.connection.ops.Adapter):
-            return super().quote_value(str(value))
-        return super().quote_value(value)
-
-    def _field_indexes_sql(self, model, field):
-        if isinstance(field, GeometryField) and field.spatial_index:
-            return [self._create_spatial_index_sql(model, field)]
-        return super()._field_indexes_sql(model, field)
-
     def column_sql(self, model, field, include_default=False):
-        column_sql = super().column_sql(model, field, include_default)
-        if isinstance(field, GeometryField):
-            self.geometry_sql.append(
-                self.sql_add_geometry_metadata
-                % {
-                    "table": self.geo_quote_name(model._meta.db_table),
-                    "column": self.geo_quote_name(field.column),
-                    "dim0": field._extent[0],
-                    "dim1": field._extent[1],
-                    "dim2": field._extent[2],
-                    "dim3": field._extent[3],
-                    "tolerance": field._tolerance,
-                    "srid": field.srid,
-                }
-            )
-        return column_sql
+        from django.contrib.gis.db.models import GeometryField
 
-    def create_model(self, model):
-        super().create_model(model)
-        self.run_geometry_sql()
+        if not isinstance(field, GeometryField):
+            return super().column_sql(model, field, include_default)
 
-    def delete_model(self, model):
-        super().delete_model(model)
-        self.execute(
-            self.sql_clear_geometry_table_metadata
+        # Geometry columns are created by the `AddGeometryColumn` function
+        self.geometry_sql.append(
+            self.sql_add_geometry_column
             % {
                 "table": self.geo_quote_name(model._meta.db_table),
+                "column": self.geo_quote_name(field.column),
+                "srid": field.srid,
+                "geom_type": self.geo_quote_name(field.geom_type),
+                "dim": field.dim,
+                "null": int(not field.null),
             }
         )
 
-    def add_field(self, model, field):
-        super().add_field(model, field)
-        self.run_geometry_sql()
-
-    def remove_field(self, model, field):
-        if isinstance(field, GeometryField):
-            self.execute(
-                self.sql_clear_geometry_field_metadata
+        if field.spatial_index:
+            self.geometry_sql.append(
+                self.sql_add_spatial_index
                 % {
-                    "table": self.geo_quote_name(model._meta.db_table),
-                    "column": self.geo_quote_name(field.column),
+                    "table": self.quote_name(model._meta.db_table),
+                    "column": self.quote_name(field.column),
                 }
             )
-            if field.spatial_index:
-                self.execute(self._delete_spatial_index_sql(model, field))
-        super().remove_field(model, field)
+        return None, None
 
-    def run_geometry_sql(self):
+    def remove_geometry_metadata(self, model, field):
+        self.execute(
+            self.sql_remove_geometry_metadata
+            % {
+                "table": self.quote_name(model._meta.db_table),
+                "column": self.quote_name(field.column),
+            }
+        )
+        self.execute(
+            self.sql_drop_spatial_index
+            % {
+                "table": model._meta.db_table,
+                "column": field.column,
+            }
+        )
+
+    def create_model(self, model):
+        super().create_model(model)
+        # Create geometry columns
         for sql in self.geometry_sql:
             self.execute(sql)
         self.geometry_sql = []
 
-    def _alter_field(
-        self,
-        model,
-        old_field,
-        new_field,
-        old_type,
-        new_type,
-        old_db_params,
-        new_db_params,
-        strict=False,
-    ):
-        super()._alter_field(
-            model,
-            old_field,
-            new_field,
-            old_type,
-            new_type,
-            old_db_params,
-            new_db_params,
-            strict=strict,
-        )
+    def delete_model(self, model, **kwargs):
+        from django.contrib.gis.db.models import GeometryField
 
-        old_field_spatial_index = (
-            isinstance(old_field, GeometryField) and old_field.spatial_index
-        )
-        new_field_spatial_index = (
-            isinstance(new_field, GeometryField) and new_field.spatial_index
-        )
-        if not old_field_spatial_index and new_field_spatial_index:
-            self.execute(self._create_spatial_index_sql(model, new_field))
-        elif old_field_spatial_index and not new_field_spatial_index:
-            self.execute(self._delete_spatial_index_sql(model, old_field))
+        # Drop spatial metadata (dropping the table does not automatically
+        # remove them)
+        for field in model._meta.local_fields:
+            if isinstance(field, GeometryField):
+                self.remove_geometry_metadata(model, field)
+        # Make sure all geom stuff is gone
+        for geom_table in self.geometry_tables:
+            try:
+                self.execute(
+                    self.sql_discard_geometry_columns
+                    % {
+                        "geom_table": geom_table,
+                        "table": self.quote_name(model._meta.db_table),
+                    }
+                )
+            except DatabaseError:
+                pass
+        super().delete_model(model, **kwargs)
 
-    def _create_spatial_index_name(self, model, field):
-        # Oracle doesn't allow object names > 30 characters. Use this scheme
-        # instead of self._create_index_name() for backwards compatibility.
-        return truncate_name(
-            "%s_%s_id" % (strip_quotes(model._meta.db_table), field.column), 30
-        )
+    def add_field(self, model, field):
+        from django.contrib.gis.db.models import GeometryField
 
-    def _create_spatial_index_sql(self, model, field):
-        index_name = self._create_spatial_index_name(model, field)
-        return self.sql_add_spatial_index % {
-            "index": self.quote_name(index_name),
-            "table": self.quote_name(model._meta.db_table),
-            "column": self.quote_name(field.column),
-        }
+        if isinstance(field, GeometryField):
+            # Populate self.geometry_sql
+            self.column_sql(model, field)
+            for sql in self.geometry_sql:
+                self.execute(sql)
+            self.geometry_sql = []
+        else:
+            super().add_field(model, field)
 
-    def _delete_spatial_index_sql(self, model, field):
-        index_name = self._create_spatial_index_name(model, field)
-        return self._delete_index_sql(model, index_name)
+    def remove_field(self, model, field):
+        from django.contrib.gis.db.models import GeometryField
+
+        # NOTE: If the field is a geometry field, the table is just recreated,
+        # the parent's remove_field can't be used cause it will skip the
+        # recreation if the field does not have a database type. Geometry
+        # fields do not have a db type cause they are added and removed via
+        # stored procedures.
+        if isinstance(field, GeometryField):
+            self._remake_table(model, delete_field=field)
+        else:
+            super().remove_field(model, field)
+
+    def alter_db_table(self, model, old_db_table, new_db_table):
+        from django.contrib.gis.db.models import GeometryField
+
+        if old_db_table == new_db_table or (
+            self.connection.features.ignores_table_name_case
+            and old_db_table.lower() == new_db_table.lower()
+        ):
+            return
+        # Remove geometry-ness from temp table
+        for field in model._meta.local_fields:
+            if isinstance(field, GeometryField):
+                self.execute(
+                    self.sql_remove_geometry_metadata
+                    % {
+                        "table": self.quote_name(old_db_table),
+                        "column": self.quote_name(field.column),
+                    }
+                )
+        # Alter table
+        super().alter_db_table(model, old_db_table, new_db_table)
+        # Repoint any straggler names
+        for geom_table in self.geometry_tables:
+            try:
+                self.execute(
+                    self.sql_update_geometry_columns
+                    % {
+                        "geom_table": geom_table,
+                        "old_table": self.quote_name(old_db_table),
+                        "new_table": self.quote_name(new_db_table),
+                    }
+                )
+            except DatabaseError:
+                pass
+        # Re-add geometry-ness and rename spatial index tables
+        for field in model._meta.local_fields:
+            if isinstance(field, GeometryField):
+                self.execute(
+                    self.sql_recover_geometry_metadata
+                    % {
+                        "table": self.geo_quote_name(new_db_table),
+                        "column": self.geo_quote_name(field.column),
+                        "srid": field.srid,
+                        "geom_type": self.geo_quote_name(field.geom_type),
+                        "dim": field.dim,
+                    }
+                )
+            if getattr(field, "spatial_index", False):
+                self.execute(
+                    self.sql_rename_table
+                    % {
+                        "old_table": self.quote_name(
+                            "idx_%s_%s" % (old_db_table, field.column)
+                        ),
+                        "new_table": self.quote_name(
+                            "idx_%s_%s" % (new_db_table, field.column)
+                        ),
+                    }
+                )

@@ -1,32 +1,36 @@
 """
-The GeometryColumns and SpatialRefSys models for the Oracle spatial
-backend.
-
-It should be noted that Oracle Spatial does not have database tables
-named according to the OGC standard, so the closest analogs are used.
-For example, the `USER_SDO_GEOM_METADATA` is used for the GeometryColumns
-model and the `SDO_COORD_REF_SYS` is used for the SpatialRefSys model.
+The GeometryColumns and SpatialRefSys models for the SpatiaLite backend.
 """
 
-from django.contrib.gis.db import models
 from django.contrib.gis.db.backends.base.models import SpatialRefSysMixin
+from django.db import models
 
 
-class OracleGeometryColumns(models.Model):
-    "Maps to the Oracle USER_SDO_GEOM_METADATA table."
+class SpatialiteGeometryColumns(models.Model):
+    """
+    The 'geometry_columns' table from SpatiaLite.
+    """
 
-    table_name = models.CharField(max_length=32)
-    column_name = models.CharField(max_length=1024)
+    f_table_name = models.CharField(max_length=256)
+    f_geometry_column = models.CharField(max_length=256)
+    coord_dimension = models.IntegerField()
     srid = models.IntegerField(primary_key=True)
-    # TODO: Add support for `diminfo` column (type MDSYS.SDO_DIM_ARRAY).
+    spatial_index_enabled = models.IntegerField()
+    type = models.IntegerField(db_column="geometry_type")
 
     class Meta:
         app_label = "gis"
-        db_table = "USER_SDO_GEOM_METADATA"
+        db_table = "geometry_columns"
         managed = False
 
     def __str__(self):
-        return "%s - %s (SRID: %s)" % (self.table_name, self.column_name, self.srid)
+        return "%s.%s - %dD %s field (SRID: %d)" % (
+            self.f_table_name,
+            self.f_geometry_column,
+            self.coord_dimension,
+            self.type,
+            self.srid,
+        )
 
     @classmethod
     def table_name_col(cls):
@@ -34,7 +38,7 @@ class OracleGeometryColumns(models.Model):
         Return the name of the metadata column used to store the feature table
         name.
         """
-        return "table_name"
+        return "f_table_name"
 
     @classmethod
     def geom_col_name(cls):
@@ -42,26 +46,26 @@ class OracleGeometryColumns(models.Model):
         Return the name of the metadata column used to store the feature
         geometry column.
         """
-        return "column_name"
+        return "f_geometry_column"
 
 
-class OracleSpatialRefSys(models.Model, SpatialRefSysMixin):
-    "Maps to the Oracle MDSYS.CS_SRS table."
+class SpatialiteSpatialRefSys(models.Model, SpatialRefSysMixin):
+    """
+    The 'spatial_ref_sys' table from SpatiaLite.
+    """
 
-    cs_name = models.CharField(max_length=68)
     srid = models.IntegerField(primary_key=True)
-    auth_srid = models.IntegerField()
     auth_name = models.CharField(max_length=256)
-    wktext = models.CharField(max_length=2046)
-    # Optional geometry representing the bounds of this coordinate
-    # system. By default, all are NULL in the table.
-    cs_bounds = models.PolygonField(null=True)
+    auth_srid = models.IntegerField()
+    ref_sys_name = models.CharField(max_length=256)
+    proj4text = models.CharField(max_length=2048)
+    srtext = models.CharField(max_length=2048)
 
     class Meta:
         app_label = "gis"
-        db_table = "CS_SRS"
+        db_table = "spatial_ref_sys"
         managed = False
 
     @property
     def wkt(self):
-        return self.wktext
+        return self.srtext

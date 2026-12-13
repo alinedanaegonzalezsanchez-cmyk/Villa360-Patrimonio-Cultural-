@@ -1,31 +1,25 @@
 from django.contrib.gis.db.backends.base.features import BaseSpatialFeatures
-from django.db.backends.oracle.features import (
-    DatabaseFeatures as OracleDatabaseFeatures,
+from django.db.backends.sqlite3.features import (
+    DatabaseFeatures as SQLiteDatabaseFeatures,
 )
 from django.utils.functional import cached_property
 
 
-class DatabaseFeatures(BaseSpatialFeatures, OracleDatabaseFeatures):
-    supports_add_srs_entry = False
-    supports_geometry_field_introspection = False
-    supports_geometry_field_unique_index = False
-    supports_perimeter_geodetic = True
-    supports_dwithin_distance_expr = False
-    supports_tolerance_parameter = True
-    unsupported_geojson_options = {"bbox", "crs", "precision"}
+class DatabaseFeatures(BaseSpatialFeatures, SQLiteDatabaseFeatures):
+    can_alter_geometry_field = False  # Not implemented
+    supports_3d_storage = True
+
+    @cached_property
+    def supports_area_geodetic(self):
+        return bool(self.connection.ops.geom_lib_version())
 
     @cached_property
     def django_test_skips(self):
         skips = super().django_test_skips
         skips.update(
             {
-                "Oracle doesn't support spatial operators in constraints.": {
-                    "gis_tests.gis_migrations.test_operations.OperationTests."
-                    "test_add_check_constraint",
-                },
-                "Oracle doesn't support nested geometry collections.": {
-                    "gis_tests.geoapp.tests.SaveLoadTests."
-                    "test_geometrycollectionfield_default_max_ignored_on_read",
+                "SpatiaLite doesn't support distance lookups with Distance objects.": {
+                    "gis_tests.geogapp.tests.GeographyTest.test02_distance_lookup",
                 },
             }
         )
