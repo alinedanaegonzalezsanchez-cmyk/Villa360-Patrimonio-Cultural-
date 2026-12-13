@@ -2,41 +2,42 @@
 #
 # The *_FORMAT strings use the Django date format syntax,
 # see https://docs.djangoproject.com/en/dev/ref/templates/builtins/#date
-DATE_FORMAT = "Y年n月j日"  # 2016年9月5日
-TIME_FORMAT = "H:i"  # 20:45
-DATETIME_FORMAT = "Y年n月j日 H:i"  # 2016年9月5日 20:45
-YEAR_MONTH_FORMAT = "Y年n月"  # 2016年9月
-MONTH_DAY_FORMAT = "m月j日"  # 9月5日
-SHORT_DATE_FORMAT = "Y年n月j日"  # 2016年9月5日
-SHORT_DATETIME_FORMAT = "Y年n月j日 H:i"  # 2016年9月5日 20:45
-FIRST_DAY_OF_WEEK = 1  # 星期一 (Monday)
+DATE_FORMAT = "j. E Y"
+TIME_FORMAT = "G:i"
+DATETIME_FORMAT = "j. E Y G:i"
+YEAR_MONTH_FORMAT = "F Y"
+MONTH_DAY_FORMAT = "j. F"
+SHORT_DATE_FORMAT = "d.m.Y"
+SHORT_DATETIME_FORMAT = "d.m.Y G:i"
+FIRST_DAY_OF_WEEK = 1  # Monday
 
 # The *_INPUT_FORMATS strings use the Python strftime format syntax,
 # see https://docs.python.org/library/datetime.html#strftime-strptime-behavior
 DATE_INPUT_FORMATS = [
-    "%Y/%m/%d",  # '2016/09/05'
-    "%Y-%m-%d",  # '2016-09-05'
-    "%Y年%n月%j日",  # '2016年9月5日'
+    "%d.%m.%Y",  # '05.01.2006'
+    "%d.%m.%y",  # '05.01.06'
+    "%d. %m. %Y",  # '5. 1. 2006'
+    "%d. %m. %y",  # '5. 1. 06'
+    # "%d. %B %Y",  # '25. October 2006'
+    # "%d. %b. %Y",  # '25. Oct. 2006'
 ]
-
+# Kept ISO formats as one is in first position
 TIME_INPUT_FORMATS = [
-    "%H:%M",  # '20:45'
-    "%H:%M:%S",  # '20:45:29'
-    "%H:%M:%S.%f",  # '20:45:29.000200'
+    "%H:%M:%S",  # '04:30:59'
+    "%H.%M",  # '04.30'
+    "%H:%M",  # '04:30'
 ]
-
 DATETIME_INPUT_FORMATS = [
-    "%Y/%m/%d %H:%M",  # '2016/09/05 20:45'
-    "%Y-%m-%d %H:%M",  # '2016-09-05 20:45'
-    "%Y年%n月%j日 %H:%M",  # '2016年9月5日 14:45'
-    "%Y/%m/%d %H:%M:%S",  # '2016/09/05 20:45:29'
-    "%Y-%m-%d %H:%M:%S",  # '2016-09-05 20:45:29'
-    "%Y年%n月%j日 %H:%M:%S",  # '2016年9月5日 20:45:29'
-    "%Y/%m/%d %H:%M:%S.%f",  # '2016/09/05 20:45:29.000200'
-    "%Y-%m-%d %H:%M:%S.%f",  # '2016-09-05 20:45:29.000200'
-    "%Y年%n月%j日 %H:%n:%S.%f",  # '2016年9月5日 20:45:29.000200'
+    "%d.%m.%Y %H:%M:%S",  # '05.01.2006 04:30:59'
+    "%d.%m.%Y %H:%M:%S.%f",  # '05.01.2006 04:30:59.000200'
+    "%d.%m.%Y %H.%M",  # '05.01.2006 04.30'
+    "%d.%m.%Y %H:%M",  # '05.01.2006 04:30'
+    "%d. %m. %Y %H:%M:%S",  # '05. 01. 2006 04:30:59'
+    "%d. %m. %Y %H:%M:%S.%f",  # '05. 01. 2006 04:30:59.000200'
+    "%d. %m. %Y %H.%M",  # '05. 01. 2006 04.30'
+    "%d. %m. %Y %H:%M",  # '05. 01. 2006 04:30'
+    "%Y-%m-%d %H.%M",  # '2006-01-05 04.30'
 ]
-
-DECIMAL_SEPARATOR = "."
-THOUSAND_SEPARATOR = ""
-NUMBER_GROUPING = 4
+DECIMAL_SEPARATOR = ","
+THOUSAND_SEPARATOR = "\xa0"  # non-breaking space
+NUMBER_GROUPING = 3
