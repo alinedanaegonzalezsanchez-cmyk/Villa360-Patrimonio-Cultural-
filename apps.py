@@ -1,17 +1,19 @@
 from django.apps import AppConfig
-from django.core import checks, serializers
+from django.contrib.messages.storage import base
+from django.contrib.messages.utils import get_level_tags
+from django.core.signals import setting_changed
+from django.utils.functional import SimpleLazyObject
 from django.utils.translation import gettext_lazy as _
 
-from .checks import check_gdal_39
+
+def update_level_tags(setting, **kwargs):
+    if setting == "MESSAGE_TAGS":
+        base.LEVEL_TAGS = SimpleLazyObject(get_level_tags)
 
 
-class GISConfig(AppConfig):
-    default_auto_field = "django.db.models.AutoField"
-    name = "django.contrib.gis"
-    verbose_name = _("GIS")
+class MessagesConfig(AppConfig):
+    name = "django.contrib.messages"
+    verbose_name = _("Messages")
 
     def ready(self):
-        serializers.BUILTIN_SERIALIZERS.setdefault(
-            "geojson", "django.contrib.gis.serializers.geojson"
-        )
-        checks.register(check_gdal_39, checks.Tags.gis, checks.Tags.security)
+        setting_changed.connect(update_level_tags)
