@@ -1,53 +1,71 @@
-from django.apps import apps
-from django.core import checks
-from django.core.exceptions import ValidationError
-from django.utils.functional import SimpleLazyObject
-from django.utils.text import format_lazy
+import fnmatch
+import os
+
+from django.conf import settings
+from django.core.exceptions import ImproperlyConfigured
 
 
-def prefix_validation_error(error, prefix, code, params):
+def matches_patterns(path, patterns):
     """
-    Prefix a validation error message while maintaining the existing
-    validation data structure.
+    Return True or False depending on whether the ``path`` should be
+    ignored (if it matches any pattern in ``ignore_patterns``).
     """
-    if error.error_list == [error]:
-        error_params = error.params or {}
-        return ValidationError(
-            # We can't simply concatenate messages since they might require
-            # their associated parameters to be expressed correctly which
-            # is not something `format_lazy` does. For example, proxied
-            # ngettext calls require a count parameter and are converted
-            # to an empty string if they are missing it.
-            message=format_lazy(
-                "{} {}",
-                SimpleLazyObject(lambda: prefix % params),
-                SimpleLazyObject(lambda: error.message % error_params),
-            ),
-            code=code,
-            params={**error_params, **params},
+    return any(fnmatch.fnmatchcase(path, pattern) for pattern in patterns)
+
+
+def get_files(storage, ignore_patterns=None, location=""):
+    """
+    Recursively walk the storage directories yielding the paths
+    of all files that should be copied.
+    """
+    if ignore_patterns is None:
+        ignore_patterns = []
+    directories, files = storage.listdir(location)
+    for fn in files:
+        # Match only the basename.
+        if matches_patterns(fn, ignore_patterns):
+            continue
+        if location:
+            fn = os.path.join(location, fn)
+            # Match the full file path.
+            if matches_patterns(fn, ignore_patterns):
+                continue
+        yield fn
+    for dir in directories:
+        if matches_patterns(dir, ignore_patterns):
+            continue
+        if location:
+            dir = os.path.join(location, dir)
+        yield from get_files(storage, ignore_patterns, dir)
+
+
+def check_settings(base_url=None):
+    """
+    Check if the staticfiles settings have sane values.
+    """
+    if base_url is None:
+        base_url = settings.STATIC_URL
+    if not base_url:
+        raise ImproperlyConfigured(
+            "You're using the staticfiles app "
+            "without having set the required STATIC_URL setting."
         )
-    return ValidationError(
-        [prefix_validation_error(e, prefix, code, params) for e in error.error_list]
-    )
-
-
-class CheckPostgresInstalledMixin:
-    def _check_postgres_installed(self, *args):
-        # When subclassed by Index or BaseConstraint subclasses, args is
-        # (model, connection).
-        obj = args[0] if args else self
-        if not apps.is_installed("django.contrib.postgres"):
-            return [
-                checks.Error(
-                    "'django.contrib.postgres' must be in INSTALLED_APPS in "
-                    "order to use %s." % self.__class__.__name__,
-                    obj=obj,
-                    id="postgres.E005",
-                )
-            ]
-        return []
-
-    def check(self, *args, **kwargs):
-        errors = super().check(*args, **kwargs)
-        errors.extend(self._check_postgres_installed(*args))
-        return errors
+    if settings.MEDIA_URL == base_url:
+        raise ImproperlyConfigured(
+            "The MEDIA_URL and STATIC_URL settings must have different values"
+        )
+    if (
+        settings.DEBUG
+        and settings.MEDIA_URL
+        and settings.STATIC_URL
+        and settings.MEDIA_URL.startswith(settings.STATIC_URL)
+    ):
+        raise ImproperlyConfigured(
+            "runserver can't serve media if MEDIA_URL is within STATIC_URL."
+        )
+    if (settings.MEDIA_ROOT and settings.STATIC_ROOT) and (
+        settings.MEDIA_ROOT == settings.STATIC_ROOT
+    ):
+        raise ImproperlyConfigured(
+            "The MEDIA_ROOT and STATIC_ROOT settings must have different values"
+        )
