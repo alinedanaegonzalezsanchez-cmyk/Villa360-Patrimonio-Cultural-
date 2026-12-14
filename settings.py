@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-k8th1#q1&d$%qb-g3b73c-%#o%^+vqx3lygc^_9t*90e$lumgm
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -124,6 +124,7 @@ STATICFILES_DIRS = [
     BASE_DIR / 'Static',
 ]
 
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # ==========================================
 # ARCHIVOS MULTIMEDIA
