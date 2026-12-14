@@ -1,18 +1,15 @@
-# RemovedInDjango2028Warning: When the deprecation ends, remove completely.
-import warnings
+class StorageSettingsMixin:
+    def _clear_cached_properties(self, setting, **kwargs):
+        """Reset setting based property values."""
+        if setting == "MEDIA_ROOT":
+            self.__dict__.pop("base_location", None)
+            self.__dict__.pop("location", None)
+        elif setting == "MEDIA_URL":
+            self.__dict__.pop("base_url", None)
+        elif setting == "FILE_UPLOAD_PERMISSIONS":
+            self.__dict__.pop("file_permissions_mode", None)
+        elif setting == "FILE_UPLOAD_DIRECTORY_PERMISSIONS":
+            self.__dict__.pop("directory_permissions_mode", None)
 
-from django.utils.deprecation import RemovedInDjango2028Warning
-
-
-# RemovedInDjango2028Warning.
-class OrderableAggMixin:
-    allow_order_by = True
-
-    def __init_subclass__(cls, /, *args, **kwargs):
-        warnings.warn(
-            "OrderableAggMixin is deprecated. Use Aggregate and allow_order_by "
-            "instead.",
-            category=RemovedInDjango2028Warning,
-            stacklevel=1,
-        )
-        super().__init_subclass__(*args, **kwargs)
+    def _value_or_setting(self, value, setting):
+        return setting if value is None else value

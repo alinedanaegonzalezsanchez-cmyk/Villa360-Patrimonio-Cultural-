@@ -1,13 +1,22 @@
-from hashlib import md5
+"""
+Email message and email sending related helper functions.
+"""
 
-TEMPLATE_FRAGMENT_KEY_TEMPLATE = "template.cache.%s.%s"
+import socket
+
+from django.utils.encoding import punycode
 
 
-def make_template_fragment_key(fragment_name, vary_on=None):
-    hasher = md5(usedforsecurity=False)
-    if vary_on is not None:
-        for arg in vary_on:
-            data = str(arg).encode()
-            # Use the netstring delimiter (with trailing comma).
-            hasher.update(b"%d:%s," % (len(data), data))
-    return TEMPLATE_FRAGMENT_KEY_TEMPLATE % (fragment_name, hasher.hexdigest())
+# Cache the hostname, but do it lazily: socket.getfqdn() can take a couple of
+# seconds, which slows down the restart of the server.
+class CachedDnsName:
+    def __str__(self):
+        return self.get_fqdn()
+
+    def get_fqdn(self):
+        if not hasattr(self, "_fqdn"):
+            self._fqdn = punycode(socket.getfqdn())
+        return self._fqdn
+
+
+DNS_NAME = CachedDnsName()
