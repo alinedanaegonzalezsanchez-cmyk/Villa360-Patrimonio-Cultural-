@@ -1,13 +1,16 @@
-import django
-from django.core.handlers.wsgi import WSGIHandler
+"""
+WSGI config for villa360 project.
 
+It exposes the WSGI callable as a module-level variable named ``application``.
 
-def get_wsgi_application():
-    """
-    The public interface to Django's WSGI support. Return a WSGI callable.
+For more information on this file, see
+https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/
+"""
 
-    Avoids making django.core.handlers.WSGIHandler a public API, in case the
-    internal WSGI implementation changes or moves in the future.
-    """
-    django.setup(set_prefix=False)
-    return WSGIHandler()
+import os
+
+from django.core.wsgi import get_wsgi_application
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'villa360.settings')
+
+application = get_wsgi_application()
