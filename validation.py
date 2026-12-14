@@ -1,32 +1,22 @@
-class BaseDatabaseValidation:
-    """Encapsulate backend-specific validation."""
+from django.core import checks
+from django.db.backends.base.validation import BaseDatabaseValidation
 
-    def __init__(self, connection):
-        self.connection = connection
 
-    def __del__(self):
-        del self.connection
-
-    def check(self, **kwargs):
-        return []
-
-    def check_field(self, field, **kwargs):
+class DatabaseValidation(BaseDatabaseValidation):
+    def check_field_type(self, field, field_type):
+        """Oracle doesn't support a database index on some data types."""
         errors = []
-        # Backends may implement a check_field_type() method.
-        if (
-            hasattr(self, "check_field_type")
-            and
-            # Ignore any related fields.
-            not getattr(field, "remote_field", None)
-        ):
-            # Ignore fields with unsupported features.
-            db_supports_all_required_features = all(
-                getattr(self.connection.features, feature, False)
-                for feature in field.model._meta.required_db_features
+        if field.db_index and field_type.lower() in self.connection._limited_data_types:
+            errors.append(
+                checks.Warning(
+                    "Oracle does not support a database index on %s columns."
+                    % field_type,
+                    hint=(
+                        "An index won't be created. Silence this warning if "
+                        "you don't care about it."
+                    ),
+                    obj=field,
+                    id="fields.W162",
+                )
             )
-            if db_supports_all_required_features:
-                field_type = field.db_type(self.connection)
-                # Ignore non-concrete fields.
-                if field_type is not None:
-                    errors.extend(self.check_field_type(field, field_type))
         return errors
